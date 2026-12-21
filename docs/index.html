@@ -3,82 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3' y='12' width='4' height='8' rx='1'/%3E%3Crect x='10' y='7' width='4' height='13' rx='1'/%3E%3Crect x='17' y='4' width='4' height='16' rx='1'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%231d4ed8'/%3E%3Cpath d='M7 15.5L10.5 11.5L13.5 13.5L17 8.5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="description" content="AI CostBoard：个人自用 AI 订阅与 API 成本比价工作台。支持汇率实时换算、官方订阅与 API 公开定价参考、自定义第三方报价与中转倍率计算器、JSON/Google Sheets CSV 导入导出。" />
   <title>AI CostBoard — AI 订阅与 API 个人比价工作台</title>
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f4f2ee;
       --surface: #ffffff;
-      --surface-subtle: #f1f4f3;
-      --surface-hover: #f9fbfa;
-      --border: #e4e8e6;
-      --border-strong: #d0d7d4;
-      --text: #111815;
-      --text-secondary: #4e5954;
-      --text-muted: #727e78;
-      --accent: #059669;
-      --accent-soft: #e8f6f0;
-      --accent-text: #047857;
+      --surface-subtle: #eeebe5;
+      --surface-hover: #f8f6f2;
+      --border: #e1dcd3;
+      --border-strong: #cbc3b6;
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent: #2563eb;
+      --accent-soft: #eef4ff;
+      --accent-text: #1d4ed8;
+      --excl: #0f766e;
+      --excl-soft: #ebfaf7;
+      --excl-border: #b8e6df;
+      --shar: #c2410c;
+      --shar-soft: #fff2ec;
+      --shar-border: #f8cbb7;
       --amber: #b45309;
-      --amber-soft: #fef3e2;
+      --amber-soft: #fef6e6;
       --danger: #b91c1c;
-      --danger-soft: #feeaea;
-      --nav-bg: #ffffff;
-      --nav-active-bg: #121a16;
-      --nav-active-text: #ffffff;
-      --banner-bg: #e7f5ee;
-      --banner-text: #0f3d2b;
-      --banner-border: #cde9da;
-      --shadow-sm: 0 1px 2px rgba(17, 24, 21, 0.04);
-      --shadow-md: 0 8px 24px rgba(17, 24, 21, 0.08);
+      --danger-soft: #fef0f0;
+      --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.045), 0 1px 2px rgba(24, 24, 27, 0.025);
+      --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.11);
       --radius-lg: 14px;
       --radius-md: 10px;
+      --radius-sm: 7px;
       --radius-pill: 9999px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0e1311;
-      --surface: #151b18;
-      --surface-subtle: #1c2420;
-      --surface-hover: #1b221e;
-      --border: #252f2a;
-      --border-strong: #34413a;
-      --text: #eef2f0;
-      --text-secondary: #b1bbb6;
-      --text-muted: #828f88;
-      --accent: #34d399;
-      --accent-soft: #122920;
-      --accent-text: #34d399;
+      --bg: #101114;
+      --surface: #181a1f;
+      --surface-subtle: #21242b;
+      --surface-hover: #1e2026;
+      --border: #2a2d35;
+      --border-strong: #3b404c;
+      --text: #f1f3f5;
+      --text-secondary: #b4b9c4;
+      --text-muted: #848b99;
+      --accent: #3b82f6;
+      --accent-soft: #14223b;
+      --accent-text: #60a5fa;
+      --excl: #2dd4bf;
+      --excl-soft: #112927;
+      --excl-border: #1e4b46;
+      --shar: #fb923c;
+      --shar-soft: #2e1b12;
+      --shar-border: #55301f;
       --amber: #f59e0b;
       --amber-soft: #2b2110;
       --danger: #f87171;
-      --danger-soft: #2f1717;
-      --nav-bg: #151b18;
-      --nav-active-bg: #e7eeea;
-      --nav-active-text: #0e1311;
-      --banner-bg: #13251d;
-      --banner-text: #cbead9;
-      --banner-border: #1d3c2e;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+      --danger-soft: #311919;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.52);
     }
 
     * { box-sizing: border-box; }
-
+    html { scroll-padding-top: 72px; }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.5;
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 14px; line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
     a { color: var(--accent-text); text-decoration: none; }
@@ -91,718 +87,284 @@
       overflow: hidden; clip: rect(0,0,0,0); border: 0;
     }
 
-    /* Top Notice Bar */
-    .notice-bar {
-      background: var(--banner-bg);
-      color: var(--banner-text);
-      border-bottom: 1px solid var(--banner-border);
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      font-size: 12.5px;
-      gap: 10px;
-    }
-    .notice-bar.hidden { display: none; }
-    .notice-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 1px 9px;
-      font-weight: 600;
-      font-size: 11.5px;
-      flex-shrink: 0;
-    }
-    .notice-text {
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: calc(100% - 120px);
-    }
-    .notice-link {
-      background: none; border: none; padding: 0; cursor: pointer;
-      color: var(--accent-text); font-weight: 600;
-    }
-    .notice-close {
-      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-      background: transparent; border: none; color: var(--text-secondary);
-      width: 26px; height: 26px; border-radius: var(--radius-pill);
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer;
-    }
-    .notice-close:hover { background: var(--surface); color: var(--text); }
-
-    /* Sticky Header */
+    /* Sticky Full-Bleed Top Bar (Left-aligned underline nav, NO floating pill capsule!) */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: color-mix(in srgb, var(--surface) 92%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      max-width: 1260px; margin: 0 auto; padding: 0 22px;
+      height: 58px; display: flex; align-items: center; gap: 28px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: none;
-      border: none;
-      padding: 0;
-      text-align: left;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: none; border: none; padding: 0; cursor: pointer;
+      flex-shrink: 0; text-align: left;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid var(--banner-border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent-text);
+      width: 30px; height: 30px; border-radius: 8px;
+      background: var(--accent-text); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--accent) 30%, transparent);
     }
-    .brand-name {
-      font-size: 16.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      color: var(--text);
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.2;
-      margin-top: 1px;
+    .brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.025em; color: var(--text); line-height: 1; }
+    .brand-tag {
+      font-size: 10.5px; font-weight: 600; color: var(--text-muted);
+      letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; line-height: 1;
     }
 
-    /* Center Pill Nav */
     .main-nav {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      background: var(--nav-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 4px;
-      box-shadow: var(--shadow-sm);
-      overflow-x: auto;
-      scrollbar-width: none;
-      max-width: 100%;
+      display: flex; align-items: stretch; gap: 2px; height: 100%;
+      overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0;
     }
     .main-nav::-webkit-scrollbar { display: none; }
     .nav-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      position: relative; border: none; background: transparent;
+      color: var(--text-secondary); padding: 0 12px;
+      font-size: 13.5px; font-weight: 500; cursor: pointer;
+      white-space: nowrap; display: inline-flex; align-items: center;
+      transition: color 0.15s ease;
     }
-    .nav-btn:hover { color: var(--text); background: var(--surface-subtle); }
-    .nav-btn.active {
-      background: var(--nav-active-bg);
-      color: var(--nav-active-text);
-      font-weight: 600;
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active { color: var(--text); font-weight: 700; }
+    .nav-btn.active::after {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: 0;
+      height: 2.5px; border-radius: 2px 2px 0 0; background: var(--accent);
     }
 
-    /* Header Actions */
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .fx-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      font-size: 12px;
-      color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface-subtle); font-size: 12px; color: var(--text-secondary);
     }
     .fx-chip input {
-      width: 48px;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      font-weight: 600;
-      text-align: right;
-      outline: none;
-      font-variant-numeric: tabular-nums;
-      padding: 0;
+      width: 44px; border: none; background: transparent; color: var(--text);
+      font-weight: 700; text-align: right; outline: none; font-variant-numeric: tabular-nums; padding: 0;
     }
     .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 14px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .pill-btn:hover { background: var(--surface-subtle); border-color: var(--border-strong); }
+    .pill-btn:hover { background: var(--surface-subtle); border-color: var(--border-strong); text-decoration: none; }
     .pill-btn.primary {
-      background: var(--nav-active-bg);
-      color: var(--nav-active-text);
-      border-color: var(--nav-active-bg);
+      background: var(--accent-text); color: #ffffff; border-color: var(--accent-text);
     }
-    .pill-btn.primary:hover { opacity: 0.9; }
+    .pill-btn.primary:hover { opacity: 0.92; background: var(--accent-text); text-decoration: none; }
+    html[data-theme="dark"] .pill-btn.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .icon-btn:hover { color: var(--text); background: var(--surface-subtle); border-color: var(--border-strong); }
 
-    /* Container */
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 28px 20px 72px;
-    }
+    /* Main Container */
+    .container { max-width: 1260px; margin: 0 auto; padding: 26px 22px 64px; }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 12px 0 26px;
+    /* Asymmetric Editorial Hero (NOT centered serif + 4-col strip!) */
+    .hero-asym {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 24px; align-items: center; margin-bottom: 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px 30px; box-shadow: var(--shadow-sm);
     }
-    .hero h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(28px, 3.8vw, 42px);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.22;
-      margin: 0 0 10px;
-      color: var(--text);
+    .hero-left h1 {
+      font-size: clamp(26px, 3vw, 35px); font-weight: 800;
+      letter-spacing: -0.03em; line-height: 1.18; margin: 0 0 10px; color: var(--text);
     }
     .hero-sub {
-      color: var(--text-secondary);
-      font-size: 14.5px;
-      margin: 0 auto 24px;
-      max-width: 640px;
+      color: var(--text-secondary); font-size: 14px; line-height: 1.6;
+      margin: 0 0 20px; max-width: 520px;
+    }
+    .hero-ctas { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hero-meta {
+      margin-top: 14px; font-size: 12px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
 
-    /* 4-column Quick Choice Unified Strip */
-    .quick-strip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      text-align: left;
+    .kpi-quad {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
     }
-    .quick-cell {
-      padding: 20px 22px;
-      border: none;
-      background: transparent;
-      border-right: 1px solid var(--border);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: left;
-      transition: background-color 0.15s ease;
+    .kpi-tile {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg); padding: 14px 16px; text-align: left;
+      cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+      transition: border-color 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
     }
-    .quick-cell:last-child { border-right: none; }
-    .quick-cell:hover { background: var(--surface-hover); }
-    .quick-prompt { font-size: 12px; color: var(--text-muted); }
-    .quick-title { font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; margin-bottom: 10px; }
-    .quick-item { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .quick-price {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--accent-text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
-    }
-    .hero-hint {
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .hero-hint button {
-      background: none; border: none; padding: 0; cursor: pointer;
-      color: var(--text); font-weight: 600;
-    }
-    .hero-hint button:hover { color: var(--accent-text); text-decoration: underline; }
+    .kpi-tile:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-1px); }
+    .kpi-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-val { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.25; }
+    .kpi-val.accent { color: var(--accent-text); }
+    .kpi-val.excl { color: var(--excl); }
+    .kpi-sub { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-    /* Cards & Grids */
+    /* Cards & Layout */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+      overflow: hidden; scroll-margin-top: 72px;
     }
     .card-header {
-      padding: 18px 22px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      padding: 16px 20px 12px; display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
-    .card-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin: 0;
-      color: var(--text);
-    }
-    .card-desc {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin: 4px 0 0;
-      line-height: 1.5;
-    }
-    .card-arrow {
-      color: var(--text-muted);
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 6px;
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
-    .card-arrow:hover { color: var(--text); background: var(--surface-subtle); }
+    .card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; margin: 0; color: var(--text); }
+    .card-desc { font-size: 12.5px; color: var(--text-muted); margin: 3px 0 0; line-height: 1.5; }
     .card-footer {
-      padding: 12px 22px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--text-muted);
+      padding: 11px 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--text-muted);
+      background: var(--surface-hover);
     }
     .footer-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
     .text-link-btn {
       background: none; border: none; padding: 0; cursor: pointer;
-      color: var(--text); font-weight: 600; font-size: 12.5px;
+      color: var(--accent-text); font-weight: 600; font-size: 12.5px;
       display: inline-flex; align-items: center; gap: 4px;
     }
-    .text-link-btn:hover { color: var(--accent-text); text-decoration: underline; }
+    .text-link-btn:hover { text-decoration: underline; }
 
-    /* Overview 2/3 + 1/3 Split */
-    .split-main {
-      display: grid;
-      grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
-      gap: 18px;
-      margin-top: 20px;
-      align-items: start;
-    }
     .split-even {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-top: 18px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px; margin-top: 18px; align-items: start;
     }
+
+    /* Compact stacked 16688 list (distinct from PriceAI's 3x2 box grid!) */
+    .deal-list { border-top: 1px solid var(--border); }
+    .deal-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; border-bottom: 1px solid var(--border);
+      text-decoration: none; color: inherit; transition: background-color 0.12s ease;
+    }
+    .deal-row:last-child { border-bottom: none; }
+    .deal-row:hover { background: var(--accent-soft); text-decoration: none; }
+    .deal-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .deal-name { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .deal-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .deal-right { text-align: right; flex-shrink: 0; }
+    .deal-price { font-size: 15px; font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+
+    /* Inline card tab switcher (Official API / Public Gateways) */
+    .inline-tabs {
+      display: inline-flex; gap: 2px; padding: 3px;
+      background: var(--surface-subtle); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .inline-tab {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 4px 10px; border-radius: 5px; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap;
+    }
+    .inline-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    /* Horizontal Guide Chips Strip */
+    .guide-strip-card { margin-top: 18px; }
+    .guide-chips {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px; padding: 4px 20px 18px;
+    }
+    .guide-chip {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg); padding: 12px 14px; text-align: left;
+      cursor: pointer; transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .guide-chip:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .guide-chip-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .guide-chip-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Collapsible FAQ Accordion (distinct from PriceAI's expanded 2x3 grid!) */
+    .faq-section { margin-top: 18px; }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-item summary {
+      padding: 14px 20px; font-size: 13.5px; font-weight: 600; color: var(--text);
+      cursor: pointer; list-style: none; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 16px; font-weight: 400; color: var(--text-muted); flex-shrink: 0; }
+    .faq-item[open] summary::after { content: "−"; color: var(--accent-text); }
+    .faq-item summary:hover { background: var(--surface-hover); }
+    .faq-a { padding: 0 20px 15px; margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.65; }
 
     /* Tables */
     .table-wrap { width: 100%; overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 540px;
-    }
-    table.compact { min-width: 420px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    table.compact { min-width: 400px; }
     thead th {
-      text-align: left;
-      padding: 10px 16px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
-      white-space: nowrap;
+      text-align: left; padding: 10px 16px; font-size: 11.5px; font-weight: 600;
+      color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle); white-space: nowrap;
     }
     thead th.sortable { cursor: pointer; user-select: none; }
     thead th.sortable:hover { color: var(--text); }
     thead th.right, tbody td.right { text-align: right; }
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background-color 0.12s ease;
-    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background-color 0.12s ease; }
     tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: var(--surface-hover); }
-    tbody td {
-      padding: 13px 16px;
-      vertical-align: middle;
-      font-size: 13.5px;
-    }
-    .entity-cell {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 170px;
-    }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: var(--accent-soft); }
+    tbody td { padding: 12px 16px; vertical-align: middle; font-size: 13.5px; }
+
+    .entity-cell { display: flex; align-items: center; gap: 10px; min-width: 170px; }
     .provider-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
+      width: 28px; height: 28px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 800; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text);
     }
-    .provider-badge.openai { background: #eff6f3; color: #0f3d2e; border-color: #d2e7de; }
-    .provider-badge.claude { background: #fdf3ee; color: #9a3412; border-color: #f4d8c8; }
-    .provider-badge.gemini { background: #eff4fd; color: #1d4ed8; border-color: #d4e2fb; }
-    .provider-badge.grok { background: #f2f3f5; color: #111827; border-color: #d9dde3; }
-    .provider-badge.deepseek { background: #edf3fc; color: #1e40af; border-color: #cdddf7; }
-    .provider-badge.qwen { background: #f4f1fc; color: #5b21b6; border-color: #ded6f7; }
-    .provider-badge.kimi { background: #f3f4f6; color: #111827; border-color: #d1d5db; }
-    .provider-badge.glm { background: #eef6ff; color: #0369a1; border-color: #cce3fb; }
-    html[data-theme="dark"] .provider-badge.openai { background: #142820; color: #6ee7b7; border-color: #1f4536; }
-    html[data-theme="dark"] .provider-badge.claude { background: #2c1b14; color: #fdba74; border-color: #4b2d21; }
-    html[data-theme="dark"] .provider-badge.gemini { background: #162238; color: #93c5fd; border-color: #253b61; }
-    html[data-theme="dark"] .provider-badge.grok { background: #202428; color: #e5e7eb; border-color: #343b42; }
-    html[data-theme="dark"] .provider-badge.deepseek { background: #152136; color: #93c5fd; border-color: #253a5e; }
-    html[data-theme="dark"] .provider-badge.qwen { background: #211a34; color: #c4b5fd; border-color: #3a2e5c; }
-    html[data-theme="dark"] .provider-badge.kimi { background: #1f2428; color: #e5e7eb; border-color: #323940; }
-    html[data-theme="dark"] .provider-badge.glm { background: #122638; color: #7dd3fc; border-color: #1f4261; }
+    .provider-badge.openai { background: #eef4ff; color: #1e40af; border-color: #c7d9fd; }
+    .provider-badge.claude { background: #fff1eb; color: #9a3412; border-color: #f6d3c2; }
+    .provider-badge.gemini { background: #eff6ff; color: #0369a1; border-color: #c4e1fa; }
+    .provider-badge.grok { background: #f4f4f5; color: #18181b; border-color: #d4d4d8; }
+    .provider-badge.deepseek { background: #eef2ff; color: #3730a3; border-color: #cbd2fc; }
+    .provider-badge.qwen { background: #f5f3ff; color: #5b21b6; border-color: #ddd6fe; }
+    .provider-badge.kimi { background: #f4f4f5; color: #27272a; border-color: #d4d4d8; }
+    .provider-badge.glm { background: #ecfeff; color: #0e7490; border-color: #bae6fd; }
+    html[data-theme="dark"] .provider-badge.openai { background: #172540; color: #93c5fd; border-color: #253d6b; }
+    html[data-theme="dark"] .provider-badge.claude { background: #2d1c14; color: #fdba74; border-color: #4f2f21; }
+    html[data-theme="dark"] .provider-badge.gemini { background: #112438; color: #7dd3fc; border-color: #1f4162; }
+    html[data-theme="dark"] .provider-badge.grok { background: #23262d; color: #e4e4e7; border-color: #363a45; }
+    html[data-theme="dark"] .provider-badge.deepseek { background: #1b1f3b; color: #a5b4fc; border-color: #2c3361; }
+    html[data-theme="dark"] .provider-badge.qwen { background: #221a36; color: #c4b5fd; border-color: #3a2b5c; }
+    html[data-theme="dark"] .provider-badge.kimi { background: #22252b; color: #e4e4e7; border-color: #363a45; }
+    html[data-theme="dark"] .provider-badge.glm { background: #11272e; color: #67e8f9; border-color: #1c4450; }
 
     .cell-main { font-weight: 600; color: var(--text); line-height: 1.3; }
     .cell-sub { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; margin-top: 2px; }
-    .save-tag { font-size: 11.5px; font-weight: 600; color: var(--accent-text); margin-top: 2px; }
-    .warn-tag { font-size: 11.5px; font-weight: 600; color: var(--amber); margin-top: 2px; }
+    .save-tag { font-size: 11.5px; font-weight: 700; color: var(--excl); margin-top: 2px; }
+    .warn-tag { font-size: 11.5px; font-weight: 700; color: var(--amber); margin-top: 2px; }
     .rank-num {
-      display: inline-flex; width: 20px; height: 20px; border-radius: 6px;
-      align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600;
+      display: inline-flex; width: 20px; height: 20px; border-radius: 5px;
+      align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
       background: var(--surface-subtle); color: var(--text-muted); flex-shrink: 0;
     }
+
     .tag {
       display: inline-flex; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px;
       border: 1px solid var(--border); background: var(--surface-subtle); color: var(--text-secondary);
       white-space: nowrap;
     }
-    .tag.ok { background: var(--accent-soft); color: var(--accent-text); border-color: var(--banner-border); }
+    .tag.ok { background: var(--accent-soft); color: var(--accent-text); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }
     .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 28%, transparent); }
     .tag.danger { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 28%, transparent); }
+    .tag.exclusive { background: var(--excl-soft); color: var(--excl); border-color: var(--excl-border); }
+    .tag.shared { background: var(--shar-soft); color: var(--shar); border-color: var(--shar-border); }
 
-    /* Guides Sidebar */
-    .guide-list { border-top: 1px solid var(--border); }
-    .guide-item {
-      width: 100%; background: none; border: none; border-bottom: 1px solid var(--border);
-      padding: 13px 20px; text-align: left; cursor: pointer; display: block;
-      transition: background-color 0.12s ease;
-    }
-    .guide-item:last-child { border-bottom: none; }
-    .guide-item:hover { background: var(--surface-hover); }
-    .guide-item-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
-    .guide-item-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-    /* 3x2 Channel Grid */
-    .grid-3x2 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding: 4px 22px 20px;
-    }
-    .mini-card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-    .mini-card:hover { border-color: var(--border-strong); background: var(--surface-hover); }
-    .mini-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .mini-title { font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .mini-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
-    .mini-right { text-align: right; flex-shrink: 0; }
-    .mini-price { font-size: 14px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
-
-    /* FAQ Static 2-col grid */
-    .faq-section { margin-top: 22px; }
-    .faq-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--border);
-      border-top: 1px solid var(--border);
-    }
-    .faq-item {
-      background: var(--surface);
-      padding: 18px 22px;
-    }
-    .faq-q { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 6px; }
-    .faq-a { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.65; }
-
-    /* Toolbar for sub-views */
-    .view-header {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-    .view-header h2 {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 600;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-    .view-header p { margin: 4px 0 0; color: var(--text-secondary); font-size: 13.5px; }
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .search-input {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 12.5px;
-      min-width: 190px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); background: var(--surface); }
-    .filter-pill {
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .filter-pill.active {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: var(--banner-border);
-      font-weight: 600;
-    }
-
-    /* Calculator Panel */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 22px;
-      border-top: 1px solid var(--border);
-      background: var(--surface-subtle);
-    }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
-    .field input, .field select, .field textarea {
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
-    .calc-results {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      padding: 16px 22px;
-      border-top: 1px solid var(--border);
-    }
-    .metric-box {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface-hover);
-    }
-    .metric-label { font-size: 11.5px; color: var(--text-muted); }
-    .metric-val { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
-    .metric-val.green { color: var(--accent-text); }
-
-    /* Guides Full View */
-    .guides-full {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .guide-card-body { padding: 18px 22px; font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
-    .guide-card-body p { margin: 0 0 8px; }
-    .guide-card-body ul { margin: 6px 0 0; padding-left: 18px; }
-    .guide-card-body li { margin-bottom: 4px; }
-    .guide-card-body code {
-      background: var(--surface-subtle); padding: 1px 5px; border-radius: 5px;
-      font-family: var(--font-mono); font-size: 12px; color: var(--text);
-    }
-
-    /* Footer */
-    .site-footer {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
-    .footer-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
-    .footer-nav button, .footer-nav a {
-      background: none; border: none; padding: 0; cursor: pointer;
-      color: var(--text-secondary); font-weight: 500; font-size: 13px;
-      display: inline-flex; align-items: center; gap: 5px;
-    }
-    .footer-nav button:hover, .footer-nav a:hover { color: var(--accent-text); text-decoration: underline; }
-    .disclaimer { max-width: 780px; font-size: 12px; color: var(--text-muted); line-height: 1.6; }
-
-    /* Modal / Drawer */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(10, 15, 13, 0.52);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      width: 100%;
-      max-width: 680px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
-    .modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .modal-foot {
-      padding: 12px 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--nav-active-bg);
-      color: var(--nav-active-text);
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 99;
-      box-shadow: var(--shadow-md);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .view { display: none; }
-    .view.active { display: block; }
-
-    /* Delete tiny button */
-    .del-btn {
-      background: none; border: 1px solid var(--border); border-radius: 6px;
-      padding: 2px 7px; font-size: 11.5px; color: var(--text-muted); cursor: pointer;
-    }
-    .del-btn:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
-
-
-    html { scroll-padding-top: 76px; }
-    .card, article.card { scroll-margin-top: 76px; }
-    tbody tr.clickable { cursor: pointer; }
-    tbody tr.clickable:hover { background: var(--accent-soft); }
-    html[data-theme="dark"] tbody tr.clickable:hover { background: rgba(52, 211, 153, 0.08); }
-    .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
+    .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: nowrap; }
     .act-btn {
       background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
-      padding: 3px 8px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary);
-      cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;
+      padding: 3px 8px; font-size: 11.5px; font-weight: 600; color: var(--text-secondary);
+      cursor: pointer; white-space: nowrap; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 3px;
       transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
     }
     .act-btn:hover { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
@@ -810,117 +372,208 @@
     .sort-ind { margin-left: 3px; font-size: 10.5px; color: var(--text-muted); }
     th.sortable.active-sort { color: var(--text); }
     th.sortable.active-sort .sort-ind { color: var(--accent-text); }
-    @keyframes guidePulse {
-      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); border-color: var(--accent); }
-      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); border-color: var(--accent); }
-      100% { box-shadow: var(--shadow-sm); border-color: var(--border); }
-    }
-    .guide-highlight { animation: guidePulse 1.6s ease-out; }
-    .detail-hint {
-      font-size: 12px; color: var(--text-secondary); background: var(--surface-subtle);
-      border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .toast { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
-    .toast.show { pointer-events: auto; }
-    .toast-undo {
-      background: rgba(255,255,255,0.16); color: inherit; border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 9999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    }
-    html[data-theme="dark"] .toast-undo { background: rgba(0,0,0,0.12); border-color: rgba(0,0,0,0.22); }
-    .row-click-hint { font-size: 11.5px; color: var(--text-muted); margin-left: auto; }
-    .calc-note-bar { padding: 8px 22px; border-top: 1px solid var(--border); background: var(--surface-hover); font-size: 12px; color: var(--text-secondary); display: none; }
-    .calc-note-bar.show { display: block; }
 
-
-    .access-tabs {
-      display: inline-flex; align-items: center; gap: 3px; padding: 4px;
-      border-radius: var(--radius-pill); background: var(--surface-subtle);
-      border: 1px solid var(--border); flex-wrap: wrap;
-    }
-    .access-tab {
-      border: none; background: transparent; color: var(--text-secondary);
-      padding: 6px 14px; border-radius: var(--radius-pill); font-size: 12.5px;
-      font-weight: 600; cursor: pointer; white-space: nowrap;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-    .access-tab:hover { color: var(--text); }
-    .access-tab.active { background: var(--nav-active-bg); color: var(--nav-active-text); }
-    .access-tab.active[data-access="独享"] { background: var(--accent); color: #ffffff; }
-    html[data-theme="dark"] .access-tab.active[data-access="独享"] { background: #10b981; color: #052e16; }
-    .access-tab.active[data-access="共享"] { background: var(--danger); color: #ffffff; }
-    html[data-theme="dark"] .access-tab.active[data-access="共享"] { background: #ef4444; color: #ffffff; }
+    /* Segmented 独享 / 共享 bar */
     .access-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
       flex-wrap: wrap;
     }
+    .access-tabs {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px;
+      border-radius: var(--radius-sm); background: var(--surface-subtle);
+      border: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .access-tab {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 6px 13px; border-radius: 5px; font-size: 12.5px;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .access-tab:hover { color: var(--text); }
+    .access-tab.active { background: var(--text); color: var(--surface); }
+    .access-tab.active[data-access="独享"] { background: var(--excl); color: #ffffff; }
+    html[data-theme="dark"] .access-tab.active[data-access="独享"] { background: #14b8a6; color: #042f2e; }
+    .access-tab.active[data-access="共享"] { background: var(--shar); color: #ffffff; }
     .access-summary { font-size: 12px; color: var(--text-muted); }
-    .tag.exclusive { background: var(--accent-soft); color: var(--accent-text); border-color: var(--banner-border); }
-    .tag.shared { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
     .group-row td {
       background: var(--surface-subtle); padding: 8px 16px; font-size: 12px;
       font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border);
     }
 
+    /* Sub-view Headers & Toolbars */
+    .view-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .view-header h2 { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.025em; }
+    .view-header p { margin: 4px 0 0; color: var(--text-secondary); font-size: 13px; max-width: 780px; }
+    .toolbar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 11px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+    }
+    .search-input {
+      padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+      background: var(--surface-subtle); color: var(--text); font-size: 12.5px;
+      min-width: 190px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: var(--surface); }
+    .filter-pill {
+      padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text-secondary); font-size: 12px;
+      font-weight: 600; cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--accent-soft); color: var(--accent-text);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+    .row-click-hint { font-size: 11.5px; color: var(--text-muted); margin-left: auto; }
+
+    /* Calculator */
+    .calc-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      padding: 16px 20px; border-top: 1px solid var(--border); background: var(--surface-subtle);
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); }
+    .field input, .field select, .field textarea {
+      padding: 7px 10px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--surface); color: var(--text); font-size: 13px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .calc-note-bar { padding: 8px 20px; border-top: 1px solid var(--border); background: var(--accent-soft); font-size: 12px; color: var(--accent-text); display: none; }
+    .calc-note-bar.show { display: block; }
+    .calc-results {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+      padding: 16px 20px; border-top: 1px solid var(--border);
+    }
+    .metric-box {
+      padding: 12px 14px; border: 1px solid var(--border);
+      border-radius: var(--radius-md); background: var(--bg);
+    }
+    .metric-label { font-size: 11.5px; color: var(--text-muted); }
+    .metric-val { font-size: 20px; font-weight: 800; margin-top: 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .metric-val.green { color: var(--excl); }
+
+    /* Guides Full */
+    .guides-full { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .guide-card-body { padding: 14px 20px 18px; font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+    .guide-card-body p { margin: 0 0 8px; }
+    .guide-card-body ul { margin: 6px 0 0; padding-left: 18px; }
+    .guide-card-body li { margin-bottom: 4px; }
+    .guide-card-body code {
+      background: var(--surface-subtle); padding: 1px 5px; border-radius: 4px;
+      font-family: var(--font-mono); font-size: 12px; color: var(--text);
+    }
+    @keyframes guidePulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); border-color: var(--accent); }
+      70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); border-color: var(--accent); }
+      100% { box-shadow: var(--shadow-sm); border-color: var(--border); }
+    }
+    .guide-highlight { animation: guidePulse 1.5s ease-out; }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--text-muted);
+    }
+    .footer-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-nav button, .footer-nav a {
+      background: none; border: none; padding: 0; cursor: pointer;
+      color: var(--text-secondary); font-weight: 600; font-size: 12.5px;
+    }
+    .footer-nav button:hover, .footer-nav a:hover { color: var(--accent-text); text-decoration: underline; }
+    .disclaimer { max-width: 780px; font-size: 11.5px; color: var(--text-muted); line-height: 1.55; }
+
+    /* Modals & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(16, 17, 20, 0.56);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+      width: 100%; max-width: 680px; max-height: 88vh;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head {
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+    .modal-body { padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot {
+      padding: 12px 20px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+    }
+    .detail-hint {
+      font-size: 12px; color: var(--text-secondary); background: var(--surface-subtle);
+      border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: var(--text); color: var(--surface); padding: 8px 16px;
+      border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99; box-shadow: var(--shadow-md); display: inline-flex; align-items: center; gap: 10px;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-undo {
+      background: rgba(255,255,255,0.18); color: inherit; border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 9999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
     /* Responsive */
     @media (max-width: 1024px) {
-      .split-main { grid-template-columns: 1fr; }
-      .grid-3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-asym { grid-template-columns: 1fr; padding: 22px; }
+      .guide-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 820px) {
-      .header-inner { flex-wrap: wrap; padding: 10px 14px; }
-      .main-nav { order: 3; width: 100%; justify-content: flex-start; }
-      .quick-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .quick-cell:nth-child(2) { border-right: none; }
-      .quick-cell:nth-child(1), .quick-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
-      .split-even, .faq-grid, .guides-full { grid-template-columns: 1fr; }
+      .header-inner { height: auto; flex-wrap: wrap; padding: 10px 14px 0; gap: 10px; }
+      .main-nav { order: 3; width: 100%; height: 38px; border-top: 1px solid var(--border); margin: 2px -14px 0; padding: 0 10px; }
+      .header-actions { margin-left: auto; }
+      .split-even, .guides-full { grid-template-columns: 1fr; }
       .calc-results, .row-3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .container { padding: 20px 12px 68px; }
-      .quick-strip { grid-template-columns: 1fr; }
-      .quick-cell { border-right: none; border-bottom: 1px solid var(--border); }
-      .quick-cell:last-child { border-bottom: none; }
-      .grid-3x2 { grid-template-columns: 1fr; padding: 4px 14px 16px; }
+      .container { padding: 16px 12px 52px; }
+      .kpi-quad, .guide-chips, .row-2, .calc-grid { grid-template-columns: 1fr; }
       .fx-chip { display: none; }
-      .row-2, .calc-grid { grid-template-columns: 1fr; }
+      .site-footer { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
 <body>
-  <div class="notice-bar" id="noticeBar">
-    <span class="notice-pill">说明</span>
-    <span class="notice-text">
-      已直抓 72 条商品实时价格（2026-12-21）（含 51 个 16688 /goods/ 直购下单页） · 已踢除 3 个下架单品 · 独享/共享分开展示 · 零 AFF
-      <button class="notice-link" id="openDataFromBanner" type="button">导入 / 编辑我的数据 →</button>
-    </span>
-    <button class="notice-close" id="closeNotice" type="button" aria-label="关闭通知">×</button>
-  </div>
-
   <header class="site-header">
     <div class="header-inner">
-      <button class="brand" id="brandHome" type="button" aria-label="返回首页">
+      <button class="brand" id="brandHome" type="button" aria-label="返回总览">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="12" width="4" height="8" rx="1"></rect>
-            <rect x="10" y="7" width="4" height="13" rx="1"></rect>
-            <rect x="17" y="4" width="4" height="16" rx="1"></rect>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16L9.5 10.5L13.5 14L20 7"></path>
+            <path d="M15 7H20V12"></path>
           </svg>
         </span>
         <span>
           <div class="brand-name">AI CostBoard</div>
-          <div class="brand-sub">个人比价工作台</div>
+          <div class="brand-tag">实价看板 · 2026</div>
         </span>
       </button>
 
       <nav class="main-nav" aria-label="主导航" id="mainNav">
-        <button class="nav-btn active" data-view="home" type="button">首页</button>
-        <button class="nav-btn" data-view="channels" type="button">第三方报价</button>
+        <button class="nav-btn active" data-view="home" type="button">总览</button>
+        <button class="nav-btn" data-view="channels" type="button">第三方直购</button>
         <button class="nav-btn" data-view="official-sub" type="button">官方订阅</button>
         <button class="nav-btn" data-view="official-api" type="button">官方 API</button>
-        <button class="nav-btn" data-view="relay-api" type="button">中转 API</button>
+        <button class="nav-btn" data-view="relay-api" type="button">中转网关</button>
         <button class="nav-btn" data-view="guides" type="button">指南</button>
       </nav>
 
@@ -930,15 +583,12 @@
           <input id="fxInput" type="number" step="0.01" min="1" max="20" value="6.71" aria-label="美元兑人民币汇率" />
         </label>
         <button class="pill-btn" id="openDataBtn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          数据管理
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          数据
         </button>
         <button class="icon-btn" id="themeToggle" type="button" title="切换明暗主题" aria-label="切换明暗主题">
-          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <a class="icon-btn" href="https://github.com/ZhifuXue/ai-costboard" target="_blank" rel="noopener noreferrer" title="GitHub 源码 (ZhifuXue/ai-costboard)" aria-label="GitHub 源码">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-        </a>
       </div>
     </div>
   </header>
@@ -946,165 +596,162 @@
   <main class="container">
     <!-- HOME VIEW -->
     <section class="view active" id="view-home">
-      <div class="hero">
-        <h1>AI 订阅与 API 比价</h1>
-        <p class="hero-sub">ChatGPT、Claude、Gemini、Grok 怎么买更划算，先按付款方式与调用场景分清四条路径。</p>
-
-        <div class="quick-strip" role="region" aria-label="四个比价入口">
-          <button class="quick-cell" data-goto="channels" type="button">
-            <span class="quick-prompt">没有海外卡，想对比代充或成品</span>
-            <span class="quick-title">第三方报价</span>
-            <span class="quick-item" id="heroChLabel">示例 · 自录渠道低价</span>
-            <span class="quick-price" id="heroChPrice">¥— 起</span>
-          </button>
-          <button class="quick-cell" data-goto="official-sub" type="button">
-            <span class="quick-prompt">有海外卡，想直接官方订阅</span>
-            <span class="quick-title">官方订阅</span>
-            <span class="quick-item" id="heroSubLabel">ChatGPT Plus 美区参考</span>
-            <span class="quick-price" id="heroSubPrice">¥—</span>
-          </button>
-          <button class="quick-cell" data-goto="official-api" type="button">
-            <span class="quick-prompt">写程序，直接和模型厂商结算</span>
-            <span class="quick-title">官方 API</span>
-            <span class="quick-item" id="heroApiLabel">DeepSeek V4.1 Flash 离峰输入</span>
-            <span class="quick-price" id="heroApiPrice">$0.15 / 百万</span>
-          </button>
-          <button class="quick-cell" data-goto="relay-api" type="button">
-            <span class="quick-prompt">对比充值系数与模型倍率</span>
-            <span class="quick-title">中转 API</span>
-            <span class="quick-item" id="heroRelayLabel">示例 · 官方 $1 用量折合</span>
-            <span class="quick-price" id="heroRelayPrice">¥— 起</span>
-          </button>
-        </div>
-
-        <p class="hero-hint">还是不知道选哪个？<button type="button" data-goto="guides">两分钟看懂四个模块</button></p>
-      </div>
-
-      <div class="split-main">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">AI 会员：官方价与自录报价对比</h2>
-              <p class="card-desc">官方美区价与低价区参考（来源：OpenTheRank / Apple App Store 2026-12 公开统计）均按上方汇率实时换算；第三方价格为公开搜索参考，下单前请点原站核验。</p>
-            </div>
-            <button class="card-arrow" data-goto="official-sub" type="button" aria-label="查看官方订阅全部">›</button>
+      <div class="hero-asym">
+        <div class="hero-left">
+          <h1>AI 订阅与 API 实价看板</h1>
+          <p class="hero-sub">汇总官方美区、App Store 全球低价区、72 条实时直购商品价（独享 / 共享已分开），以及主流模型官方 API 与公开网关。</p>
+          <div class="hero-ctas">
+            <button class="pill-btn primary" data-goto="channels" type="button">浏览全部直购实价 →</button>
+            <button class="pill-btn" data-goto="relay-api" type="button">计算 API 真实倍率</button>
           </div>
-          <div class="table-wrap">
-            <table id="homeSubTable">
-              <thead>
-                <tr>
-                  <th>会员</th>
-                  <th class="right">官方美区价</th>
-                  <th class="right">低价区参考</th>
-                  <th class="right">自录/示例价</th>
-                  <th class="right">来源状态</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="card-footer">
-            <div class="footer-links">
-              <button class="text-link-btn" data-goto="official-sub" type="button">看全部官方订阅</button>
-              <button class="text-link-btn" data-goto="channels" type="button">管理第三方报价</button>
-              <span class="cell-sub">点击任意行可编辑自录价</span>
-            </div>
-            <span id="homeUpdatedMeta">汇率 USD/CNY = 6.71 · 官方公开页核验 2026-12</span>
+          <div class="hero-meta">
+            <span>直链商品下单页（无推广码）</span>
+            <span id="homeUpdatedMeta">汇率 USD/CNY = 6.71 · 2026-12 核验</span>
           </div>
         </div>
 
-        <aside class="card">
-          <div class="card-header">
-            <h2 class="card-title">不知道怎么买，先看指南</h2>
-            <button class="card-arrow" data-goto="guides" type="button" aria-label="查看全部指南">›</button>
-          </div>
-          <div class="guide-list" id="homeGuideList"></div>
-          <div class="card-footer">
-            <button class="text-link-btn" data-goto="guides" type="button">全部指南</button>
-            <button class="text-link-btn" id="openAppsScriptGuide" type="button">Drive 部署说明</button>
-          </div>
-        </aside>
+        <div class="kpi-quad" role="region" aria-label="核心低价指标">
+          <button class="kpi-tile" data-goto="channels" type="button">
+            <span class="kpi-label">第三方独享 / 共享</span>
+            <span class="kpi-val excl" id="heroChPrice">独享 ¥108 起</span>
+            <span class="kpi-sub" id="heroChLabel">Plus 正价独享 · 共享 ¥29 起</span>
+          </button>
+          <button class="kpi-tile" data-goto="official-sub" type="button">
+            <span class="kpi-label">官方最低区参考</span>
+            <span class="kpi-val accent" id="heroSubPrice">¥104.41</span>
+            <span class="kpi-sub" id="heroSubLabel">ChatGPT Plus · 菲律宾 App Store</span>
+          </button>
+          <button class="kpi-tile" data-goto="official-api" type="button">
+            <span class="kpi-label">主流官方 API 入门</span>
+            <span class="kpi-val" id="heroApiPrice">$0.15 / 百万</span>
+            <span class="kpi-sub" id="heroApiLabel">DeepSeek V4.1 Flash 输入</span>
+          </button>
+          <button class="kpi-tile" data-goto="relay-api" type="button">
+            <span class="kpi-label">公开模型网关</span>
+            <span class="kpi-val" id="heroRelayPrice">官价 ≈ ¥6.71</span>
+            <span class="kpi-sub" id="heroRelayLabel">已直连 10 个公开网关</span>
+          </button>
+        </div>
       </div>
 
-      <section class="card" style="margin-top:18px;">
+      <!-- Full-width Membership Comparison Table -->
+      <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">常见低价品类清单（可自录对比）</h2>
-            <p class="card-desc">以下均为 2026-12-21 实抓有货的 16688 直购单品（点击直接跳 /goods/ 下单页）。完整目录（独享与共享已分开）请点下方查看。</p>
+            <h2 class="card-title">AI 会员横向比价：美区官价 vs 全球低价区 vs 第三方独享直购</h2>
+            <p class="card-desc">右侧「第三方独享最低」仅统计有货单件直充/独享价（剔除 20 件起购与缺货单品），点击价格直接跳对应商品下单页。</p>
           </div>
-          <button class="card-arrow" data-goto="channels" type="button" aria-label="进入第三方报价">›</button>
+          <div class="footer-links">
+            <button class="text-link-btn" data-goto="official-sub" type="button">全部官方档位 →</button>
+          </div>
         </div>
-        <div class="grid-3x2" id="homeMiniGrid"></div>
+        <div class="table-wrap">
+          <table id="homeSubTable">
+            <thead>
+              <tr>
+                <th>会员</th>
+                <th class="right">官方美区价</th>
+                <th class="right">低价区参考</th>
+                <th class="right">第三方独享最低</th>
+                <th class="right">官方入口</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
         <div class="card-footer">
-          <button class="text-link-btn" data-goto="channels" type="button">浏览全部直购商家（已按独享 / 共享分开）</button>
-          <a class="text-link-btn" href="https://opentherank.com/ai-pricing/" target="_blank" rel="noopener noreferrer">查看全球低价区总表 ↗</a>
+          <div class="footer-links">
+            <button class="text-link-btn" data-goto="channels" type="button">查看全部 77 条直购报价（独享 / 共享分开）</button>
+          </div>
+          <span>点击任意行可手动微调自录价</span>
         </div>
-      </section>
+      </div>
 
+      <!-- 50/50 Split: Compact 16688 Live Deals List + Tabbed API/Gateway Card -->
       <div class="split-even">
         <div class="card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">中转 API：倍率对比（示例模板）</h2>
-              <p class="card-desc">直连正规公开多模型网关（OpenRouter、硅基流动、火山方舟、阿里云百炼、DeepInfra、Together 等）。海外按美元实价折合人民币 ≈ ¥<span class="num" id="fxHintInRelay">6.71</span> / $1。</p>
+              <h2 class="card-title">16688 精选有货直购（独享单件）</h2>
+              <p class="card-desc">2026-12-21 实抓有货，点击直接跳 /goods/G... 下单页。</p>
             </div>
-            <button class="card-arrow" data-goto="relay-api" type="button" aria-label="进入中转 API">›</button>
+            <button class="text-link-btn" data-goto="channels" type="button">全部 51 个 →</button>
           </div>
-          <div class="table-wrap">
-            <table class="compact" id="homeRelayTable">
-              <thead>
-                <tr>
-                  <th>站点</th>
-                  <th class="right">GPT</th>
-                  <th class="right">Claude</th>
-                  <th class="right">Gemini</th>
-                  <th class="right">可用率</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
+          <div class="deal-list" id="homeMiniGrid"></div>
           <div class="card-footer">
-            <div class="footer-links">
-              <button class="text-link-btn" data-goto="relay-api" type="button">打开真实倍率计算器</button>
-            </div>
-            <a class="text-link-btn" href="https://openrouter.ai/pricing" target="_blank" rel="noopener noreferrer">OpenRouter 实价 ↗</a>
+            <span>不含共享拼车、缺货与 20 件起购批发单</span>
+            <button class="text-link-btn" data-goto="channels" type="button">按品牌筛选</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-header">
+          <div class="card-header" style="align-items:center;">
             <div>
-              <h2 class="card-title">官方 API：主流模型价格</h2>
-              <p class="card-desc">各模型厂商公开接口参考价（美元 / 每百万 token，Standard 输入 / 输出）。点击模型可直达官方文档。</p>
+              <h2 class="card-title" id="homeRightTitle">主流官方 API 费率</h2>
+              <p class="card-desc" id="homeRightDesc">每百万 token 美元参考价（Standard 输入 / 输出）。</p>
             </div>
-            <button class="card-arrow" data-goto="official-api" type="button" aria-label="进入官方 API">›</button>
+            <div class="inline-tabs" role="tablist" aria-label="切换 API 与网关视图">
+              <button class="inline-tab active" data-home-rtab="api" type="button">官方 API</button>
+              <button class="inline-tab" data-home-rtab="relay" type="button">公开网关</button>
+            </div>
           </div>
-          <div class="table-wrap">
-            <table class="compact" id="homeApiTable">
-              <thead>
-                <tr>
-                  <th>模型</th>
-                  <th class="right">输入</th>
-                  <th class="right">输出</th>
-                  <th class="right">上下文</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+          <div id="homeRightApiWrap">
+            <div class="table-wrap">
+              <table class="compact" id="homeApiTable">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th class="right">输入</th>
+                    <th class="right">输出</th>
+                    <th class="right">上下文</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div id="homeRightRelayWrap" style="display:none;">
+            <div class="table-wrap">
+              <table class="compact" id="homeRelayTable">
+                <thead>
+                  <tr>
+                    <th>平台</th>
+                    <th class="right">GPT</th>
+                    <th class="right">Claude</th>
+                    <th class="right">Gemini</th>
+                    <th class="right">状态</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
           </div>
           <div class="card-footer">
-            <button class="text-link-btn" data-goto="official-api" type="button">看全部官方 API 与折合人民币价</button>
+            <div class="footer-links">
+              <button class="text-link-btn" data-goto="official-api" type="button">全部官方 API</button>
+              <button class="text-link-btn" data-goto="relay-api" type="button">打开倍率计算器</button>
+            </div>
+            <span id="fxHintInRelayWrap" style="display:none;">直付官价 ≈ ¥<span class="num" id="fxHintInRelay">6.71</span></span>
             <span>2026-12 公开文档</span>
           </div>
         </div>
       </div>
 
+      <!-- Horizontal Guide Chips -->
+      <section class="card guide-strip-card">
+        <div class="card-header">
+          <h2 class="card-title">速查指南与避坑说明</h2>
+          <button class="text-link-btn" data-goto="guides" type="button">全部指南 →</button>
+        </div>
+        <div class="guide-chips" id="homeGuideList"></div>
+      </section>
+
+      <!-- Collapsible FAQ Accordion -->
       <section class="card faq-section">
         <div class="card-header">
-          <h2 class="card-title">买之前常问的</h2>
+          <h2 class="card-title">常见问题</h2>
         </div>
-        <div class="faq-grid" id="faqGrid"></div>
+        <div class="faq-list" id="faqGrid"></div>
       </section>
     </section>
 
@@ -1339,11 +986,10 @@
       <div class="footer-nav">
         <button type="button" data-goto="guides">使用指南</button>
         <button type="button" id="openDataFooter">导入 / 导出 JSON</button>
-        <button type="button" id="openAppsScriptFooter">Drive / Apps Script 部署</button>
-        <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">致敬项目：dimthink/PriceAI</a>
+        <button type="button" id="openAppsScriptFooter">Drive 同步说明</button>
       </div>
       <div class="disclaimer">
-        <strong>非官方声明与数据来源：</strong>AI CostBoard 为 100% 原创代码实现的独立比价工具（MIT、零广告、零 AFF、零外发统计）。页面内所有外部链接均为独立全网公开搜集并直连目标原站（含厂商官网、Apple App Store、OpenTheRank、OpenRouter、硅基流动、火山方舟、阿里云百炼及公开合租平台）；第三方合租账号请自行评估隐私与封号风险。产品思路致敬 <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">dimthink/PriceAI</a>（并非官方 PriceAI）。
+        AI CostBoard · 零广告、零 AFF、零外发统计；链接直连原站（含厂商官网、App Store、16688 单品、自助充值站与公开网关）。第三方合租/卡网请自行评估封号与隐私风险。灵感参考 <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">dimthink/PriceAI</a>（非官方）。
       </div>
     </footer>
   </main>
@@ -1915,25 +1561,25 @@
 
         // Home guides sidebar (click jumps to specific guide card!)
         document.getElementById("homeGuideList").innerHTML = GUIDES.map(g =>
-          `<button class="guide-item" data-goto-guide="${esc(g.id)}" type="button">
-            <div class="guide-item-title">${esc(g.title)}</div>
-            <div class="guide-item-sub">${esc(g.sub)}</div>
+          `<button class="guide-chip" data-goto-guide="${esc(g.id)}" type="button">
+            <div class="guide-chip-title">${esc(g.title)}</div>
+            <div class="guide-chip-sub">${esc(g.sub)}</div>
           </button>`
         ).join("");
 
         // Home mini grid (6 items)
         document.getElementById("homeMiniGrid").innerHTML = state.channels.filter(c => c.category === "16688直购" && c.accessType === "独享" && c.price != null && !String(c.delivery).includes("缺货") && !String(c.delivery).includes("起购")).sort((a,b) => a.price - b.price).slice(0, 6).map(c =>
-          `<a class="mini-card" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" title="直达商品下单页：${esc(c.name)}">
-            <div class="mini-left">
+          `<a class="deal-row" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" title="直达商品下单页：${esc(c.name)}">
+            <div class="deal-left">
               <span class="provider-badge ${esc(c.vendor)}">${esc(c.badge)}</span>
               <div style="min-width:0;">
-                <div class="mini-title">${esc(c.name)}</div>
-                <div class="mini-sub">${esc(c.delivery)}</div>
+                <div class="deal-name">${esc(c.name)}</div>
+                <div class="deal-meta">${esc(c.delivery)} · ${esc(c.warranty)}</div>
               </div>
             </div>
-            <div class="mini-right">
-              <div class="mini-price">${c.price != null && c.price > 0 ? fmtCny(c.price, 0) + " 起" : "进店看价 ↗"}</div>
-              <div class="cell-sub">${esc(c.accessType || "独享")} · 去下单 ↗</div>
+            <div class="deal-right">
+              <div class="deal-price">${fmtCny(c.price)}</div>
+              <div class="cell-sub">独享 · 下单 ↗</div>
             </div>
           </a>`
         ).join("");
@@ -1968,8 +1614,8 @@
         ).join("");
 
         // FAQ
-        document.getElementById("faqGrid").innerHTML = FAQS.map(f =>
-          `<div class="faq-item"><h3 class="faq-q">${esc(f.q)}</h3><p class="faq-a">${esc(f.a)}</p></div>`
+        document.getElementById("faqGrid").innerHTML = FAQS.map((f, idx) =>
+          `<details class="faq-item"${idx === 0 ? " open" : ""}><summary>${esc(f.q)}</summary><p class="faq-a">${esc(f.a)}</p></details>`
         ).join("");
 
         // Guides Full (with stable IDs for anchor scrolling)
@@ -2493,6 +2139,16 @@
         // Explicit stop-link (<a> inside clickable rows)
         if (e.target.closest("[data-stop]")) return;
 
+        const rtab = e.target.closest("[data-home-rtab]");
+        if (rtab) {
+          const mode = rtab.dataset.homeRtab;
+          document.querySelectorAll("[data-home-rtab]").forEach(b => b.classList.toggle("active", b.dataset.homeRtab === mode));
+          document.getElementById("homeRightApiWrap").style.display = mode === "api" ? "block" : "none";
+          document.getElementById("homeRightRelayWrap").style.display = mode === "relay" ? "block" : "none";
+          document.getElementById("homeRightTitle").textContent = mode === "api" ? "主流官方 API 费率" : "公开模型网关直连";
+          document.getElementById("homeRightDesc").textContent = mode === "api" ? "每百万 token 美元参考价（Standard 输入 / 输出）。" : "海外/国内直连正规多模型网关，官价 ≈ ¥" + (Number(state.fxRate) || 6.71).toFixed(2) + " / $1。";
+          return;
+        }
         const g = e.target.closest("[data-goto]");
         if (g) { switchView(g.dataset.goto); return; }
 
@@ -2576,7 +2232,6 @@
       });
       document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllModals(); });
 
-      document.getElementById("closeNotice").addEventListener("click", () => document.getElementById("noticeBar").classList.add("hidden"));
       document.getElementById("themeToggle").addEventListener("click", () => {
         const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(cur);
@@ -2594,7 +2249,7 @@
         document.getElementById(id).addEventListener("input", updateCalculator)
       );
 
-      ["openDataBtn","openDataFromBanner","openDataFooter"].forEach(id =>
+      ["openDataBtn","openDataFooter"].forEach(id =>
         document.getElementById(id).addEventListener("click", openDataModal)
       );
       ["closeDataModal","btnCancelData"].forEach(id => document.getElementById(id).addEventListener("click", closeDataModal));
