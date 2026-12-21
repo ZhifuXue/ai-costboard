@@ -24,7 +24,7 @@ function doGet() {
       var jsonText = DriveApp.getFileById(DATA_FILE_ID).getBlob().getDataAsString("UTF-8");
       JSON.parse(jsonText); // 基础校验
       var safeJson = JSON.stringify(jsonText).replace(/</g, "\\u003c");
-      var inject = "<script>try{localStorage.setItem('ai_costboard_state_v3'," + safeJson + ");}catch(e){}<\/script>";
+      var inject = "<script>try{localStorage.setItem('ai_costboard_state_v4'," + safeJson + ");}catch(e){}<\/script>";
       html = html.replace("</head>", inject + "</head>");
     } catch (err) {
       Logger.log("读取 data-template.json 失败，使用内置数据: " + err);
