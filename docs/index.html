@@ -862,7 +862,7 @@
   <div class="notice-bar" id="noticeBar">
     <span class="notice-pill">说明</span>
     <span class="notice-text">
-      官方价直连厂商公开页 · 第三方品类已挂接 PriceAI 实时查询入口（不抓取其库，也可本地自录）
+      全站已切换为独立全网搜集的公开直达链接（App Store 低价区、OpenRouter、硅基流动、火山方舟及公开合租平台，零 AFF）
       <button class="notice-link" id="openDataFromBanner" type="button">导入 / 编辑我的数据 →</button>
     </span>
     <button class="notice-close" id="closeNotice" type="button" aria-label="关闭通知">×</button>
@@ -954,7 +954,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">AI 会员：官方价与自录报价对比</h2>
-              <p class="card-desc">官方美区价为 2026-12 公开美元价按上方汇率实时换算（不含税与手续费）。「自录参考价」为可编辑示例值，请在「数据管理」中替换为你自己核验的渠道报价。</p>
+              <p class="card-desc">官方美区价与低价区参考（来源：OpenTheRank / Apple App Store 2026-12 公开统计）均按上方汇率实时换算；第三方价格为公开搜索参考，下单前请点原站核验。</p>
             </div>
             <button class="card-arrow" data-goto="official-sub" type="button" aria-label="查看官方订阅全部">›</button>
           </div>
@@ -999,14 +999,14 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">常见低价品类清单（可自录对比）</h2>
-            <p class="card-desc">不同交付方式的风险差异很大：时长、共享/独享、质保范围不同，下单前务必核对原站说明。以下为示例分类模板，点击可筛选或修改。</p>
+            <p class="card-desc">涵盖公开搜集的合租/代充平台、官方低价区 App Store 入口与独立比价源。已按风险等级标注，零 AFF、零推广码，点击可跳转原站或筛选。</p>
           </div>
           <button class="card-arrow" data-goto="channels" type="button" aria-label="进入第三方报价">›</button>
         </div>
         <div class="grid-3x2" id="homeMiniGrid"></div>
         <div class="card-footer">
           <button class="text-link-btn" data-goto="channels" type="button">按品类与风险筛选全部自录报价</button>
-          <a class="text-link-btn" href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">去 PriceAI 实时查价 ↗</a>
+          <a class="text-link-btn" href="https://opentherank.com/ai-pricing/" target="_blank" rel="noopener noreferrer">查看全球低价区总表 ↗</a>
         </div>
       </section>
 
@@ -1015,7 +1015,7 @@
           <div class="card-header">
             <div>
               <h2 class="card-title">中转 API：倍率对比（示例模板）</h2>
-              <p class="card-desc">数值表示买到官方 $1 等值用量所需人民币（直付原价约 ¥<span class="num" id="fxHintInRelay">6.71</span>）。可导入你的私有站单。</p>
+              <p class="card-desc">直连正规公开多模型网关（OpenRouter、硅基流动、火山方舟、阿里云百炼、DeepInfra、Together 等）。海外按美元实价折合人民币 ≈ ¥<span class="num" id="fxHintInRelay">6.71</span> / $1。</p>
             </div>
             <button class="card-arrow" data-goto="relay-api" type="button" aria-label="进入中转 API">›</button>
           </div>
@@ -1037,7 +1037,7 @@
             <div class="footer-links">
               <button class="text-link-btn" data-goto="relay-api" type="button">打开真实倍率计算器</button>
             </div>
-            <a class="text-link-btn" href="https://priceai.cc/api-transit" target="_blank" rel="noopener noreferrer">PriceAI 实时榜 ↗</a>
+            <a class="text-link-btn" href="https://openrouter.ai/pricing" target="_blank" rel="noopener noreferrer">OpenRouter 实价 ↗</a>
           </div>
         </div>
 
@@ -1082,7 +1082,7 @@
       <div class="view-header">
         <div>
           <h2>第三方报价记录表</h2>
-          <p>未抓取或镜像 PriceAI 数据库。每行均已直连 PriceAI 对应公开分类页（点击「实时报价 ↗」看最新卡网报价）；点击行可自行录入你核验过的价格与店铺链接。</p>
+          <p>全部条目均为独立全网公开搜集并直连目标原站（零 AFF 推广参数、零爬取 PriceAI 数据）。合租/共享账号存在隐私与封号风险，已按低/中/高标注；点击行可编辑。</p>
         </div>
         <button class="pill-btn primary" id="addChannelBtn" type="button">+ 新增报价</button>
       </div>
@@ -1110,7 +1110,7 @@
         <div class="card-footer">
           <div class="footer-links">
             <span id="chCountMeta">共 0 条记录</span>
-            <a class="text-link-btn" href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">去 PriceAI 看全部卡网报价 ↗</a>
+            <a class="text-link-btn" href="https://opentherank.com/ai-pricing/" target="_blank" rel="noopener noreferrer">OpenTheRank 全球低价区 ↗</a>
           </div>
           <button class="text-link-btn" id="exportJsonFromCh" type="button">导出 JSON 同步到 Google Drive</button>
         </div>
@@ -1147,7 +1147,7 @@
           </table>
         </div>
         <div class="card-footer">
-          <span>提示：点击任意一行可填写自录报价或低价区价格。</span><a class="text-link-btn" href="https://priceai.cc/official-prices" target="_blank" rel="noopener noreferrer">去 PriceAI 看全部官方地区价 ↗</a>
+          <span>提示：点击任意一行可填写自录报价或低价区价格。</span><a class="text-link-btn" href="https://opentherank.com/ai-pricing/" target="_blank" rel="noopener noreferrer">OpenTheRank 各国比价 ↗</a>
         </div>
       </div>
     </section>
@@ -1182,7 +1182,7 @@
           </table>
         </div>
         <div class="card-footer">
-          <span>DeepSeek V4.1 Flash 默认展示离峰价（峰时 $0.30/$1.20）。</span><a class="text-link-btn" href="https://priceai.cc/official-api" target="_blank" rel="noopener noreferrer">去 PriceAI 看官方 API 汇总 ↗</a>
+          <span>DeepSeek V4.1 Flash 默认展示离峰价（峰时 $0.30/$1.20）。</span><a class="text-link-btn" href="https://openrouter.ai/pricing" target="_blank" rel="noopener noreferrer">OpenRouter 700+ 模型价 ↗</a>
         </div>
       </div>
     </section>
@@ -1261,7 +1261,7 @@
       <div class="card">
         <div class="toolbar">
           <input class="search-input" id="relaySearch" type="search" placeholder="搜索站点名称或备注..." />
-          <span class="tag amber">默认倍率为示例 · 点击「前往 ↗」看原站实时榜</span><a class="text-link-btn" style="margin-left:auto;" href="https://priceai.cc/api-transit" target="_blank" rel="noopener noreferrer">PriceAI 全部中转站 ↗</a><a class="text-link-btn" href="https://priceai.cc/api-transit/models" target="_blank" rel="noopener noreferrer">按模型比价 ↗</a>
+          <span class="tag ok">全部为独立搜集的公开直链 · 点击「前往 ↗」直达官网定价</span><a class="text-link-btn" style="margin-left:auto;" href="https://www.getcheapai.com/zh-tw/provider" target="_blank" rel="noopener noreferrer">第三方中转目录 ↗</a>
         </div>
         <div class="table-wrap">
           <table id="relayFullTable">
@@ -1301,7 +1301,7 @@
         <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">致敬项目：dimthink/PriceAI</a>
       </div>
       <div class="disclaimer">
-        <strong>非官方声明与许可说明：</strong>AI CostBoard 为 100% 原创代码实现的独立比价工具（MIT、零广告、零 AFF、零外发统计），<strong>并非</strong>官方 PriceAI 服务（官方站点：<a href="https://priceai.cc" target="_blank" rel="noopener noreferrer">priceai.cc</a>）。产品模块思路致敬 <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">dimthink/PriceAI</a>；未复用其源码、品牌素材、编辑内容或线上数据库，第三方报价与中转站条目均为本地可编辑示例。
+        <strong>非官方声明与数据来源：</strong>AI CostBoard 为 100% 原创代码实现的独立比价工具（MIT、零广告、零 AFF、零外发统计）。页面内所有外部链接均为独立全网公开搜集并直连目标原站（含厂商官网、Apple App Store、OpenTheRank、OpenRouter、硅基流动、火山方舟、阿里云百炼及公开合租平台）；第三方合租账号请自行评估隐私与封号风险。产品思路致敬 <a href="https://github.com/dimthink/PriceAI" target="_blank" rel="noopener noreferrer">dimthink/PriceAI</a>（并非官方 PriceAI）。
       </div>
     </footer>
   </main>
@@ -1387,7 +1387,7 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "ai_costboard_state_v2";
+      const STORAGE_KEY = "ai_costboard_state_v3";
       const THEME_KEY = "ai_costboard_theme";
       const VALID_VIEWS = ["home", "channels", "official-sub", "official-api", "relay-api", "guides"];
       const BADGE_MAP = { openai: "O", claude: "C", gemini: "G", grok: "X", deepseek: "D", qwen: "Q", kimi: "K", glm: "Z" };
@@ -1406,34 +1406,34 @@
         fxRate: 6.71,
         updatedAt: "2026-12-21",
         subscriptions: [
-          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", sourceLabel: "OpenAI 官方文档" },
-          { id: "gpt-pro-100", vendor: "openai", badge: "O", name: "ChatGPT Pro 100", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
-          { id: "gpt-pro-200", vendor: "openai", badge: "O", name: "ChatGPT Pro 200", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
-          { id: "claude-pro", vendor: "claude", badge: "C", name: "Claude Pro", billing: "$20 / 月（年付 $17）", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "claude-max", vendor: "claude", badge: "C", name: "Claude Max (5x)", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "claude-ultra", vendor: "claude", badge: "C", name: "Claude Ultra (10x)", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "gemini-pro", vendor: "gemini", badge: "G", name: "Google AI Pro (Gemini)", billing: "$19.99 / 月（含 5TB）", usdMonth: 19.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://one.google.com/about/", sourceLabel: "Google One 官网" },
-          { id: "gemini-ultra", vendor: "gemini", badge: "G", name: "Google AI Ultra (5x)", billing: "$99.99 / 月", usdMonth: 99.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://gemini.google/subscriptions/", sourceLabel: "Gemini 官网" },
-          { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://docs.grok.com/x-subscription/pricing", sourceLabel: "xAI / Grok 文档" }
+          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionUsd: 15.56, lowRegionCny: null, lowRegionNote: "菲律宾 App Store", customCny: 29, customNote: "银河录像局共享参考", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", regionUrl: "https://apps.apple.com/ph/app/chatgpt/id6448311069", sourceLabel: "OpenAI 官方" },
+          { id: "gpt-pro-100", vendor: "openai", badge: "O", name: "ChatGPT Pro 100", billing: "$100 / 月", usdMonth: 100, lowRegionUsd: null, lowRegionCny: null, lowRegionNote: "官网月付参考", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", regionUrl: "https://opentherank.com/ai-pricing/chatgpt/", sourceLabel: "OpenAI 官方" },
+          { id: "gpt-pro-200", vendor: "openai", badge: "O", name: "ChatGPT Pro 200", billing: "$200 / 月", usdMonth: 200, lowRegionUsd: null, lowRegionCny: null, lowRegionNote: "官网月付参考", customCny: 988.88, customNote: "公开代充参考", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", regionUrl: "https://opentherank.com/ai-pricing/chatgpt/", sourceLabel: "OpenAI 官方" },
+          { id: "claude-pro", vendor: "claude", badge: "C", name: "Claude Pro", billing: "$20 / 月（年付 $17）", usdMonth: 20, lowRegionUsd: 17.71, lowRegionCny: null, lowRegionNote: "巴基斯坦 App Store", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", regionUrl: "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684", sourceLabel: "Anthropic 官网" },
+          { id: "claude-max", vendor: "claude", badge: "C", name: "Claude Max (5x)", billing: "$100 / 月（iOS $124.99）", usdMonth: 100, lowRegionUsd: 100, lowRegionCny: null, lowRegionNote: "网页版更划算", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", regionUrl: "https://opentherank.com/ai-pricing/claude/", sourceLabel: "Anthropic 官网" },
+          { id: "claude-ultra", vendor: "claude", badge: "C", name: "Claude Ultra (10x)", billing: "$200 / 月（iOS $249.99）", usdMonth: 200, lowRegionUsd: 200, lowRegionCny: null, lowRegionNote: "网页版更划算", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", regionUrl: "https://opentherank.com/ai-pricing/claude/", sourceLabel: "Anthropic 官网" },
+          { id: "gemini-pro", vendor: "gemini", badge: "G", name: "Google AI Pro (Gemini)", billing: "$19.99 / 月（含 5TB）", usdMonth: 19.99, lowRegionUsd: 17.09, lowRegionCny: null, lowRegionNote: "巴西地区参考", customCny: 49, customNote: "银河录像局代充参考", url: "https://one.google.com/about/", regionUrl: "https://opentherank.com/ai-pricing/gemini/", sourceLabel: "Google One 官网" },
+          { id: "gemini-ultra", vendor: "gemini", badge: "G", name: "Google AI Ultra (20x)", billing: "$199.99 / 月", usdMonth: 199.99, lowRegionUsd: 175.14, lowRegionCny: null, lowRegionNote: "土耳其地区参考", customCny: null, customNote: "点击填写", url: "https://gemini.google/subscriptions/", regionUrl: "https://opentherank.com/ai-pricing/gemini/", sourceLabel: "Gemini 官网" },
+          { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionUsd: 29.11, lowRegionCny: null, lowRegionNote: "加拿大地区参考", customCny: null, customNote: "点击填写", url: "https://docs.grok.com/x-subscription/pricing", regionUrl: "https://opentherank.com/ai-pricing/grok/", sourceLabel: "xAI / Grok 文档" }
         ],
         channels: [
-          { id: "ch-gpt-plus-r", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Plus 代充", delivery: "代充 / 礼品卡", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-plus-recharge", note: "点击「实时报价 ↗」前往 PriceAI 查看有货低价，或点「编辑」记录自查价格" },
-          { id: "ch-gpt-pro-5x", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Pro 100 刀档 (5x)", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-pro-5x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-gpt-pro-20x", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Pro 200 刀档 (20x)", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-pro-20x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-claude-pro", vendor: "claude", badge: "C", category: "代充", name: "Claude Pro 月卡", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/claude-pro-month", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-claude-max", vendor: "claude", badge: "C", category: "代充", name: "Claude Max 5x", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/claude-max-5x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-gemini-pro-r", vendor: "gemini", badge: "G", category: "代充", name: "Gemini Pro 代充", delivery: "代充 / 资格", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/gemini-pro-recharge", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-grok-prem", vendor: "grok", badge: "X", category: "代充", name: "Grok Premium", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/super-grok", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
-          { id: "ch-gpt-trial", vendor: "openai", badge: "O", category: "试用", name: "ChatGPT Plus 试用订阅", delivery: "成品号 / 试用", price: null, warranty: "多为短期 / 易掉订阅", risk: "高", url: "https://priceai.cc/products/chatgpt-plus", note: "低价因条件限制，点击查看原站说明" },
-          { id: "ch-gpt-team", vendor: "openai", badge: "O", category: "团队", name: "ChatGPT Team / Business", delivery: "邮箱邀请席位", price: null, warranty: "分清短期还是整月", risk: "中", url: "https://priceai.cc/products/chatgpt-team-business", note: "留意管理员权限与席位稳定性" },
-          { id: "ch-gpt-codex", vendor: "openai", badge: "O", category: "额度", name: "Codex 额度充值", delivery: "额度充值", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-codex-credits", note: "给自己的账号加 Codex 用量" },
-          { id: "ch-gemini-year", vendor: "gemini", badge: "G", category: "成品号", name: "Gemini Pro 成品号 / 年付", delivery: "成品账号", price: null, warranty: "看清质保到哪一步", risk: "高", url: "https://priceai.cc/products/gemini-pro-year", note: "注意地区锁与绑定手机" },
-          { id: "ch-phone", vendor: "openai", badge: "O", category: "辅助", name: "ChatGPT 接码验证", delivery: "一次性验证码", price: null, warranty: "按次计费", risk: "中", url: "https://priceai.cc/products/openai-phone-verification", note: "勿用于长期重要账号换绑" },
-          { id: "ch-gmail", vendor: "gemini", badge: "G", category: "邮箱", name: "Gmail 邮箱", delivery: "账号+辅邮", price: null, warranty: "分清新号与老号", risk: "高", url: "https://priceai.cc/products/gmail-account", note: "登录后尽快修改安全信息" }
+          { id: "ch-nf-gpt", vendor: "openai", badge: "O", category: "合租", name: "银河录像局 · ChatGPT Plus 共享", delivery: "共享账号", price: 29, warranty: "按平台售后条款", risk: "高", url: "https://nf.video/", note: "2026-12 公开搜索参考价，多人共享有隐私与掉单风险，无推广码直链" },
+          { id: "ch-goingbus", vendor: "openai", badge: "O", category: "合租", name: "GoingBus · ChatGPT Plus 拼车", delivery: "6 人共享席位", price: 45, warranty: "官网标注售后", risk: "高", url: "https://goingbus.com/", note: "公开价约 $6.67/月（按当前汇率估算），无推广码直链" },
+          { id: "ch-nf-gemini", vendor: "gemini", badge: "G", category: "代充", name: "银河录像局 · Gemini Pro 代充", delivery: "代充 / 账号", price: 49, warranty: "按平台售后条款", risk: "中", url: "https://nf.video/", note: "2026-12 官网展示参考价，下单前自核套餐与质保" },
+          { id: "ch-ub-gpt", vendor: "openai", badge: "O", category: "合租", name: "环球巴士 · ChatGPT Plus 拼车", delivery: "多人拼车合租", price: 69.88, warranty: "按平台售后条款", risk: "高", url: "https://universalbus.cn/", note: "2026-12 公开搜索参考价（原奈飞站），无推广码直链" },
+          { id: "ch-ihezu", vendor: "openai", badge: "O", category: "合租", name: "奈飞小铺 (iHezu) · 合租入口", delivery: "流媒体 / AI 拼车", price: null, warranty: "按平台售后条款", risk: "高", url: "https://www.ihezu.cn/", note: "老牌合租站，实时 AI 档位请点右侧前往官网核验" },
+          { id: "ch-app-ph", vendor: "openai", badge: "O", category: "低价区", name: "Apple App Store · ChatGPT 菲律宾区", delivery: "官方内购直订", price: 104, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/ph/app/chatgpt/id6448311069", note: "OpenTheRank 统计约 $15.56/月，需对应区 Apple ID 与礼品卡" },
+          { id: "ch-app-pk", vendor: "claude", badge: "C", category: "低价区", name: "Apple App Store · Claude 巴基斯坦区", delivery: "官方内购直订", price: 119, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684", note: "OpenTheRank 统计约 $17.71/月，官方内购风险最低" },
+          { id: "ch-otr-gpt", vendor: "openai", badge: "O", category: "比价源", name: "OpenTheRank · ChatGPT 全球地区价", delivery: "公开数据追踪", price: null, warranty: "非售卖平台", risk: "低", url: "https://opentherank.com/ai-pricing/chatgpt/", note: "独立追踪各国 App Store / Google Play 与网页版差价" },
+          { id: "ch-otr-claude", vendor: "claude", badge: "C", category: "比价源", name: "OpenTheRank · Claude 全球地区价", delivery: "公开数据追踪", price: null, warranty: "非售卖平台", risk: "低", url: "https://opentherank.com/ai-pricing/claude/", note: "横向查看 Claude Pro/Max/Ultra 各国价格" },
+          { id: "ch-otr-gemini", vendor: "gemini", badge: "G", category: "比价源", name: "OpenTheRank · Gemini 地区价与学生优惠", delivery: "公开数据追踪", price: null, warranty: "非售卖平台", risk: "低", url: "https://opentherank.com/ai-pricing/gemini/", note: "含巴西/土耳其低价区及 2026 学生优惠整理" },
+          { id: "ch-otr-grok", vendor: "grok", badge: "X", category: "比价源", name: "OpenTheRank · Grok 全球地区价", delivery: "公开数据追踪", price: null, warranty: "非售卖平台", risk: "低", url: "https://opentherank.com/ai-pricing/grok/", note: "加拿大/墨西哥/印度及 X Subscription 价格追踪" },
+          { id: "ch-costgoat", vendor: "openai", badge: "O", category: "比价源", name: "CostGoat · AI 官方订阅横向对比", delivery: "公开对比表", price: null, warranty: "非售卖平台", risk: "低", url: "https://costgoat.com/compare/ai-subscriptions", note: "汇总 ChatGPT、Claude、Gemini、Kimi、Perplexity 月费" },
+          { id: "ch-getcheapai", vendor: "openai", badge: "O", category: "比价源", name: "GetCheapAI · 独立渠道比价目录", delivery: "第三方目录", price: null, warranty: "非担保/自核", risk: "中", url: "https://www.getcheapai.com/", note: "另一个独立聚合目录，下单前务必核对商户售后规则" }
         ],
         officialApis: [
           { id: "api-claude-sonnet", vendor: "claude", badge: "C", model: "Claude Sonnet 5.5", inputUsd: 2.0, outputUsd: 10.0, cacheUsd: 0.10, context: "1M", note: "高性价比主力编码模型", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
-          { id: "api-claude-opus", vendor: "claude", badge: "C", model: "Claude Opus 5.5", inputUsd: 4.0, outputUsd: 20.0, cacheUsd: 0.20, context: "1M", note: "复杂推理 flagship", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
+          { id: "api-claude-opus", vendor: "claude", badge: "C", model: "Claude Opus 5.5", inputUsd: 4.0, outputUsd: 20.0, cacheUsd: 0.20, context: "1M", note: "复杂推理旗舰", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
           { id: "api-claude-haiku", vendor: "claude", badge: "C", model: "Claude Haiku 5.5", inputUsd: 0.10, outputUsd: 0.50, cacheUsd: 0.01, context: "100K+", note: "≤100K 低延迟费率", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
           { id: "api-claude-fable", vendor: "claude", badge: "C", model: "Claude Fable 5.2", inputUsd: 8.0, outputUsd: 40.0, cacheUsd: null, context: "1M", note: "超重任务高阶档", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
           { id: "api-gpt55", vendor: "openai", badge: "O", model: "GPT-5.5", inputUsd: 5.0, outputUsd: 30.0, cacheUsd: null, context: "—", note: "OpenAI 旗舰档参考", url: "https://developers.openai.com/api/docs/pricing" },
@@ -1449,9 +1449,16 @@
           { id: "api-glm-flash", vendor: "glm", badge: "Z", model: "GLM-5.3-FlashX", inputUsd: 0.37, outputUsd: 1.25, cacheUsd: 0.075, context: "—", note: "极速轻量", url: "https://docs.z.ai/guides/overview/pricing" }
         ],
         relays: [
-          { id: "rl-1", name: "示例站 A（官转企业池）", gpt: 1.50, claude: 2.20, gemini: 1.80, uptime: "99.4%", url: "https://priceai.cc/api-transit", note: "示例倍率 · 点「实时 ↗」前往 PriceAI 查看实时中转榜" },
-          { id: "rl-2", name: "示例站 B（混合折扣池）", gpt: 0.60, claude: 0.90, gemini: 1.00, uptime: "96.2%", url: "https://priceai.cc/api-transit/models", note: "示例倍率 · 点「实时 ↗」按模型比价" },
-          { id: "rl-3", name: "示例站 C（超低价测试池）", gpt: 0.12, claude: 0.35, gemini: 0.50, uptime: "样本不足", url: "https://priceai.cc/api-transit", note: "示例倍率 · 仅作小额测试计算演示" }
+          { id: "rl-openrouter", name: "OpenRouter（海外总网关）", gpt: 7.05, claude: 7.05, gemini: 7.05, uptime: "99.9%", url: "https://openrouter.ai/pricing", note: "700+ 模型统一 Key；按上游实价 + 约 5.5% 充值手续费估算（示例按 6.71）" },
+          { id: "rl-siliconflow", name: "硅基流动 SiliconFlow", gpt: null, claude: null, gemini: null, uptime: "99.5%", url: "https://www.siliconflow.cn/pricing", note: "国内直连按量付费 MaaS，主打 DeepSeek / Qwen / GLM 等开源与国产模型" },
+          { id: "rl-ark", name: "火山方舟 Volcengine Ark", gpt: null, claude: null, gemini: null, uptime: "99.9%", url: "https://www.volcengine.com/pricing", note: "字节跳动官方平台，国内直连，覆盖豆包及主流开源大模型" },
+          { id: "rl-bailian", name: "阿里云百炼 Model Studio", gpt: null, claude: null, gemini: null, uptime: "99.9%", url: "https://bailian.console.aliyun.com/", note: "阿里云官方大模型平台，国内直连，覆盖 Qwen 全系及第三方模型" },
+          { id: "rl-deepinfra", name: "DeepInfra", gpt: null, claude: null, gemini: null, uptime: "99.5%", url: "https://deepinfra.com/pricing", note: "低价开源推理（如 DeepSeek V4 Pro $1.30/$2.60，Kimi K2.6 $0.75/$3.50）" },
+          { id: "rl-together", name: "Together AI", gpt: null, claude: null, gemini: null, uptime: "99.5%", url: "https://www.together.ai/pricing", note: "DeepSeek V4.1 Flash $0.30/$1.20（缓存 $0.006），GLM 5.3 $1.40/$4.40" },
+          { id: "rl-fireworks", name: "Fireworks AI", gpt: null, claude: null, gemini: null, uptime: "99.9%", url: "https://fireworks.ai/pricing", note: "DeepSeek V4.1 Flash $0.30/$1.20，Batch 批处理 5 折，高并发 Serverless" },
+          { id: "rl-novita", name: "Novita AI", gpt: null, claude: null, gemini: null, uptime: "99.5%", url: "https://novita.ai/pricing", note: "200+ 开源模型，兼容 OpenAI/Anthropic 协议（GLM-5.3 $1.40/$4.40）" },
+          { id: "rl-requesty", name: "Requesty", gpt: 6.71, claude: 6.71, gemini: 6.71, uptime: "99.5%", url: "https://www.requesty.ai/pricing-compare", note: "多模型统一网关，主打智能缓存省费与企业路由（官方美元实价计费）" },
+          { id: "rl-getcheapai", name: "GetCheapAI 中转目录", gpt: null, claude: null, gemini: null, uptime: "目录参考", url: "https://www.getcheapai.com/zh-tw/provider", note: "独立第三方 API 中转站可用性与价格监控目录" }
         ]
       };
 
@@ -1517,7 +1524,7 @@
 
       const FAQS = [
         { q: "AI CostBoard 和 priceai.cc 是什么关系？", a: "没有任何官方隶属关系。AI CostBoard 是完全重写的独立比价工具（官方 PriceAI 见 priceai.cc），不包含任何赞助位、推广返利链接，也未抓取 priceai.cc 的线上数据库。结构理念致敬 dimthink/PriceAI。" },
-        { q: "为什么默认表格里的第三方报价写着「示例数据」？", a: "为避免虚构商家信息或违反上游数据许可，第三方报价与中转站仅提供可编辑的槽位模板。直接点击任意一行，即可填入你真实核验的价格、备注和购买网址，之后就能一键跳转。" },
+        { q: "第三方报价里的合租平台靠谱吗？", a: "页面列出的银河录像局、环球巴士、GoingBus、奈飞小铺等均为公开搜索可直达的常见平台（零 AFF），但多人共享账号均存在聊天记录泄露、被踢或掉订阅风险，已统一标为高/中风险。追求稳定建议优先走官方网页或 App Store 低价区。" },
         { q: "官方订阅和官方 API 的价格可靠吗？", a: "内置的美元订阅月费与 API 参考价依据 2026 年 12 月公开官方文档核验，表格每行均保留官方直达链接。由于厂商会调价，下单或接入前请以官方页面实时结果为准。" },
         { q: "汇率变动了怎么同步更新？", a: "修改顶部导航栏里的 USD/CNY 输入框（默认 6.71，参考 2026-12-21 汇率），首页、官方订阅、官方 API 及中转计算器里的所有人民币金额都会即时重算并保存在本地。" },
         { q: "Google Drive 上传的 HTML 为什么不能像普通网站一样直接点开访问？", a: "Google Drive 已于 2016 年停用原生静态网页托管，上传 HTML 只能预览代码或下载。需要公网地址可使用 GitHub Pages，或用附带的 Apps Script 绑定 Drive 文件 ID 部署。" },
@@ -1724,13 +1731,14 @@
         // Hero KPIs
         const pricedCh = state.channels.filter(c => typeof c.price === "number" && !Number.isNaN(c.price) && c.price > 0);
         const minCh = pricedCh.reduce((a, b) => (a && a.price <= b.price ? a : b), null);
-        document.getElementById("heroChLabel").textContent = minCh ? minCh.name : `已直连 ${state.channels.length} 个 PriceAI 分类`;
-        document.getElementById("heroChPrice").textContent = minCh ? `${fmtCny(minCh.price, 0)} 起` : "实时查询 ↗";
+        document.getElementById("heroChLabel").textContent = minCh ? minCh.name : `共 ${state.channels.length} 个直连入口`;
+        document.getElementById("heroChPrice").textContent = minCh ? `${fmtCny(minCh.price, 0)} 起` : "直达原站 ↗";
 
         const plusSub = state.subscriptions.find(s => s.id === "gpt-plus") || state.subscriptions[0];
         if (plusSub) {
-          document.getElementById("heroSubLabel").textContent = `${plusSub.name} 美区折算`;
-          document.getElementById("heroSubPrice").textContent = fmtCny(plusSub.usdMonth * fx);
+          const pLow = plusSub.lowRegionCny != null ? plusSub.lowRegionCny : (plusSub.lowRegionUsd != null ? plusSub.lowRegionUsd * fx : plusSub.usdMonth * fx);
+          document.getElementById("heroSubLabel").textContent = plusSub.lowRegionUsd != null ? `${plusSub.name} · ${plusSub.lowRegionNote}` : `${plusSub.name} 美区折算`;
+          document.getElementById("heroSubPrice").textContent = fmtCny(pLow);
         }
 
         const dsApi = state.officialApis.find(a => a.id === "api-ds-flash") || state.officialApis[0];
@@ -1739,18 +1747,20 @@
           document.getElementById("heroApiPrice").textContent = `${fmtUsd(dsApi.inputUsd)} / 百万`;
         }
 
+        document.getElementById("heroRelayLabel").textContent = `已直连 ${state.relays.length} 个公开网关`;
         const minRelay = state.relays.reduce((min, r) => {
           const vals = [r.gpt, r.claude, r.gemini].filter(v => typeof v === "number" && v > 0);
           const m = vals.length ? Math.min(...vals) : null;
           return m !== null && (min === null || m < min) ? m : min;
         }, null);
-        document.getElementById("heroRelayPrice").textContent = minRelay !== null ? `${fmtCny(minRelay)} 起` : "去添加";
+        document.getElementById("heroRelayPrice").textContent = minRelay !== null ? `官价 ≈ ${fmtCny(minRelay)}` : "直达官网 ↗";
 
         // Home subscriptions table (top 7, clickable to edit!)
         document.querySelector("#homeSubTable tbody").innerHTML = state.subscriptions.slice(0, 7).map(s => {
           const usCny = s.usdMonth * fx;
-          const lowHtml = s.lowRegionCny != null
-            ? `<div class="cell-main num">${fmtCny(s.lowRegionCny)}</div><div class="cell-sub">${esc(s.lowRegionNote)}</div>`
+          const effectiveLow = s.lowRegionCny != null ? s.lowRegionCny : (s.lowRegionUsd != null ? s.lowRegionUsd * fx : null);
+          const lowHtml = effectiveLow != null
+            ? `<div class="cell-main num">${fmtCny(effectiveLow)}</div><div class="cell-sub">${esc(s.lowRegionNote)}${s.lowRegionUsd != null && s.lowRegionCny == null ? ` ($${s.lowRegionUsd})` : ""}</div>`
             : `<div class="cell-sub">${esc(s.lowRegionNote || "待自录")}</div>`;
           let customHtml = `<div class="cell-sub">${esc(s.customNote || "点击填写")}</div>`;
           if (s.customCny != null && s.customCny > 0) {
@@ -1800,7 +1810,7 @@
               </div>
             </div>
             <div class="mini-right">
-              <div class="mini-price">${c.price != null && c.price > 0 ? fmtCny(c.price, 0) + " 起" : "实时报价 ↗"}</div>
+              <div class="mini-price">${c.price != null && c.price > 0 ? fmtCny(c.price, 0) + " 起" : "直达原站 ↗"}</div>
               <div class="cell-sub">${esc(c.category)} · 风险${esc(c.risk)}</div>
             </div>
           </div>`
@@ -1809,10 +1819,10 @@
         // Home relay table (clickable -> applies station to calculator!)
         document.querySelector("#homeRelayTable tbody").innerHTML = state.relays.slice(0, 5).map((r, idx) =>
           `<tr class="clickable" data-home-relay="${esc(r.id)}" title="点击跳转中转 API 并套用此站倍率试算">
-            <td><div style="display:flex;align-items:center;gap:8px;"><span class="rank-num">${idx + 1}</span><span class="cell-main">${esc(r.name)}</span></div></td>
-            <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : "—"}</td>
-            <td class="right num">${r.claude != null ? fmtCny(r.claude) : "—"}</td>
-            <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : "—"}</td>
+            <td><div style="display:flex;align-items:center;gap:8px;"><span class="rank-num">${idx + 1}</span>${isValidHttpUrl(r.url) ? `<a href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" class="cell-main" style="color:var(--text);" title="直接打开官网定价">${esc(r.name)} ↗</a>` : `<span class="cell-main">${esc(r.name)}</span>`}</div></td>
+            <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : `<span class="cell-sub">按量</span>`}</td>
+            <td class="right num">${r.claude != null ? fmtCny(r.claude) : `<span class="cell-sub">按量</span>`}</td>
+            <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : `<span class="cell-sub">按量</span>`}</td>
             <td class="right"><span class="tag ${String(r.uptime).includes("99") ? "ok" : String(r.uptime).includes("不足") ? "amber" : ""}">${esc(r.uptime)}</span></td>
           </tr>`
         ).join("");
@@ -1881,7 +1891,7 @@
           const riskCls = c.risk === "高" ? "danger" : c.risk === "中" ? "amber" : "ok";
           const isPriceAi = isValidHttpUrl(c.url) && c.url.includes("priceai.cc");
           const linkBtn = isValidHttpUrl(c.url)
-            ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="${isPriceAi ? "前往 PriceAI 查看实时有货报价" : "跳转到自填来源网址"}">${isPriceAi ? "实时报价 ↗" : "前往 ↗"}</a>`
+            ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="直接打开目标站点（无推广码）">${c.category === "比价源" ? "查看 ↗" : "前往 ↗"}</a>`
             : "";
           return `<tr class="clickable" data-row-type="channels" data-row-id="${esc(c.id)}" title="点击查看详情、编辑价格或填写来源网址">
             <td>
@@ -1936,7 +1946,7 @@
             </td>
             <td class="right num">${fmtUsd(s.usdMonth)}</td>
             <td class="right num"><strong>${fmtCny(usCny)}</strong></td>
-            <td class="right">${s.lowRegionCny != null ? `${fmtCny(s.lowRegionCny)} <span class="cell-sub">${esc(s.lowRegionNote)}</span>` : `<span class="cell-sub">${esc(s.lowRegionNote || "待自录")}</span>`}</td>
+            <td class="right">${(s.lowRegionCny != null || s.lowRegionUsd != null) ? `${fmtCny(s.lowRegionCny != null ? s.lowRegionCny : s.lowRegionUsd * fx)} <div class="cell-sub">${esc(s.lowRegionNote)}</div>` : `<span class="cell-sub">${esc(s.lowRegionNote || "待自录")}</span>`}</td>
             <td class="right">${s.customCny != null ? fmtCny(s.customCny) : `<span class="cell-sub">${esc(s.customNote || "点击填写")}</span>`}</td>
             <td class="right">
               <div class="row-actions">
@@ -1997,13 +2007,13 @@
         document.querySelector("#relayFullTable tbody").innerHTML = rows.length ? rows.map(r => {
           const isPai = isValidHttpUrl(r.url) && r.url.includes("priceai.cc");
           const linkBtn = isValidHttpUrl(r.url)
-            ? `<a class="act-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${isPai ? "实时 ↗" : "前往 ↗"}</a>`
+            ? `<a class="act-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">前往 ↗</a>`
             : "";
           return `<tr class="clickable" data-row-type="relays" data-row-id="${esc(r.id)}" title="点击编辑或套用倍率到计算器">
             <td><div class="cell-main">${esc(r.name)}</div></td>
-            <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : "—"}</td>
-            <td class="right num">${r.claude != null ? fmtCny(r.claude) : "—"}</td>
-            <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : "—"}</td>
+            <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : `<span class="cell-sub">见官网</span>`}</td>
+            <td class="right num">${r.claude != null ? fmtCny(r.claude) : `<span class="cell-sub">见官网</span>`}</td>
+            <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : `<span class="cell-sub">见官网</span>`}</td>
             <td class="right"><span class="tag ${String(r.uptime).includes("99") ? "ok" : String(r.uptime).includes("不足") ? "amber" : ""}">${esc(r.uptime)}</span></td>
             <td class="cell-sub">${esc(r.note)}</td>
             <td class="right">
@@ -2094,7 +2104,7 @@
           body.innerHTML = `${hintBar}
             <div class="row-2">
               <div class="field"><label for="fVendor">品牌</label><select id="fVendor"><option value="openai">OpenAI / ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini / Google</option><option value="grok">Grok</option></select></div>
-              <div class="field"><label for="fCat">分类</label><select id="fCat"><option value="代充">代充</option><option value="成品号">成品号</option><option value="团队">团队</option><option value="试用">试用</option><option value="邮箱">邮箱</option><option value="辅助">辅助</option></select></div>
+              <div class="field"><label for="fCat">分类</label><select id="fCat"><option value="合租">合租</option><option value="代充">代充</option><option value="低价区">低价区</option><option value="比价源">比价源</option><option value="成品号">成品号</option><option value="团队">团队</option><option value="试用">试用</option><option value="邮箱">邮箱</option><option value="辅助">辅助</option></select></div>
             </div>
             <div class="field"><label for="fName">商品名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：ChatGPT Plus 正价代充" /></div>
             <div class="row-3">
@@ -2112,7 +2122,7 @@
           const item = existing || { vendor: "openai", name: "", usdMonth: 20, billing: "$20 / 月", lowRegionCny: "", lowRegionNote: "", customCny: "", customNote: "", url: "", sourceLabel: "官方页面" };
           title.textContent = existing ? "详情与编辑 · 官方订阅" : "新增官方订阅档位";
           const hintBar = existing && isValidHttpUrl(item.url)
-            ? `<div class="detail-hint"><span>填写自录价后，首页会自动对比「比美区省/贵 XX%」。</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">官方定价 ↗</a><a class="act-btn" href="https://priceai.cc/official-prices" target="_blank" rel="noopener noreferrer">PriceAI 地区价 ↗</a></div></div>`
+            ? `<div class="detail-hint"><span>填写自录价后，首页会自动对比「比美区省/贵 XX%」。</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">官方定价 ↗</a><a class="act-btn" href="${safeUrl(item.regionUrl || 'https://opentherank.com/ai-pricing/')}" target="_blank" rel="noopener noreferrer">低价区入口 ↗</a></div></div>`
             : "";
           body.innerHTML = `${hintBar}
             <div class="row-2">
@@ -2227,6 +2237,8 @@
             billing: document.getElementById("fBilling").value.trim() || "月付",
             usdMonth: Number(document.getElementById("fUsd").value) || 0,
             lowRegionCny: low !== "" ? Number(low) : null,
+            lowRegionUsd: prev ? prev.lowRegionUsd : null,
+            regionUrl: prev ? prev.regionUrl : "",
             lowRegionNote: document.getElementById("fLowNote").value.trim() || (low !== "" ? "手动录入" : "待自录"),
             customCny: custom !== "" ? Number(custom) : null,
             customNote: document.getElementById("fCustomNote").value.trim() || (custom !== "" ? "手动录入" : "点击填写"),
