@@ -131,82 +131,173 @@
   ],
   "channels": [
     {
-      "id": "ch-1",
+      "id": "ch-gpt-plus-r",
       "vendor": "openai",
       "badge": "O",
       "category": "代充",
-      "name": "Plus 正价代充（示例槽位）",
-      "delivery": "登录代充 / 礼品卡",
-      "price": 118,
-      "warranty": "写明质保 30 天（请自核）",
+      "name": "ChatGPT Plus 代充",
+      "delivery": "代充 / 礼品卡",
+      "price": null,
+      "warranty": "按原站标注核验",
       "risk": "中",
-      "url": "",
-      "note": "示例数据 · 点击可编辑价格、备注与真实购买链接"
+      "url": "https://priceai.cc/products/chatgpt-plus-recharge",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看有货低价，或点「编辑」记录自查价格"
     },
     {
-      "id": "ch-2",
+      "id": "ch-gpt-pro-5x",
+      "vendor": "openai",
+      "badge": "O",
+      "category": "代充",
+      "name": "ChatGPT Pro 100 刀档 (5x)",
+      "delivery": "代充 / 成品",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/chatgpt-pro-5x",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-gpt-pro-20x",
+      "vendor": "openai",
+      "badge": "O",
+      "category": "代充",
+      "name": "ChatGPT Pro 200 刀档 (20x)",
+      "delivery": "代充 / 成品",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/chatgpt-pro-20x",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-claude-pro",
+      "vendor": "claude",
+      "badge": "C",
+      "category": "代充",
+      "name": "Claude Pro 月卡",
+      "delivery": "代充 / 成品",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/claude-pro-month",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-claude-max",
+      "vendor": "claude",
+      "badge": "C",
+      "category": "代充",
+      "name": "Claude Max 5x",
+      "delivery": "代充 / 成品",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/claude-max-5x",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-gemini-pro-r",
+      "vendor": "gemini",
+      "badge": "G",
+      "category": "代充",
+      "name": "Gemini Pro 代充",
+      "delivery": "代充 / 资格",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/gemini-pro-recharge",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-grok-prem",
+      "vendor": "grok",
+      "badge": "X",
+      "category": "代充",
+      "name": "Grok Premium",
+      "delivery": "代充 / 成品",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/super-grok",
+      "note": "点击「实时报价 ↗」前往 PriceAI 查看实时报价"
+    },
+    {
+      "id": "ch-gpt-trial",
       "vendor": "openai",
       "badge": "O",
       "category": "试用",
-      "name": "Plus 试用 / 活动号（示例）",
-      "delivery": "成品号",
-      "price": 19,
-      "warranty": "仅首登 / 无长保",
+      "name": "ChatGPT Plus 试用订阅",
+      "delivery": "成品号 / 试用",
+      "price": null,
+      "warranty": "多为短期 / 易掉订阅",
       "risk": "高",
-      "url": "",
-      "note": "示例数据 · 易掉订阅，仅作价格档位示意"
+      "url": "https://priceai.cc/products/chatgpt-plus",
+      "note": "低价因条件限制，点击查看原站说明"
     },
     {
-      "id": "ch-3",
+      "id": "ch-gpt-team",
       "vendor": "openai",
       "badge": "O",
       "category": "团队",
-      "name": "Team / Business 席位（示例）",
-      "delivery": "邮箱邀请",
-      "price": 25,
-      "warranty": "按月质保",
+      "name": "ChatGPT Team / Business",
+      "delivery": "邮箱邀请席位",
+      "price": null,
+      "warranty": "分清短期还是整月",
       "risk": "中",
-      "url": "",
-      "note": "示例数据 · 注意管理员可见性与踢人风险"
+      "url": "https://priceai.cc/products/chatgpt-team-business",
+      "note": "留意管理员权限与席位稳定性"
     },
     {
-      "id": "ch-4",
+      "id": "ch-gpt-codex",
+      "vendor": "openai",
+      "badge": "O",
+      "category": "额度",
+      "name": "Codex 额度充值",
+      "delivery": "额度充值",
+      "price": null,
+      "warranty": "按原站标注核验",
+      "risk": "中",
+      "url": "https://priceai.cc/products/chatgpt-codex-credits",
+      "note": "给自己的账号加 Codex 用量"
+    },
+    {
+      "id": "ch-gemini-year",
       "vendor": "gemini",
       "badge": "G",
       "category": "成品号",
-      "name": "Gemini AI Pro 成品（示例）",
-      "delivery": "独享账号",
-      "price": 45,
-      "warranty": "质保首登 7 天",
+      "name": "Gemini Pro 成品号 / 年付",
+      "delivery": "成品账号",
+      "price": null,
+      "warranty": "看清质保到哪一步",
       "risk": "高",
-      "url": "",
-      "note": "示例数据 · 注意绑定手机与地区锁"
+      "url": "https://priceai.cc/products/gemini-pro-year",
+      "note": "注意地区锁与绑定手机"
     },
     {
-      "id": "ch-5",
+      "id": "ch-phone",
       "vendor": "openai",
       "badge": "O",
       "category": "辅助",
-      "name": "海外接码 / 验证（示例）",
+      "name": "ChatGPT 接码验证",
       "delivery": "一次性验证码",
-      "price": 2,
+      "price": null,
       "warranty": "按次计费",
       "risk": "中",
-      "url": "",
-      "note": "示例数据 · 勿用于长期高价值账号换绑"
+      "url": "https://priceai.cc/products/openai-phone-verification",
+      "note": "勿用于长期重要账号换绑"
     },
     {
-      "id": "ch-6",
+      "id": "ch-gmail",
       "vendor": "gemini",
       "badge": "G",
       "category": "邮箱",
-      "name": "Gmail 新号 / 老号（示例）",
-      "delivery": "账号密码+辅邮",
-      "price": 8,
-      "warranty": "首登可用",
+      "name": "Gmail 邮箱",
+      "delivery": "账号+辅邮",
+      "price": null,
+      "warranty": "分清新号与老号",
       "risk": "高",
-      "url": "",
-      "note": "示例数据 · 登录后尽快修改安全信息"
+      "url": "https://priceai.cc/products/gmail-account",
+      "note": "登录后尽快修改安全信息"
     }
   ],
   "officialApis": [
@@ -399,8 +490,8 @@
       "claude": 2.2,
       "gemini": 1.8,
       "uptime": "99.4%",
-      "url": "",
-      "note": "示例数据 · 点击可编辑价格、网址或套用倍率试算"
+      "url": "https://priceai.cc/api-transit",
+      "note": "示例倍率 · 点「实时 ↗」前往 PriceAI 查看实时中转榜"
     },
     {
       "id": "rl-2",
@@ -409,8 +500,8 @@
       "claude": 0.9,
       "gemini": 1,
       "uptime": "96.2%",
-      "url": "",
-      "note": "示例数据 · 留意缓存计费与并发限制"
+      "url": "https://priceai.cc/api-transit/models",
+      "note": "示例倍率 · 点「实时 ↗」按模型比价"
     },
     {
       "id": "rl-3",
@@ -419,8 +510,8 @@
       "claude": 0.35,
       "gemini": 0.5,
       "uptime": "样本不足",
-      "url": "",
-      "note": "示例数据 · 仅作小额测试比价演示"
+      "url": "https://priceai.cc/api-transit",
+      "note": "示例倍率 · 仅作小额测试计算演示"
     }
   ]
 }

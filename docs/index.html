@@ -862,7 +862,7 @@
   <div class="notice-bar" id="noticeBar">
     <span class="notice-pill">说明</span>
     <span class="notice-text">
-      独立开源工具 · 官方价来自厂商公开页面（2026-12 核验），第三方/中转报价为本地可编辑示例模板
+      官方价直连厂商公开页 · 第三方品类已挂接 PriceAI 实时查询入口（不抓取其库，也可本地自录）
       <button class="notice-link" id="openDataFromBanner" type="button">导入 / 编辑我的数据 →</button>
     </span>
     <button class="notice-close" id="closeNotice" type="button" aria-label="关闭通知">×</button>
@@ -1006,7 +1006,7 @@
         <div class="grid-3x2" id="homeMiniGrid"></div>
         <div class="card-footer">
           <button class="text-link-btn" data-goto="channels" type="button">按品类与风险筛选全部自录报价</button>
-          <span class="tag amber">示例模板 · 非线上爬虫数据</span>
+          <a class="text-link-btn" href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">去 PriceAI 实时查价 ↗</a>
         </div>
       </section>
 
@@ -1037,7 +1037,7 @@
             <div class="footer-links">
               <button class="text-link-btn" data-goto="relay-api" type="button">打开真实倍率计算器</button>
             </div>
-            <span class="tag amber">示例占位</span>
+            <a class="text-link-btn" href="https://priceai.cc/api-transit" target="_blank" rel="noopener noreferrer">PriceAI 实时榜 ↗</a>
           </div>
         </div>
 
@@ -1082,7 +1082,7 @@
       <div class="view-header">
         <div>
           <h2>第三方报价记录表</h2>
-          <p>默认条目为示例占位（不包含任何商业推广或爬取数据）。你可以直接添加、编辑或导入自己核验的渠道报价，所有数据保存在本地浏览器或导出至 Drive JSON。</p>
+          <p>未抓取或镜像 PriceAI 数据库。每行均已直连 PriceAI 对应公开分类页（点击「实时报价 ↗」看最新卡网报价）；点击行可自行录入你核验过的价格与店铺链接。</p>
         </div>
         <button class="pill-btn primary" id="addChannelBtn" type="button">+ 新增报价</button>
       </div>
@@ -1108,7 +1108,10 @@
           </table>
         </div>
         <div class="card-footer">
-          <span id="chCountMeta">共 0 条记录</span>
+          <div class="footer-links">
+            <span id="chCountMeta">共 0 条记录</span>
+            <a class="text-link-btn" href="https://priceai.cc/channels" target="_blank" rel="noopener noreferrer">去 PriceAI 看全部卡网报价 ↗</a>
+          </div>
           <button class="text-link-btn" id="exportJsonFromCh" type="button">导出 JSON 同步到 Google Drive</button>
         </div>
       </div>
@@ -1144,7 +1147,7 @@
           </table>
         </div>
         <div class="card-footer">
-          <span>提示：点击任意一行可直接填写低价区参考、自录报价或跳转官方定价页。官方网页订阅与 API 额度独立计费。</span>
+          <span>提示：点击任意一行可填写自录报价或低价区价格。</span><a class="text-link-btn" href="https://priceai.cc/official-prices" target="_blank" rel="noopener noreferrer">去 PriceAI 看全部官方地区价 ↗</a>
         </div>
       </div>
     </section>
@@ -1179,7 +1182,7 @@
           </table>
         </div>
         <div class="card-footer">
-          <span>提示：点击任意模型行或「试算」可直接带入中转计算器。DeepSeek V4.1 Flash 默认展示离峰价（峰时 $0.30/$1.20）。</span>
+          <span>DeepSeek V4.1 Flash 默认展示离峰价（峰时 $0.30/$1.20）。</span><a class="text-link-btn" href="https://priceai.cc/official-api" target="_blank" rel="noopener noreferrer">去 PriceAI 看官方 API 汇总 ↗</a>
         </div>
       </div>
     </section>
@@ -1258,7 +1261,7 @@
       <div class="card">
         <div class="toolbar">
           <input class="search-input" id="relaySearch" type="search" placeholder="搜索站点名称或备注..." />
-          <span class="tag amber">默认条目均为示例占位 · 点击任意行可编辑或套用倍率计算</span>
+          <span class="tag amber">默认倍率为示例 · 点击「前往 ↗」看原站实时榜</span><a class="text-link-btn" style="margin-left:auto;" href="https://priceai.cc/api-transit" target="_blank" rel="noopener noreferrer">PriceAI 全部中转站 ↗</a><a class="text-link-btn" href="https://priceai.cc/api-transit/models" target="_blank" rel="noopener noreferrer">按模型比价 ↗</a>
         </div>
         <div class="table-wrap">
           <table id="relayFullTable">
@@ -1384,7 +1387,7 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "ai_costboard_state_v1";
+      const STORAGE_KEY = "ai_costboard_state_v2";
       const THEME_KEY = "ai_costboard_theme";
       const VALID_VIEWS = ["home", "channels", "official-sub", "official-api", "relay-api", "guides"];
       const BADGE_MAP = { openai: "O", claude: "C", gemini: "G", grok: "X", deepseek: "D", qwen: "Q", kimi: "K", glm: "Z" };
@@ -1414,12 +1417,19 @@
           { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://docs.grok.com/x-subscription/pricing", sourceLabel: "xAI / Grok 文档" }
         ],
         channels: [
-          { id: "ch-1", vendor: "openai", badge: "O", category: "代充", name: "Plus 正价代充（示例槽位）", delivery: "登录代充 / 礼品卡", price: 118, warranty: "写明质保 30 天（请自核）", risk: "中", url: "", note: "示例数据 · 点击可编辑价格、备注与真实购买链接" },
-          { id: "ch-2", vendor: "openai", badge: "O", category: "试用", name: "Plus 试用 / 活动号（示例）", delivery: "成品号", price: 19, warranty: "仅首登 / 无长保", risk: "高", url: "", note: "示例数据 · 易掉订阅，仅作价格档位示意" },
-          { id: "ch-3", vendor: "openai", badge: "O", category: "团队", name: "Team / Business 席位（示例）", delivery: "邮箱邀请", price: 25, warranty: "按月质保", risk: "中", url: "", note: "示例数据 · 注意管理员可见性与踢人风险" },
-          { id: "ch-4", vendor: "gemini", badge: "G", category: "成品号", name: "Gemini AI Pro 成品（示例）", delivery: "独享账号", price: 45, warranty: "质保首登 7 天", risk: "高", url: "", note: "示例数据 · 注意绑定手机与地区锁" },
-          { id: "ch-5", vendor: "openai", badge: "O", category: "辅助", name: "海外接码 / 验证（示例）", delivery: "一次性验证码", price: 2, warranty: "按次计费", risk: "中", url: "", note: "示例数据 · 勿用于长期高价值账号换绑" },
-          { id: "ch-6", vendor: "gemini", badge: "G", category: "邮箱", name: "Gmail 新号 / 老号（示例）", delivery: "账号密码+辅邮", price: 8, warranty: "首登可用", risk: "高", url: "", note: "示例数据 · 登录后尽快修改安全信息" }
+          { id: "ch-gpt-plus-r", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Plus 代充", delivery: "代充 / 礼品卡", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-plus-recharge", note: "点击「实时报价 ↗」前往 PriceAI 查看有货低价，或点「编辑」记录自查价格" },
+          { id: "ch-gpt-pro-5x", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Pro 100 刀档 (5x)", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-pro-5x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-gpt-pro-20x", vendor: "openai", badge: "O", category: "代充", name: "ChatGPT Pro 200 刀档 (20x)", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-pro-20x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-claude-pro", vendor: "claude", badge: "C", category: "代充", name: "Claude Pro 月卡", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/claude-pro-month", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-claude-max", vendor: "claude", badge: "C", category: "代充", name: "Claude Max 5x", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/claude-max-5x", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-gemini-pro-r", vendor: "gemini", badge: "G", category: "代充", name: "Gemini Pro 代充", delivery: "代充 / 资格", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/gemini-pro-recharge", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-grok-prem", vendor: "grok", badge: "X", category: "代充", name: "Grok Premium", delivery: "代充 / 成品", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/super-grok", note: "点击「实时报价 ↗」前往 PriceAI 查看实时报价" },
+          { id: "ch-gpt-trial", vendor: "openai", badge: "O", category: "试用", name: "ChatGPT Plus 试用订阅", delivery: "成品号 / 试用", price: null, warranty: "多为短期 / 易掉订阅", risk: "高", url: "https://priceai.cc/products/chatgpt-plus", note: "低价因条件限制，点击查看原站说明" },
+          { id: "ch-gpt-team", vendor: "openai", badge: "O", category: "团队", name: "ChatGPT Team / Business", delivery: "邮箱邀请席位", price: null, warranty: "分清短期还是整月", risk: "中", url: "https://priceai.cc/products/chatgpt-team-business", note: "留意管理员权限与席位稳定性" },
+          { id: "ch-gpt-codex", vendor: "openai", badge: "O", category: "额度", name: "Codex 额度充值", delivery: "额度充值", price: null, warranty: "按原站标注核验", risk: "中", url: "https://priceai.cc/products/chatgpt-codex-credits", note: "给自己的账号加 Codex 用量" },
+          { id: "ch-gemini-year", vendor: "gemini", badge: "G", category: "成品号", name: "Gemini Pro 成品号 / 年付", delivery: "成品账号", price: null, warranty: "看清质保到哪一步", risk: "高", url: "https://priceai.cc/products/gemini-pro-year", note: "注意地区锁与绑定手机" },
+          { id: "ch-phone", vendor: "openai", badge: "O", category: "辅助", name: "ChatGPT 接码验证", delivery: "一次性验证码", price: null, warranty: "按次计费", risk: "中", url: "https://priceai.cc/products/openai-phone-verification", note: "勿用于长期重要账号换绑" },
+          { id: "ch-gmail", vendor: "gemini", badge: "G", category: "邮箱", name: "Gmail 邮箱", delivery: "账号+辅邮", price: null, warranty: "分清新号与老号", risk: "高", url: "https://priceai.cc/products/gmail-account", note: "登录后尽快修改安全信息" }
         ],
         officialApis: [
           { id: "api-claude-sonnet", vendor: "claude", badge: "C", model: "Claude Sonnet 5.5", inputUsd: 2.0, outputUsd: 10.0, cacheUsd: 0.10, context: "1M", note: "高性价比主力编码模型", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
@@ -1439,9 +1449,9 @@
           { id: "api-glm-flash", vendor: "glm", badge: "Z", model: "GLM-5.3-FlashX", inputUsd: 0.37, outputUsd: 1.25, cacheUsd: 0.075, context: "—", note: "极速轻量", url: "https://docs.z.ai/guides/overview/pricing" }
         ],
         relays: [
-          { id: "rl-1", name: "示例站 A（官转企业池）", gpt: 1.50, claude: 2.20, gemini: 1.80, uptime: "99.4%", url: "", note: "示例数据 · 点击可编辑价格、网址或套用倍率试算" },
-          { id: "rl-2", name: "示例站 B（混合折扣池）", gpt: 0.60, claude: 0.90, gemini: 1.00, uptime: "96.2%", url: "", note: "示例数据 · 留意缓存计费与并发限制" },
-          { id: "rl-3", name: "示例站 C（超低价测试池）", gpt: 0.12, claude: 0.35, gemini: 0.50, uptime: "样本不足", url: "", note: "示例数据 · 仅作小额测试比价演示" }
+          { id: "rl-1", name: "示例站 A（官转企业池）", gpt: 1.50, claude: 2.20, gemini: 1.80, uptime: "99.4%", url: "https://priceai.cc/api-transit", note: "示例倍率 · 点「实时 ↗」前往 PriceAI 查看实时中转榜" },
+          { id: "rl-2", name: "示例站 B（混合折扣池）", gpt: 0.60, claude: 0.90, gemini: 1.00, uptime: "96.2%", url: "https://priceai.cc/api-transit/models", note: "示例倍率 · 点「实时 ↗」按模型比价" },
+          { id: "rl-3", name: "示例站 C（超低价测试池）", gpt: 0.12, claude: 0.35, gemini: 0.50, uptime: "样本不足", url: "https://priceai.cc/api-transit", note: "示例倍率 · 仅作小额测试计算演示" }
         ]
       };
 
@@ -1712,9 +1722,10 @@
         document.getElementById("homeUpdatedMeta").textContent = `汇率 USD/CNY = ${fx.toFixed(2)} · 官方公开页核验 2026-12`;
 
         // Hero KPIs
-        const minCh = state.channels.reduce((a, b) => (a && a.price <= b.price ? a : b), null);
-        document.getElementById("heroChLabel").textContent = minCh ? minCh.name : "暂无自录报价";
-        document.getElementById("heroChPrice").textContent = minCh ? `${fmtCny(minCh.price, 0)} 起` : "去添加";
+        const pricedCh = state.channels.filter(c => typeof c.price === "number" && !Number.isNaN(c.price) && c.price > 0);
+        const minCh = pricedCh.reduce((a, b) => (a && a.price <= b.price ? a : b), null);
+        document.getElementById("heroChLabel").textContent = minCh ? minCh.name : `已直连 ${state.channels.length} 个 PriceAI 分类`;
+        document.getElementById("heroChPrice").textContent = minCh ? `${fmtCny(minCh.price, 0)} 起` : "实时查询 ↗";
 
         const plusSub = state.subscriptions.find(s => s.id === "gpt-plus") || state.subscriptions[0];
         if (plusSub) {
@@ -1789,7 +1800,7 @@
               </div>
             </div>
             <div class="mini-right">
-              <div class="mini-price">${fmtCny(c.price, 0)} 起</div>
+              <div class="mini-price">${c.price != null && c.price > 0 ? fmtCny(c.price, 0) + " 起" : "实时报价 ↗"}</div>
               <div class="cell-sub">${esc(c.category)} · 风险${esc(c.risk)}</div>
             </div>
           </div>`
@@ -1857,12 +1868,20 @@
           if (chCategory !== "全部" && c.category !== chCategory) return false;
           if (!q) return true;
           return (c.name + c.category + c.delivery + c.note + c.warranty).toLowerCase().includes(q);
-        }).sort((a, b) => chSortDir === "asc" ? a.price - b.price : b.price - a.price);
+        }).sort((a, b) => {
+          const ap = typeof a.price === "number" && a.price > 0 ? a.price : null;
+          const bp = typeof b.price === "number" && b.price > 0 ? b.price : null;
+          if (ap === null && bp === null) return 0;
+          if (ap === null) return 1;
+          if (bp === null) return -1;
+          return chSortDir === "asc" ? ap - bp : bp - ap;
+        });
 
         document.querySelector("#chFullTable tbody").innerHTML = rows.length ? rows.map(c => {
           const riskCls = c.risk === "高" ? "danger" : c.risk === "中" ? "amber" : "ok";
+          const isPriceAi = isValidHttpUrl(c.url) && c.url.includes("priceai.cc");
           const linkBtn = isValidHttpUrl(c.url)
-            ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="跳转到自填来源网址">前往 ↗</a>`
+            ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="${isPriceAi ? "前往 PriceAI 查看实时有货报价" : "跳转到自填来源网址"}">${isPriceAi ? "实时报价 ↗" : "前往 ↗"}</a>`
             : "";
           return `<tr class="clickable" data-row-type="channels" data-row-id="${esc(c.id)}" title="点击查看详情、编辑价格或填写来源网址">
             <td>
@@ -1872,7 +1891,7 @@
               </div>
             </td>
             <td><span class="tag">${esc(c.delivery)}</span></td>
-            <td class="right num"><strong>${fmtCny(c.price)}</strong></td>
+            <td class="right num">${c.price != null && c.price > 0 ? `<strong>${fmtCny(c.price)}</strong>` : `<span class="cell-sub">点右侧看实时</span>`}</td>
             <td class="cell-sub">${esc(c.warranty)}</td>
             <td><span class="tag ${riskCls}">风险：${esc(c.risk)}</span></td>
             <td class="right">
@@ -1976,8 +1995,9 @@
         const q = (document.getElementById("relaySearch").value || "").trim().toLowerCase();
         const rows = state.relays.filter(r => !q || (r.name + (r.note || "")).toLowerCase().includes(q));
         document.querySelector("#relayFullTable tbody").innerHTML = rows.length ? rows.map(r => {
+          const isPai = isValidHttpUrl(r.url) && r.url.includes("priceai.cc");
           const linkBtn = isValidHttpUrl(r.url)
-            ? `<a class="act-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">前往 ↗</a>`
+            ? `<a class="act-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${isPai ? "实时 ↗" : "前往 ↗"}</a>`
             : "";
           return `<tr class="clickable" data-row-type="relays" data-row-id="${esc(r.id)}" title="点击编辑或套用倍率到计算器">
             <td><div class="cell-main">${esc(r.name)}</div></td>
@@ -2078,7 +2098,7 @@
             </div>
             <div class="field"><label for="fName">商品名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：ChatGPT Plus 正价代充" /></div>
             <div class="row-3">
-              <div class="field"><label for="fPrice">价格 (¥)</label><input id="fPrice" type="number" step="0.01" min="0" value="${esc(item.price)}" /></div>
+              <div class="field"><label for="fPrice">价格 (¥)</label><input id="fPrice" type="number" step="0.01" min="0" value="${item.price ?? ""}" placeholder="留空表示查看原站" /></div>
               <div class="field"><label for="fDelivery">交付方式</label><input id="fDelivery" value="${esc(item.delivery)}" /></div>
               <div class="field"><label for="fRisk">风险等级</label><select id="fRisk"><option value="低">低</option><option value="中">中</option><option value="高">高</option></select></div>
             </div>
@@ -2092,7 +2112,7 @@
           const item = existing || { vendor: "openai", name: "", usdMonth: 20, billing: "$20 / 月", lowRegionCny: "", lowRegionNote: "", customCny: "", customNote: "", url: "", sourceLabel: "官方页面" };
           title.textContent = existing ? "详情与编辑 · 官方订阅" : "新增官方订阅档位";
           const hintBar = existing && isValidHttpUrl(item.url)
-            ? `<div class="detail-hint"><span>填写自录价后，首页会自动对比「比美区省/贵 XX%」。</span><a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">打开官方定价页 ↗</a></div>`
+            ? `<div class="detail-hint"><span>填写自录价后，首页会自动对比「比美区省/贵 XX%」。</span><div style="display:flex;gap:6px;flex-wrap:wrap;"><a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">官方定价 ↗</a><a class="act-btn" href="https://priceai.cc/official-prices" target="_blank" rel="noopener noreferrer">PriceAI 地区价 ↗</a></div></div>`
             : "";
           body.innerHTML = `${hintBar}
             <div class="row-2">
@@ -2189,7 +2209,7 @@
             category: document.getElementById("fCat").value,
             name,
             delivery: document.getElementById("fDelivery").value.trim() || "—",
-            price: Number(document.getElementById("fPrice").value) || 0,
+            price: document.getElementById("fPrice").value.trim() !== "" ? Number(document.getElementById("fPrice").value) : null,
             warranty: document.getElementById("fWarranty").value.trim() || "未填写",
             risk: document.getElementById("fRisk").value,
             url: cleanUrlInput(document.getElementById("fUrl").value),
