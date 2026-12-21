@@ -12,7 +12,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
       "sourceLabel": "OpenAI 官方文档"
     },
@@ -26,7 +26,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
       "sourceLabel": "OpenAI 官方文档"
     },
@@ -40,7 +40,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers",
       "sourceLabel": "OpenAI 官方文档"
     },
@@ -54,7 +54,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://claude.com/pricing",
       "sourceLabel": "Anthropic 官网"
     },
@@ -68,7 +68,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://claude.com/pricing",
       "sourceLabel": "Anthropic 官网"
     },
@@ -82,7 +82,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://claude.com/pricing",
       "sourceLabel": "Anthropic 官网"
     },
@@ -96,7 +96,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://one.google.com/about/",
       "sourceLabel": "Google One 官网"
     },
@@ -110,7 +110,7 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
+      "customNote": "点击填写",
       "url": "https://gemini.google/subscriptions/",
       "sourceLabel": "Gemini 官网"
     },
@@ -124,9 +124,9 @@
       "lowRegionCny": null,
       "lowRegionNote": "待自录",
       "customCny": null,
-      "customNote": "示例待填",
-      "url": "https://grok.com/pricing",
-      "sourceLabel": "xAI / Grok 官网"
+      "customNote": "点击填写",
+      "url": "https://docs.grok.com/x-subscription/pricing",
+      "sourceLabel": "xAI / Grok 文档"
     }
   ],
   "channels": [
@@ -140,7 +140,8 @@
       "price": 118,
       "warranty": "写明质保 30 天（请自核）",
       "risk": "中",
-      "note": "示例数据 · 请在数据管理中替换为自己核验的店铺"
+      "url": "",
+      "note": "示例数据 · 点击可编辑价格、备注与真实购买链接"
     },
     {
       "id": "ch-2",
@@ -152,6 +153,7 @@
       "price": 19,
       "warranty": "仅首登 / 无长保",
       "risk": "高",
+      "url": "",
       "note": "示例数据 · 易掉订阅，仅作价格档位示意"
     },
     {
@@ -164,6 +166,7 @@
       "price": 25,
       "warranty": "按月质保",
       "risk": "中",
+      "url": "",
       "note": "示例数据 · 注意管理员可见性与踢人风险"
     },
     {
@@ -176,6 +179,7 @@
       "price": 45,
       "warranty": "质保首登 7 天",
       "risk": "高",
+      "url": "",
       "note": "示例数据 · 注意绑定手机与地区锁"
     },
     {
@@ -188,6 +192,7 @@
       "price": 2,
       "warranty": "按次计费",
       "risk": "中",
+      "url": "",
       "note": "示例数据 · 勿用于长期高价值账号换绑"
     },
     {
@@ -200,6 +205,7 @@
       "price": 8,
       "warranty": "首登可用",
       "risk": "高",
+      "url": "",
       "note": "示例数据 · 登录后尽快修改安全信息"
     }
   ],
@@ -393,7 +399,8 @@
       "claude": 2.2,
       "gemini": 1.8,
       "uptime": "99.4%",
-      "note": "示例数据 · 请在数据管理中替换为自测站点"
+      "url": "",
+      "note": "示例数据 · 点击可编辑价格、网址或套用倍率试算"
     },
     {
       "id": "rl-2",
@@ -402,6 +409,7 @@
       "claude": 0.9,
       "gemini": 1,
       "uptime": "96.2%",
+      "url": "",
       "note": "示例数据 · 留意缓存计费与并发限制"
     },
     {
@@ -411,6 +419,7 @@
       "claude": 0.35,
       "gemini": 0.5,
       "uptime": "样本不足",
+      "url": "",
       "note": "示例数据 · 仅作小额测试比价演示"
     }
   ]

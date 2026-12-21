@@ -792,6 +792,46 @@
     }
     .del-btn:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
 
+
+    html { scroll-padding-top: 76px; }
+    .card, article.card { scroll-margin-top: 76px; }
+    tbody tr.clickable { cursor: pointer; }
+    tbody tr.clickable:hover { background: var(--accent-soft); }
+    html[data-theme="dark"] tbody tr.clickable:hover { background: rgba(52, 211, 153, 0.08); }
+    .row-actions { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: nowrap; }
+    .act-btn {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+      padding: 3px 8px; font-size: 11.5px; font-weight: 500; color: var(--text-secondary);
+      cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; gap: 3px;
+      transition: border-color 0.12s ease, color 0.12s ease, background-color 0.12s ease;
+    }
+    .act-btn:hover { color: var(--accent-text); border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+    .act-btn.danger:hover { color: var(--danger); border-color: var(--danger); background: var(--danger-soft); }
+    .sort-ind { margin-left: 3px; font-size: 10.5px; color: var(--text-muted); }
+    th.sortable.active-sort { color: var(--text); }
+    th.sortable.active-sort .sort-ind { color: var(--accent-text); }
+    @keyframes guidePulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.45); border-color: var(--accent); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); border-color: var(--accent); }
+      100% { box-shadow: var(--shadow-sm); border-color: var(--border); }
+    }
+    .guide-highlight { animation: guidePulse 1.6s ease-out; }
+    .detail-hint {
+      font-size: 12px; color: var(--text-secondary); background: var(--surface-subtle);
+      border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .toast { display: inline-flex; align-items: center; gap: 10px; pointer-events: none; }
+    .toast.show { pointer-events: auto; }
+    .toast-undo {
+      background: rgba(255,255,255,0.16); color: inherit; border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 9999px; padding: 2px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    html[data-theme="dark"] .toast-undo { background: rgba(0,0,0,0.12); border-color: rgba(0,0,0,0.22); }
+    .row-click-hint { font-size: 11.5px; color: var(--text-muted); margin-left: auto; }
+    .calc-note-bar { padding: 8px 22px; border-top: 1px solid var(--border); background: var(--surface-hover); font-size: 12px; color: var(--text-secondary); display: none; }
+    .calc-note-bar.show { display: block; }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .split-main { grid-template-columns: 1fr; }
@@ -936,6 +976,7 @@
             <div class="footer-links">
               <button class="text-link-btn" data-goto="official-sub" type="button">看全部官方订阅</button>
               <button class="text-link-btn" data-goto="channels" type="button">管理第三方报价</button>
+              <span class="cell-sub">点击任意行可编辑自录价</span>
             </div>
             <span id="homeUpdatedMeta">汇率 USD/CNY = 6.71 · 官方公开页核验 2026-12</span>
           </div>
@@ -1049,6 +1090,7 @@
         <div class="toolbar">
           <input class="search-input" id="chSearch" type="search" placeholder="搜索品类、标题或备注..." />
           <div id="chCatFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <span class="row-click-hint">点击任意行可查看 / 编辑 / 绑定跳转链接</span>
         </div>
         <div class="table-wrap">
           <table id="chFullTable">
@@ -1056,7 +1098,7 @@
               <tr>
                 <th>品类 / 名称</th>
                 <th>交付方式</th>
-                <th class="right sortable" data-sort="price">报价 (¥)</th>
+                <th class="right sortable active-sort" data-sort="price">报价 (¥)<span class="sort-ind" id="sortChPrice">↑</span></th>
                 <th>质保说明</th>
                 <th>风险等级</th>
                 <th class="right">操作</th>
@@ -1091,18 +1133,18 @@
             <thead>
               <tr>
                 <th>会员计划</th>
-                <th class="right">美区月付 (USD)</th>
+                <th class="right sortable" data-sort="usdMonth">美区月付 (USD)<span class="sort-ind" id="sortSubUsd">↕</span></th>
                 <th class="right">折合人民币</th>
                 <th class="right">低价区参考 (可改)</th>
                 <th class="right">自录/示例价</th>
-                <th>官方入口</th>
+                <th class="right">操作 / 官方入口</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
         <div class="card-footer">
-          <span>说明：官方网页订阅额度与 API 额度通常独立计费，购买前请点开官方入口核对最新条款。</span>
+          <span>提示：点击任意一行可直接填写低价区参考、自录报价或跳转官方定价页。官方网页订阅与 API 额度独立计费。</span>
         </div>
       </div>
     </section>
@@ -1126,18 +1168,18 @@
             <thead>
               <tr>
                 <th>模型</th>
-                <th class="right sortable" data-sort="inputUsd">输入 / 1M</th>
-                <th class="right sortable" data-sort="outputUsd">输出 / 1M</th>
+                <th class="right sortable active-sort" data-sort="inputUsd">输入 / 1M<span class="sort-ind" id="sortApiIn">↑</span></th>
+                <th class="right sortable" data-sort="outputUsd">输出 / 1M<span class="sort-ind" id="sortApiOut">↕</span></th>
                 <th class="right">缓存读取 / 1M</th>
                 <th class="right">上下文</th>
-                <th>备注 / 官方文档</th>
+                <th class="right">操作 / 官方文档</th>
               </tr>
             </thead>
             <tbody></tbody>
           </table>
         </div>
         <div class="card-footer">
-          <span>注：DeepSeek V4.1 Flash 支持峰谷计费，默认展示离峰价（峰时 $0.30/$1.20）；Gemini 3.8 Flash 标注价为 2026 年底前费率。</span>
+          <span>提示：点击任意模型行或「试算」可直接带入中转计算器。DeepSeek V4.1 Flash 默认展示离峰价（峰时 $0.30/$1.20）。</span>
         </div>
       </div>
     </section>
@@ -1193,6 +1235,7 @@
             <input id="calcEffective" type="text" readonly value="¥0.25 / $1" />
           </div>
         </div>
+        <div class="calc-note-bar" id="calcActiveStation"></div>
         <div class="calc-results">
           <div class="metric-box">
             <div class="metric-label">直付官方估算（按当前汇率）</div>
@@ -1215,7 +1258,7 @@
       <div class="card">
         <div class="toolbar">
           <input class="search-input" id="relaySearch" type="search" placeholder="搜索站点名称或备注..." />
-          <span class="tag amber">默认条目均为示例占位 · 请自行录入核验站点</span>
+          <span class="tag amber">默认条目均为示例占位 · 点击任意行可编辑或套用倍率计算</span>
         </div>
         <div class="table-wrap">
           <table id="relayFullTable">
@@ -1343,28 +1386,40 @@
 
       const STORAGE_KEY = "ai_costboard_state_v1";
       const THEME_KEY = "ai_costboard_theme";
+      const VALID_VIEWS = ["home", "channels", "official-sub", "official-api", "relay-api", "guides"];
+      const BADGE_MAP = { openai: "O", claude: "C", gemini: "G", grok: "X", deepseek: "D", qwen: "Q", kimi: "K", glm: "Z" };
+      const VENDOR_OFFICIAL_URL = {
+        openai: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+        claude: "https://claude.com/pricing",
+        gemini: "https://one.google.com/about/",
+        grok: "https://docs.grok.com/x-subscription/pricing",
+        deepseek: "https://api-docs.deepseek.com/quick_start/pricing/",
+        qwen: "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        kimi: "https://platform.kimi.com/docs/pricing",
+        glm: "https://docs.z.ai/guides/overview/pricing"
+      };
 
       const DEFAULT_DATA = {
         fxRate: 6.71,
         updatedAt: "2026-12-21",
         subscriptions: [
-          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", sourceLabel: "OpenAI 官方文档" },
-          { id: "gpt-pro-100", vendor: "openai", badge: "O", name: "ChatGPT Pro 100", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
-          { id: "gpt-pro-200", vendor: "openai", badge: "O", name: "ChatGPT Pro 200", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
-          { id: "claude-pro", vendor: "claude", badge: "C", name: "Claude Pro", billing: "$20 / 月（年付 $17）", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "claude-max", vendor: "claude", badge: "C", name: "Claude Max (5x)", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "claude-ultra", vendor: "claude", badge: "C", name: "Claude Ultra (10x)", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
-          { id: "gemini-pro", vendor: "gemini", badge: "G", name: "Google AI Pro (Gemini)", billing: "$19.99 / 月（含 5TB）", usdMonth: 19.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://one.google.com/about/", sourceLabel: "Google One 官网" },
-          { id: "gemini-ultra", vendor: "gemini", badge: "G", name: "Google AI Ultra (5x)", billing: "$99.99 / 月", usdMonth: 99.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://gemini.google/subscriptions/", sourceLabel: "Gemini 官网" },
-          { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "示例待填", url: "https://grok.com/pricing", sourceLabel: "xAI / Grok 官网" }
+          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", sourceLabel: "OpenAI 官方文档" },
+          { id: "gpt-pro-100", vendor: "openai", badge: "O", name: "ChatGPT Pro 100", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
+          { id: "gpt-pro-200", vendor: "openai", badge: "O", name: "ChatGPT Pro 200", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", sourceLabel: "OpenAI 官方文档" },
+          { id: "claude-pro", vendor: "claude", badge: "C", name: "Claude Pro", billing: "$20 / 月（年付 $17）", usdMonth: 20, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
+          { id: "claude-max", vendor: "claude", badge: "C", name: "Claude Max (5x)", billing: "$100 / 月", usdMonth: 100, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
+          { id: "claude-ultra", vendor: "claude", badge: "C", name: "Claude Ultra (10x)", billing: "$200 / 月", usdMonth: 200, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", sourceLabel: "Anthropic 官网" },
+          { id: "gemini-pro", vendor: "gemini", badge: "G", name: "Google AI Pro (Gemini)", billing: "$19.99 / 月（含 5TB）", usdMonth: 19.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://one.google.com/about/", sourceLabel: "Google One 官网" },
+          { id: "gemini-ultra", vendor: "gemini", badge: "G", name: "Google AI Ultra (5x)", billing: "$99.99 / 月", usdMonth: 99.99, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://gemini.google/subscriptions/", sourceLabel: "Gemini 官网" },
+          { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionCny: null, lowRegionNote: "待自录", customCny: null, customNote: "点击填写", url: "https://docs.grok.com/x-subscription/pricing", sourceLabel: "xAI / Grok 文档" }
         ],
         channels: [
-          { id: "ch-1", vendor: "openai", badge: "O", category: "代充", name: "Plus 正价代充（示例槽位）", delivery: "登录代充 / 礼品卡", price: 118, warranty: "写明质保 30 天（请自核）", risk: "中", note: "示例数据 · 请在数据管理中替换为自己核验的店铺" },
-          { id: "ch-2", vendor: "openai", badge: "O", category: "试用", name: "Plus 试用 / 活动号（示例）", delivery: "成品号", price: 19, warranty: "仅首登 / 无长保", risk: "高", note: "示例数据 · 易掉订阅，仅作价格档位示意" },
-          { id: "ch-3", vendor: "openai", badge: "O", category: "团队", name: "Team / Business 席位（示例）", delivery: "邮箱邀请", price: 25, warranty: "按月质保", risk: "中", note: "示例数据 · 注意管理员可见性与踢人风险" },
-          { id: "ch-4", vendor: "gemini", badge: "G", category: "成品号", name: "Gemini AI Pro 成品（示例）", delivery: "独享账号", price: 45, warranty: "质保首登 7 天", risk: "高", note: "示例数据 · 注意绑定手机与地区锁" },
-          { id: "ch-5", vendor: "openai", badge: "O", category: "辅助", name: "海外接码 / 验证（示例）", delivery: "一次性验证码", price: 2, warranty: "按次计费", risk: "中", note: "示例数据 · 勿用于长期高价值账号换绑" },
-          { id: "ch-6", vendor: "gemini", badge: "G", category: "邮箱", name: "Gmail 新号 / 老号（示例）", delivery: "账号密码+辅邮", price: 8, warranty: "首登可用", risk: "高", note: "示例数据 · 登录后尽快修改安全信息" }
+          { id: "ch-1", vendor: "openai", badge: "O", category: "代充", name: "Plus 正价代充（示例槽位）", delivery: "登录代充 / 礼品卡", price: 118, warranty: "写明质保 30 天（请自核）", risk: "中", url: "", note: "示例数据 · 点击可编辑价格、备注与真实购买链接" },
+          { id: "ch-2", vendor: "openai", badge: "O", category: "试用", name: "Plus 试用 / 活动号（示例）", delivery: "成品号", price: 19, warranty: "仅首登 / 无长保", risk: "高", url: "", note: "示例数据 · 易掉订阅，仅作价格档位示意" },
+          { id: "ch-3", vendor: "openai", badge: "O", category: "团队", name: "Team / Business 席位（示例）", delivery: "邮箱邀请", price: 25, warranty: "按月质保", risk: "中", url: "", note: "示例数据 · 注意管理员可见性与踢人风险" },
+          { id: "ch-4", vendor: "gemini", badge: "G", category: "成品号", name: "Gemini AI Pro 成品（示例）", delivery: "独享账号", price: 45, warranty: "质保首登 7 天", risk: "高", url: "", note: "示例数据 · 注意绑定手机与地区锁" },
+          { id: "ch-5", vendor: "openai", badge: "O", category: "辅助", name: "海外接码 / 验证（示例）", delivery: "一次性验证码", price: 2, warranty: "按次计费", risk: "中", url: "", note: "示例数据 · 勿用于长期高价值账号换绑" },
+          { id: "ch-6", vendor: "gemini", badge: "G", category: "邮箱", name: "Gmail 新号 / 老号（示例）", delivery: "账号密码+辅邮", price: 8, warranty: "首登可用", risk: "高", url: "", note: "示例数据 · 登录后尽快修改安全信息" }
         ],
         officialApis: [
           { id: "api-claude-sonnet", vendor: "claude", badge: "C", model: "Claude Sonnet 5.5", inputUsd: 2.0, outputUsd: 10.0, cacheUsd: 0.10, context: "1M", note: "高性价比主力编码模型", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
@@ -1384,14 +1439,15 @@
           { id: "api-glm-flash", vendor: "glm", badge: "Z", model: "GLM-5.3-FlashX", inputUsd: 0.37, outputUsd: 1.25, cacheUsd: 0.075, context: "—", note: "极速轻量", url: "https://docs.z.ai/guides/overview/pricing" }
         ],
         relays: [
-          { id: "rl-1", name: "示例站 A（官转企业池）", gpt: 1.50, claude: 2.20, gemini: 1.80, uptime: "99.4%", note: "示例数据 · 请在数据管理中替换为自测站点" },
-          { id: "rl-2", name: "示例站 B（混合折扣池）", gpt: 0.60, claude: 0.90, gemini: 1.00, uptime: "96.2%", note: "示例数据 · 留意缓存计费与并发限制" },
-          { id: "rl-3", name: "示例站 C（超低价测试池）", gpt: 0.12, claude: 0.35, gemini: 0.50, uptime: "样本不足", note: "示例数据 · 仅作小额测试比价演示" }
+          { id: "rl-1", name: "示例站 A（官转企业池）", gpt: 1.50, claude: 2.20, gemini: 1.80, uptime: "99.4%", url: "", note: "示例数据 · 点击可编辑价格、网址或套用倍率试算" },
+          { id: "rl-2", name: "示例站 B（混合折扣池）", gpt: 0.60, claude: 0.90, gemini: 1.00, uptime: "96.2%", url: "", note: "示例数据 · 留意缓存计费与并发限制" },
+          { id: "rl-3", name: "示例站 C（超低价测试池）", gpt: 0.12, claude: 0.35, gemini: 0.50, uptime: "样本不足", url: "", note: "示例数据 · 仅作小额测试比价演示" }
         ]
       };
 
       const GUIDES = [
         {
+          id: "guide-paths",
           title: "两分钟看懂四种购买路径",
           sub: "官方订阅、第三方代充、官方 API、中转 API 的区别",
           body: `<p>先分清你是「网页对话」还是「程序/工具调用」：</p>
@@ -1403,6 +1459,7 @@
             </ul>`
         },
         {
+          id: "guide-mult",
           title: "如何计算中转 API 的真实单价",
           sub: "充值系数 × 模型倍率 × 缓存读取折扣",
           body: `<p>不要只看广告里写的「0.1 倍率」：</p>
@@ -1413,11 +1470,13 @@
             </ul>`
         },
         {
+          id: "guide-web-vs-api",
           title: "网页会员额度能不能当 API 用？",
           sub: "多数厂商把两者严格分开计费",
           body: `<p>ChatGPT Plus/Pro、Claude Pro/Max、Google AI Pro 的月费主要用于官方网页/客户端与配套 CLI 额度。调用 REST API 写程序通常需要另在开发者平台绑定支付并按 Token 充值。</p>`
         },
         {
+          id: "guide-risk",
           title: "第三方渠道避坑清单",
           sub: "先小额测试，别把长期资料绑在共享号",
           body: `<ul>
@@ -1427,16 +1486,18 @@
             </ul>`
         },
         {
+          id: "guide-drive",
           title: "如何用 Google Drive 管理你的比价数据",
           sub: "导出 JSON 备份，或接 Google Apps Script",
-          body: `<p>点击右下角「编辑 / 同步数据」即可导出 <code>ai-costboard-data.json</code>：</p>
+          body: `<p>点击顶部「数据管理」即可导出 <code>ai-costboard-data.json</code>：</p>
             <ul>
               <li>平时把 <code>index.html</code> 和 <code>data-template.json</code> 放在同一个私有 Drive 文件夹。</li>
               <li>在一台设备上更新价格后导出 JSON 覆盖回 Drive，换设备打开页面导入即可同步。</li>
-              <li>若希望有个人私密 HTTPS 链接，可用目录附带的 <code>apps-script-Code.gs</code> 通过 Google Apps Script 部署（仅自己可见）。</li>
+              <li>若希望有个人私密 HTTPS 链接，可用仓库附带的 <code>apps-script-Code.gs</code> 通过 Google Apps Script 部署（仅自己可见）。</li>
             </ul>`
         },
         {
+          id: "guide-iframe",
           title: "为什么不直接套壳 iframe priceai.cc？",
           sub: "安全响应头阻止嵌入 + 尊重源码授权条款",
           body: `<p><code>https://priceai.cc/</code> 服务端配置了 <code>X-Frame-Options: DENY</code> 与 <code>CSP frame-ancestors 'none'</code>，浏览器不允许任何站点用 iframe 嵌套它。</p>
@@ -1446,10 +1507,10 @@
 
       const FAQS = [
         { q: "AI CostBoard 和 priceai.cc 是什么关系？", a: "没有任何官方隶属关系。AI CostBoard 是完全重写的独立比价工具（官方 PriceAI 见 priceai.cc），不包含任何赞助位、推广返利链接，也未抓取 priceai.cc 的线上数据库。结构理念致敬 dimthink/PriceAI。" },
-        { q: "为什么默认表格里的第三方报价写着「示例数据」？", a: "为避免虚构商家信息或违反上游数据许可，第三方报价与中转站仅提供可编辑的槽位模板。你可以在「数据管理」或各页「+ 新增」按钮录入自己真实核验过的价格。" },
+        { q: "为什么默认表格里的第三方报价写着「示例数据」？", a: "为避免虚构商家信息或违反上游数据许可，第三方报价与中转站仅提供可编辑的槽位模板。直接点击任意一行，即可填入你真实核验的价格、备注和购买网址，之后就能一键跳转。" },
         { q: "官方订阅和官方 API 的价格可靠吗？", a: "内置的美元订阅月费与 API 参考价依据 2026 年 12 月公开官方文档核验，表格每行均保留官方直达链接。由于厂商会调价，下单或接入前请以官方页面实时结果为准。" },
         { q: "汇率变动了怎么同步更新？", a: "修改顶部导航栏里的 USD/CNY 输入框（默认 6.71，参考 2026-12-21 汇率），首页、官方订阅、官方 API 及中转计算器里的所有人民币金额都会即时重算并保存在本地。" },
-        { q: "Google Drive 上传的 HTML 为什么不能像普通网站一样直接点开访问？", a: "Google Drive 已于 2016 年停用原生静态网页托管，上传 HTML 只能预览代码或下载。需要私密 HTTPS 链接可使用附带的 Apps Script 代码绑定 Drive 文件 ID 部署。" },
+        { q: "Google Drive 上传的 HTML 为什么不能像普通网站一样直接点开访问？", a: "Google Drive 已于 2016 年停用原生静态网页托管，上传 HTML 只能预览代码或下载。需要公网地址可使用 GitHub Pages，或用附带的 Apps Script 绑定 Drive 文件 ID 部署。" },
         { q: "我的自定义数据会上传到任何服务器吗？", a: "不会。本页面零外部 CDN、零埋点脚本、零网络请求，所有数据编辑仅存储在你当前浏览器的 localStorage 中；只有你主动点击导出并上传到自己的 Drive 才会离开本机。" }
       ];
 
@@ -1457,10 +1518,13 @@
       let chCategory = "全部";
       let chSortDir = "asc";
       let subVendor = "全部";
+      let subSortDir = null;
       let apiVendor = "全部";
       let apiSortKey = "inputUsd";
       let apiSortDir = "asc";
       let modalMode = null;
+      let editingId = null;
+      let lastDeleted = null;
 
       function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
@@ -1470,7 +1534,14 @@
           if (!raw) return clone(DEFAULT_DATA);
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.subscriptions)) return clone(DEFAULT_DATA);
-          return Object.assign(clone(DEFAULT_DATA), parsed);
+          const merged = Object.assign(clone(DEFAULT_DATA), parsed);
+          // Migrate old grok.com/pricing 403 link -> docs.grok.com 200
+          merged.subscriptions = merged.subscriptions.map(s =>
+            s.url === "https://grok.com/pricing"
+              ? Object.assign({}, s, { url: "https://docs.grok.com/x-subscription/pricing", sourceLabel: "xAI / Grok 文档" })
+              : s
+          );
+          return merged;
         } catch (e) {
           return clone(DEFAULT_DATA);
         }
@@ -1486,9 +1557,24 @@
         });
       }
 
-      function safeUrl(url) {
+      function isValidHttpUrl(url) {
         const s = String(url ?? "").trim();
-        return /^https?:\/\//i.test(s) ? s : "#";
+        if (!s || s === "https://" || s === "http://") return false;
+        try {
+          const u = new URL(s);
+          return u.protocol === "http:" || u.protocol === "https:";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function cleanUrlInput(val) {
+        const s = String(val ?? "").trim();
+        return isValidHttpUrl(s) ? s : "";
+      }
+
+      function safeUrl(url) {
+        return isValidHttpUrl(url) ? String(url).trim() : "#";
       }
 
       function fmtCny(n, decimals = 2) {
@@ -1506,12 +1592,26 @@
         return "$" + val.toFixed(2).replace(/\.00$/, "");
       }
 
-      function toast(msg) {
+      function toast(msg, undoFn) {
         const el = document.getElementById("toast");
-        el.textContent = msg;
+        el.innerHTML = "";
+        const span = document.createElement("span");
+        span.textContent = msg;
+        el.appendChild(span);
+        if (typeof undoFn === "function") {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toast-undo";
+          btn.textContent = "撤销";
+          btn.addEventListener("click", () => {
+            undoFn();
+            el.classList.remove("show");
+          });
+          el.appendChild(btn);
+        }
         el.classList.add("show");
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+        toast._t = setTimeout(() => el.classList.remove("show"), undoFn ? 4200 : 2200);
       }
 
       function applyTheme(theme) {
@@ -1525,10 +1625,84 @@
         }
       }
 
-      function switchView(viewId) {
-        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + viewId));
-        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      function switchView(viewId, opts) {
+        const target = VALID_VIEWS.includes(viewId) ? viewId : "home";
+        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === target));
+        if (!opts || opts.updateHash !== false) {
+          const desired = target === "home" ? "" : "#" + target;
+          if (window.location.hash !== desired) {
+            try { history.replaceState(null, "", desired || window.location.pathname + window.location.search); } catch (e) {}
+          }
+        }
+        if (!opts || opts.scroll !== false) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      }
+
+      function deleteRow(type, id) {
+        const arr = state[type];
+        const idx = arr.findIndex(x => x.id === id);
+        if (idx === -1) return;
+        const removed = arr[idx];
+        lastDeleted = { type, item: removed, index: idx };
+        state[type] = arr.filter(x => x.id !== id);
+        saveState();
+        renderAll();
+        toast("已删除「" + (removed.name || removed.model || "记录") + "」", () => {
+          if (!lastDeleted) return;
+          const list = state[lastDeleted.type];
+          if (!list.some(x => x.id === lastDeleted.item.id)) {
+            list.splice(Math.min(lastDeleted.index, list.length), 0, lastDeleted.item);
+            saveState();
+            renderAll();
+            toast("已恢复记录");
+          }
+          lastDeleted = null;
+        });
+      }
+
+      function applyModelToCalculator(apiId, stationName, effectiveRate) {
+        switchView("relay-api");
+        if (apiId && state.officialApis.some(a => a.id === apiId)) {
+          document.getElementById("calcModel").value = apiId;
+        }
+        const bar = document.getElementById("calcActiveStation");
+        if (stationName && typeof effectiveRate === "number" && effectiveRate > 0) {
+          document.getElementById("calcRecharge").value = "1.00";
+          document.getElementById("calcMult").value = effectiveRate.toFixed(2);
+          bar.textContent = `已套用中转站「${stationName}」参考价：¥${effectiveRate.toFixed(2)} / $1 官方用量（可继续微调）`;
+          bar.classList.add("show");
+        } else if (apiId) {
+          const m = state.officialApis.find(a => a.id === apiId);
+          bar.textContent = m ? `已载入官方模型「${m.model}」（输入 ${fmtUsd(m.inputUsd)} / 输出 ${fmtUsd(m.outputUsd)} per 1M）` : "";
+          bar.classList.toggle("show", Boolean(m));
+        } else {
+          bar.classList.remove("show");
+        }
+        updateCalculator();
+        document.getElementById("calcModel").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function updateSortIndicators() {
+        const chInd = document.getElementById("sortChPrice");
+        if (chInd) chInd.textContent = chSortDir === "asc" ? "↑" : "↓";
+        const subTh = document.querySelector('#subFullTable th[data-sort="usdMonth"]');
+        const subInd = document.getElementById("sortSubUsd");
+        if (subTh && subInd) {
+          subTh.classList.toggle("active-sort", subSortDir !== null);
+          subInd.textContent = subSortDir === "asc" ? "↑" : subSortDir === "desc" ? "↓" : "↕";
+        }
+        const inTh = document.querySelector('#apiFullTable th[data-sort="inputUsd"]');
+        const outTh = document.querySelector('#apiFullTable th[data-sort="outputUsd"]');
+        const inInd = document.getElementById("sortApiIn");
+        const outInd = document.getElementById("sortApiOut");
+        if (inTh && outTh && inInd && outInd) {
+          inTh.classList.toggle("active-sort", apiSortKey === "inputUsd");
+          outTh.classList.toggle("active-sort", apiSortKey === "outputUsd");
+          inInd.textContent = apiSortKey === "inputUsd" ? (apiSortDir === "asc" ? "↑" : "↓") : "↕";
+          outInd.textContent = apiSortKey === "outputUsd" ? (apiSortDir === "asc" ? "↑" : "↓") : "↕";
+        }
       }
 
       function renderAll() {
@@ -1561,14 +1735,13 @@
         }, null);
         document.getElementById("heroRelayPrice").textContent = minRelay !== null ? `${fmtCny(minRelay)} 起` : "去添加";
 
-        // Home subscriptions table (top 7)
-        const homeSubBody = document.querySelector("#homeSubTable tbody");
-        homeSubBody.innerHTML = state.subscriptions.slice(0, 7).map(s => {
+        // Home subscriptions table (top 7, clickable to edit!)
+        document.querySelector("#homeSubTable tbody").innerHTML = state.subscriptions.slice(0, 7).map(s => {
           const usCny = s.usdMonth * fx;
           const lowHtml = s.lowRegionCny != null
             ? `<div class="cell-main num">${fmtCny(s.lowRegionCny)}</div><div class="cell-sub">${esc(s.lowRegionNote)}</div>`
             : `<div class="cell-sub">${esc(s.lowRegionNote || "待自录")}</div>`;
-          let customHtml = `<div class="cell-sub">${esc(s.customNote || "待自录")}</div>`;
+          let customHtml = `<div class="cell-sub">${esc(s.customNote || "点击填写")}</div>`;
           if (s.customCny != null && s.customCny > 0) {
             const pct = Math.round(((s.customCny - usCny) / usCny) * 100);
             const diffHtml = pct <= 0
@@ -1576,7 +1749,11 @@
               : `<div class="warn-tag">比美区贵 ${pct}%</div>`;
             customHtml = `<div class="cell-main num">${fmtCny(s.customCny)}</div>${diffHtml}`;
           }
-          return `<tr>
+          const hasUrl = isValidHttpUrl(s.url);
+          const linkHtml = hasUrl
+            ? `<a class="tag ok" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${esc(s.sourceLabel || "官方页面")} ↗</a>`
+            : `<span class="tag">${esc(s.sourceLabel || "点击编辑")}</span>`;
+          return `<tr class="clickable" data-row-type="subscriptions" data-row-id="${esc(s.id)}" title="点击编辑或填写自录报价">
             <td>
               <div class="entity-cell">
                 <span class="provider-badge ${esc(s.vendor)}">${esc(s.badge)}</span>
@@ -1589,13 +1766,13 @@
             <td class="right num">${fmtCny(usCny)}</td>
             <td class="right">${lowHtml}</td>
             <td class="right">${customHtml}</td>
-            <td class="right"><a class="tag ok" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.sourceLabel)} ↗</a></td>
+            <td class="right">${linkHtml}</td>
           </tr>`;
         }).join("");
 
-        // Home guides sidebar
+        // Home guides sidebar (click jumps to specific guide card!)
         document.getElementById("homeGuideList").innerHTML = GUIDES.map(g =>
-          `<button class="guide-item" data-goto="guides" type="button">
+          `<button class="guide-item" data-goto-guide="${esc(g.id)}" type="button">
             <div class="guide-item-title">${esc(g.title)}</div>
             <div class="guide-item-sub">${esc(g.sub)}</div>
           </button>`
@@ -1603,7 +1780,7 @@
 
         // Home mini grid (6 items)
         document.getElementById("homeMiniGrid").innerHTML = state.channels.slice(0, 6).map(c =>
-          `<div class="mini-card" data-goto-cat="${esc(c.category)}">
+          `<div class="mini-card" data-goto-cat="${esc(c.category)}" title="跳转到「第三方报价」并筛选「${esc(c.category)}」">
             <div class="mini-left">
               <span class="provider-badge ${esc(c.vendor)}">${esc(c.badge)}</span>
               <div style="min-width:0;">
@@ -1618,9 +1795,9 @@
           </div>`
         ).join("");
 
-        // Home relay table
+        // Home relay table (clickable -> applies station to calculator!)
         document.querySelector("#homeRelayTable tbody").innerHTML = state.relays.slice(0, 5).map((r, idx) =>
-          `<tr>
+          `<tr class="clickable" data-home-relay="${esc(r.id)}" title="点击跳转中转 API 并套用此站倍率试算">
             <td><div style="display:flex;align-items:center;gap:8px;"><span class="rank-num">${idx + 1}</span><span class="cell-main">${esc(r.name)}</span></div></td>
             <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : "—"}</td>
             <td class="right num">${r.claude != null ? fmtCny(r.claude) : "—"}</td>
@@ -1629,16 +1806,16 @@
           </tr>`
         ).join("");
 
-        // Home official API table (top 5 diverse)
+        // Home official API table (clickable -> brings model to calculator; link opens official docs)
         const featuredIds = ["api-claude-sonnet", "api-gpt55", "api-gemini-argon", "api-ds-flash", "api-kimi-k31"];
         const featuredApis = featuredIds.map(id => state.officialApis.find(a => a.id === id)).filter(Boolean);
         const listForHome = featuredApis.length >= 4 ? featuredApis : state.officialApis.slice(0, 5);
         document.querySelector("#homeApiTable tbody").innerHTML = listForHome.map(a =>
-          `<tr>
+          `<tr class="clickable" data-row-type="officialApis" data-row-id="${esc(a.id)}" title="点击查看详情 / 带入计算器">
             <td>
               <div class="entity-cell" style="min-width:140px;">
                 <span class="provider-badge ${esc(a.vendor)}">${esc(a.badge)}</span>
-                <a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" class="cell-main" style="color:var(--text);">${esc(a.model)}</a>
+                <a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" class="cell-main" style="color:var(--text);" title="打开官方定价文档">${esc(a.model)} ↗</a>
               </div>
             </td>
             <td class="right num">${fmtUsd(a.inputUsd)}</td>
@@ -1652,9 +1829,9 @@
           `<div class="faq-item"><h3 class="faq-q">${esc(f.q)}</h3><p class="faq-a">${esc(f.a)}</p></div>`
         ).join("");
 
-        // Guides Full
+        // Guides Full (with stable IDs for anchor scrolling)
         document.getElementById("guidesFullGrid").innerHTML = GUIDES.map(g =>
-          `<article class="card">
+          `<article class="card" id="${esc(g.id)}">
             <div class="card-header"><div><h3 class="card-title">${esc(g.title)}</h3><p class="card-desc">${esc(g.sub)}</p></div></div>
             <div class="guide-card-body">${g.body}</div>
           </article>`
@@ -1666,10 +1843,12 @@
         renderRelays();
         populateCalcModels();
         updateCalculator();
+        updateSortIndicators();
       }
 
       function renderChannels() {
         const cats = ["全部", ...Array.from(new Set(state.channels.map(c => c.category)))];
+        if (!cats.includes(chCategory)) chCategory = "全部";
         document.getElementById("chCatFilters").innerHTML = cats.map(cat =>
           `<button class="filter-pill ${chCategory === cat ? "active" : ""}" data-ch-cat="${esc(cat)}" type="button">${esc(cat)}</button>`
         ).join("");
@@ -1682,7 +1861,10 @@
 
         document.querySelector("#chFullTable tbody").innerHTML = rows.length ? rows.map(c => {
           const riskCls = c.risk === "高" ? "danger" : c.risk === "中" ? "amber" : "ok";
-          return `<tr>
+          const linkBtn = isValidHttpUrl(c.url)
+            ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="跳转到自填来源网址">前往 ↗</a>`
+            : "";
+          return `<tr class="clickable" data-row-type="channels" data-row-id="${esc(c.id)}" title="点击查看详情、编辑价格或填写来源网址">
             <td>
               <div class="entity-cell">
                 <span class="provider-badge ${esc(c.vendor)}">${esc(c.badge)}</span>
@@ -1693,10 +1875,17 @@
             <td class="right num"><strong>${fmtCny(c.price)}</strong></td>
             <td class="cell-sub">${esc(c.warranty)}</td>
             <td><span class="tag ${riskCls}">风险：${esc(c.risk)}</span></td>
-            <td class="right"><button class="del-btn" data-del-type="channels" data-del-id="${esc(c.id)}" type="button">删除</button></td>
+            <td class="right">
+              <div class="row-actions">
+                ${linkBtn}
+                <button class="act-btn" data-edit-type="channels" data-edit-id="${esc(c.id)}" type="button">编辑</button>
+                <button class="act-btn danger" data-del-type="channels" data-del-id="${esc(c.id)}" type="button">删除</button>
+              </div>
+            </td>
           </tr>`;
         }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的报价记录。</td></tr>`;
         document.getElementById("chCountMeta").textContent = `当前显示 ${rows.length} / 共 ${state.channels.length} 条记录`;
+        updateSortIndicators();
       }
 
       function renderSubscriptions() {
@@ -1706,14 +1895,20 @@
           `<button class="filter-pill ${subVendor === v ? "active" : ""}" data-sub-vendor="${v}" type="button">${v === "全部" ? "全部" : v.toUpperCase()}</button>`
         ).join("");
         const q = (document.getElementById("subSearch").value || "").trim().toLowerCase();
-        const rows = state.subscriptions.filter(s => {
+        let rows = state.subscriptions.filter(s => {
           if (subVendor !== "全部" && s.vendor !== subVendor) return false;
           if (!q) return true;
-          return (s.name + s.vendor + s.billing + s.sourceLabel).toLowerCase().includes(q);
+          return (s.name + s.vendor + s.billing + (s.sourceLabel || "")).toLowerCase().includes(q);
         });
-        document.querySelector("#subFullTable tbody").innerHTML = rows.map(s => {
+        if (subSortDir) {
+          rows = rows.slice().sort((a, b) => subSortDir === "asc" ? a.usdMonth - b.usdMonth : b.usdMonth - a.usdMonth);
+        }
+        document.querySelector("#subFullTable tbody").innerHTML = rows.length ? rows.map(s => {
           const usCny = s.usdMonth * fx;
-          return `<tr>
+          const linkBtn = isValidHttpUrl(s.url)
+            ? `<a class="act-btn" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">官方 ↗</a>`
+            : "";
+          return `<tr class="clickable" data-row-type="subscriptions" data-row-id="${esc(s.id)}" title="点击编辑低价区参考或自录报价">
             <td>
               <div class="entity-cell">
                 <span class="provider-badge ${esc(s.vendor)}">${esc(s.badge)}</span>
@@ -1723,10 +1918,17 @@
             <td class="right num">${fmtUsd(s.usdMonth)}</td>
             <td class="right num"><strong>${fmtCny(usCny)}</strong></td>
             <td class="right">${s.lowRegionCny != null ? `${fmtCny(s.lowRegionCny)} <span class="cell-sub">${esc(s.lowRegionNote)}</span>` : `<span class="cell-sub">${esc(s.lowRegionNote || "待自录")}</span>`}</td>
-            <td class="right">${s.customCny != null ? fmtCny(s.customCny) : `<span class="cell-sub">${esc(s.customNote || "待自录")}</span>`}</td>
-            <td><a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.sourceLabel)} ↗</a></td>
+            <td class="right">${s.customCny != null ? fmtCny(s.customCny) : `<span class="cell-sub">${esc(s.customNote || "点击填写")}</span>`}</td>
+            <td class="right">
+              <div class="row-actions">
+                ${linkBtn}
+                <button class="act-btn" data-edit-type="subscriptions" data-edit-id="${esc(s.id)}" type="button">编辑</button>
+                <button class="act-btn danger" data-del-type="subscriptions" data-del-id="${esc(s.id)}" type="button">删除</button>
+              </div>
+            </td>
           </tr>`;
-        }).join("");
+        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的订阅计划。</td></tr>`;
+        updateSortIndicators();
       }
 
       function renderOfficialApis() {
@@ -1739,40 +1941,61 @@
         const rows = state.officialApis.filter(a => {
           if (apiVendor !== "全部" && a.vendor !== apiVendor) return false;
           if (!q) return true;
-          return (a.model + a.vendor + a.note).toLowerCase().includes(q);
+          return (a.model + a.vendor + (a.note || "")).toLowerCase().includes(q);
         }).sort((a, b) => apiSortDir === "asc" ? (a[apiSortKey] - b[apiSortKey]) : (b[apiSortKey] - a[apiSortKey]));
 
-        document.querySelector("#apiFullTable tbody").innerHTML = rows.map(a =>
-          `<tr>
+        document.querySelector("#apiFullTable tbody").innerHTML = rows.length ? rows.map(a => {
+          const linkBtn = isValidHttpUrl(a.url)
+            ? `<a class="act-btn" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">文档 ↗</a>`
+            : "";
+          return `<tr class="clickable" data-row-type="officialApis" data-row-id="${esc(a.id)}" title="点击编辑或带入中转计算器">
             <td>
               <div class="entity-cell">
                 <span class="provider-badge ${esc(a.vendor)}">${esc(a.badge)}</span>
-                <div><div class="cell-main">${esc(a.model)}</div><div class="cell-sub">${esc(a.vendor.toUpperCase())}</div></div>
+                <div><div class="cell-main">${esc(a.model)}</div><div class="cell-sub">${esc(a.vendor.toUpperCase())} · ${esc(a.note || "")}</div></div>
               </div>
             </td>
             <td class="right num"><div><strong>${fmtUsd(a.inputUsd)}</strong></div><div class="cell-sub">≈ ${fmtCny(a.inputUsd * fx)}</div></td>
             <td class="right num"><div><strong>${fmtUsd(a.outputUsd)}</strong></div><div class="cell-sub">≈ ${fmtCny(a.outputUsd * fx)}</div></td>
             <td class="right num">${a.cacheUsd != null ? fmtUsd(a.cacheUsd) : "—"}</td>
             <td class="right cell-sub">${esc(a.context)}</td>
-            <td><div class="cell-sub">${esc(a.note)}</div><a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" style="font-size:12px;">官方定价页 ↗</a></td>
-          </tr>`
-        ).join("");
+            <td class="right">
+              <div class="row-actions">
+                <button class="act-btn" data-calc-api="${esc(a.id)}" type="button">试算</button>
+                ${linkBtn}
+                <button class="act-btn" data-edit-type="officialApis" data-edit-id="${esc(a.id)}" type="button">编辑</button>
+                <button class="act-btn danger" data-del-type="officialApis" data-del-id="${esc(a.id)}" type="button">删除</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的模型。</td></tr>`;
+        updateSortIndicators();
       }
 
       function renderRelays() {
         const q = (document.getElementById("relaySearch").value || "").trim().toLowerCase();
-        const rows = state.relays.filter(r => !q || (r.name + r.note).toLowerCase().includes(q));
-        document.querySelector("#relayFullTable tbody").innerHTML = rows.map(r =>
-          `<tr>
+        const rows = state.relays.filter(r => !q || (r.name + (r.note || "")).toLowerCase().includes(q));
+        document.querySelector("#relayFullTable tbody").innerHTML = rows.length ? rows.map(r => {
+          const linkBtn = isValidHttpUrl(r.url)
+            ? `<a class="act-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">前往 ↗</a>`
+            : "";
+          return `<tr class="clickable" data-row-type="relays" data-row-id="${esc(r.id)}" title="点击编辑或套用倍率到计算器">
             <td><div class="cell-main">${esc(r.name)}</div></td>
             <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : "—"}</td>
             <td class="right num">${r.claude != null ? fmtCny(r.claude) : "—"}</td>
             <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : "—"}</td>
             <td class="right"><span class="tag ${String(r.uptime).includes("99") ? "ok" : String(r.uptime).includes("不足") ? "amber" : ""}">${esc(r.uptime)}</span></td>
             <td class="cell-sub">${esc(r.note)}</td>
-            <td class="right"><button class="del-btn" data-del-type="relays" data-del-id="${esc(r.id)}" type="button">删除</button></td>
-          </tr>`
-        ).join("");
+            <td class="right">
+              <div class="row-actions">
+                <button class="act-btn" data-calc-relay="${esc(r.id)}" type="button">套用</button>
+                ${linkBtn}
+                <button class="act-btn" data-edit-type="relays" data-edit-id="${esc(r.id)}" type="button">编辑</button>
+                <button class="act-btn danger" data-del-type="relays" data-del-id="${esc(r.id)}" type="button">删除</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join("") : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的中转站。</td></tr>`;
       }
 
       function populateCalcModels() {
@@ -1822,83 +2045,146 @@
         document.getElementById("dataModal").classList.add("open");
       }
       function closeDataModal() { document.getElementById("dataModal").classList.remove("open"); }
+      function closeItemModal() { document.getElementById("itemModal").classList.remove("open"); }
+      function closeAllModals() {
+        closeDataModal();
+        closeItemModal();
+        document.getElementById("deployModal").classList.remove("open");
+      }
 
-      // Item modal
-      function openItemModal(type) {
+      // Add / Edit modal
+      function openItemModal(type, itemId) {
         modalMode = type;
+        editingId = itemId || null;
+        const existing = editingId ? state[type].find(x => x.id === editingId) : null;
         const body = document.getElementById("itemFormBody");
         const title = document.getElementById("itemModalTitle");
+        document.getElementById("btnSaveItem").textContent = existing ? "保存修改" : "添加到表格";
+
         if (type === "channels") {
-          title.textContent = "新增第三方报价记录";
-          body.innerHTML = `
+          const item = existing || { vendor: "openai", category: "代充", name: "", price: 100, delivery: "登录代充", risk: "中", warranty: "", note: "", url: "" };
+          title.textContent = existing ? "详情与编辑 · 第三方报价" : "新增第三方报价记录";
+          const fallbackOfficial = VENDOR_OFFICIAL_URL[item.vendor] || "https://openai.com";
+          const hintBar = existing
+            ? `<div class="detail-hint">
+                <span>${isValidHttpUrl(item.url) ? "已绑定来源链接，保存后可直接点击「前往 ↗」跳转" : "未填写渠道链接，填好下方 URL 后表格将出现「前往 ↗」按钮"}</span>
+                <a class="act-btn" href="${safeUrl(isValidHttpUrl(item.url) ? item.url : fallbackOfficial)}" target="_blank" rel="noopener noreferrer">${isValidHttpUrl(item.url) ? "打开来源 ↗" : "查看官方价 ↗"}</a>
+              </div>`
+            : "";
+          body.innerHTML = `${hintBar}
             <div class="row-2">
-              <div class="field"><label>品牌</label><select id="fVendor"><option value="openai">OpenAI / ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini / Google</option><option value="grok">Grok</option></select></div>
-              <div class="field"><label>分类</label><select id="fCat"><option value="代充">代充</option><option value="成品号">成品号</option><option value="团队">团队</option><option value="试用">试用</option><option value="邮箱">邮箱</option><option value="辅助">辅助</option></select></div>
+              <div class="field"><label for="fVendor">品牌</label><select id="fVendor"><option value="openai">OpenAI / ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini / Google</option><option value="grok">Grok</option></select></div>
+              <div class="field"><label for="fCat">分类</label><select id="fCat"><option value="代充">代充</option><option value="成品号">成品号</option><option value="团队">团队</option><option value="试用">试用</option><option value="邮箱">邮箱</option><option value="辅助">辅助</option></select></div>
             </div>
-            <div class="field"><label>商品名称</label><input id="fName" placeholder="例如：ChatGPT Plus 正价代充" /></div>
+            <div class="field"><label for="fName">商品名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：ChatGPT Plus 正价代充" /></div>
             <div class="row-3">
-              <div class="field"><label>价格 (¥)</label><input id="fPrice" type="number" step="0.01" min="0" value="100" /></div>
-              <div class="field"><label>交付方式</label><input id="fDelivery" value="登录代充" /></div>
-              <div class="field"><label>风险等级</label><select id="fRisk"><option value="低">低</option><option value="中" selected>中</option><option value="高">高</option></select></div>
+              <div class="field"><label for="fPrice">价格 (¥)</label><input id="fPrice" type="number" step="0.01" min="0" value="${esc(item.price)}" /></div>
+              <div class="field"><label for="fDelivery">交付方式</label><input id="fDelivery" value="${esc(item.delivery)}" /></div>
+              <div class="field"><label for="fRisk">风险等级</label><select id="fRisk"><option value="低">低</option><option value="中">中</option><option value="高">高</option></select></div>
             </div>
-            <div class="field"><label>质保说明</label><input id="fWarranty" placeholder="例如：写明质保 30 天" /></div>
-            <div class="field"><label>来源备注 / 自留链接</label><input id="fNote" placeholder="例如：2026-12-21 手动核验" /></div>`;
+            <div class="field"><label for="fWarranty">质保说明</label><input id="fWarranty" value="${esc(item.warranty)}" placeholder="例如：写明质保 30 天" /></div>
+            <div class="field"><label for="fUrl">购买 / 来源链接（选填，https://...）</label><input id="fUrl" value="${esc(item.url || "")}" placeholder="填入真实店铺链接后，表格中可一键跳转" /></div>
+            <div class="field"><label for="fNote">备注</label><input id="fNote" value="${esc(item.note)}" placeholder="例如：2026-12-21 手动核验" /></div>`;
+          document.getElementById("fVendor").value = item.vendor;
+          document.getElementById("fCat").value = item.category;
+          document.getElementById("fRisk").value = item.risk;
         } else if (type === "subscriptions") {
-          title.textContent = "新增官方订阅档位";
-          body.innerHTML = `
+          const item = existing || { vendor: "openai", name: "", usdMonth: 20, billing: "$20 / 月", lowRegionCny: "", lowRegionNote: "", customCny: "", customNote: "", url: "", sourceLabel: "官方页面" };
+          title.textContent = existing ? "详情与编辑 · 官方订阅" : "新增官方订阅档位";
+          const hintBar = existing && isValidHttpUrl(item.url)
+            ? `<div class="detail-hint"><span>填写自录价后，首页会自动对比「比美区省/贵 XX%」。</span><a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">打开官方定价页 ↗</a></div>`
+            : "";
+          body.innerHTML = `${hintBar}
             <div class="row-2">
-              <div class="field"><label>品牌</label><select id="fVendor"><option value="openai">OpenAI</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="grok">Grok</option></select></div>
-              <div class="field"><label>档位名称</label><input id="fName" placeholder="例如：Cursor Pro" /></div>
+              <div class="field"><label for="fVendor">品牌</label><select id="fVendor"><option value="openai">OpenAI</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="grok">Grok</option></select></div>
+              <div class="field"><label for="fName">档位名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：Cursor Pro" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>美区月付 (USD)</label><input id="fUsd" type="number" step="0.01" min="0" value="20" /></div>
-              <div class="field"><label>计费文案</label><input id="fBilling" value="$20 / 月" /></div>
+              <div class="field"><label for="fUsd">美区月付 (USD)</label><input id="fUsd" type="number" step="0.01" min="0" value="${esc(item.usdMonth)}" /></div>
+              <div class="field"><label for="fBilling">计费文案</label><input id="fBilling" value="${esc(item.billing)}" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>低价区参考 (¥，可空)</label><input id="fLow" type="number" step="0.01" min="0" placeholder="选填" /></div>
-              <div class="field"><label>自录报价 (¥，可空)</label><input id="fCustom" type="number" step="0.01" min="0" placeholder="选填" /></div>
+              <div class="field"><label for="fLow">低价区参考 (¥，可空)</label><input id="fLow" type="number" step="0.01" min="0" value="${item.lowRegionCny ?? ""}" placeholder="选填" /></div>
+              <div class="field"><label for="fLowNote">低价区备注</label><input id="fLowNote" value="${esc(item.lowRegionNote || "")}" placeholder="例如：菲律宾 App Store" /></div>
             </div>
-            <div class="field"><label>官方定价页链接</label><input id="fUrl" value="https://" /></div>`;
+            <div class="row-2">
+              <div class="field"><label for="fCustom">自录报价 (¥，可空)</label><input id="fCustom" type="number" step="0.01" min="0" value="${item.customCny ?? ""}" placeholder="选填" /></div>
+              <div class="field"><label for="fCustomNote">自录来源备注</label><input id="fCustomNote" value="${esc(item.customNote || "")}" placeholder="例如：朋友合租/代充" /></div>
+            </div>
+            <div class="field"><label for="fUrl">官方定价页链接</label><input id="fUrl" value="${esc(item.url || "")}" placeholder="https://..." /></div>`;
+          document.getElementById("fVendor").value = item.vendor;
         } else if (type === "officialApis") {
-          title.textContent = "新增官方 API 模型";
-          body.innerHTML = `
+          const item = existing || { vendor: "openai", model: "", inputUsd: 1, outputUsd: 4, cacheUsd: "", context: "1M", note: "", url: "" };
+          title.textContent = existing ? "详情与编辑 · 官方 API 模型" : "新增官方 API 模型";
+          const hintBar = existing
+            ? `<div class="detail-hint">
+                <span>可将此模型费率直接带入中转成本计算器</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="act-btn" id="modalCalcApiBtn" type="button">带入计算器</button>
+                  ${isValidHttpUrl(item.url) ? `<a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">官方文档 ↗</a>` : ""}
+                </div>
+              </div>`
+            : "";
+          body.innerHTML = `${hintBar}
             <div class="row-2">
-              <div class="field"><label>厂商</label><select id="fVendor"><option value="openai">OpenAI</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="deepseek">DeepSeek</option><option value="qwen">Qwen</option><option value="kimi">Kimi</option><option value="glm">GLM</option></select></div>
-              <div class="field"><label>模型名</label><input id="fModel" placeholder="例如：DeepSeek V4 Pro" /></div>
+              <div class="field"><label for="fVendor">厂商</label><select id="fVendor"><option value="openai">OpenAI</option><option value="claude">Claude</option><option value="gemini">Gemini</option><option value="deepseek">DeepSeek</option><option value="qwen">Qwen</option><option value="kimi">Kimi</option><option value="glm">GLM</option></select></div>
+              <div class="field"><label for="fModel">模型名</label><input id="fModel" value="${esc(item.model)}" placeholder="例如：DeepSeek V4 Pro" /></div>
             </div>
             <div class="row-3">
-              <div class="field"><label>输入 ($/1M)</label><input id="fIn" type="number" step="0.01" min="0" value="1" /></div>
-              <div class="field"><label>输出 ($/1M)</label><input id="fOut" type="number" step="0.01" min="0" value="4" /></div>
-              <div class="field"><label>上下文</label><input id="fCtx" value="1M" /></div>
+              <div class="field"><label for="fIn">输入 ($/1M)</label><input id="fIn" type="number" step="0.01" min="0" value="${esc(item.inputUsd)}" /></div>
+              <div class="field"><label for="fOut">输出 ($/1M)</label><input id="fOut" type="number" step="0.01" min="0" value="${esc(item.outputUsd)}" /></div>
+              <div class="field"><label for="fCache">缓存读 ($/1M)</label><input id="fCache" type="number" step="0.001" min="0" value="${item.cacheUsd ?? ""}" placeholder="选填" /></div>
             </div>
-            <div class="field"><label>备注</label><input id="fNote" placeholder="例如：官方标准价" /></div>
-            <div class="field"><label>官方文档 URL</label><input id="fUrl" value="https://" /></div>`;
+            <div class="row-2">
+              <div class="field"><label for="fCtx">上下文</label><input id="fCtx" value="${esc(item.context || "")}" /></div>
+              <div class="field"><label for="fNote">备注</label><input id="fNote" value="${esc(item.note || "")}" /></div>
+            </div>
+            <div class="field"><label for="fUrl">官方文档 URL</label><input id="fUrl" value="${esc(item.url || "")}" placeholder="https://..." /></div>`;
+          document.getElementById("fVendor").value = item.vendor;
+          const mcb = document.getElementById("modalCalcApiBtn");
+          if (mcb) mcb.addEventListener("click", () => { closeItemModal(); applyModelToCalculator(existing.id); });
         } else if (type === "relays") {
-          title.textContent = "新增中转 API 站点";
-          body.innerHTML = `
-            <div class="field"><label>站点名称</label><input id="fName" placeholder="例如：我的备用中转站" /></div>
+          const item = existing || { name: "", gpt: 0.50, claude: 0.80, gemini: 0.60, uptime: "99.0%", url: "", note: "" };
+          title.textContent = existing ? "详情与编辑 · 中转 API 站点" : "新增中转 API 站点";
+          const hintBar = existing
+            ? `<div class="detail-hint">
+                <span>可将此站最低倍率一键套入计算器对比直付官方成本</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="act-btn" id="modalCalcRelayBtn" type="button">套用到计算器</button>
+                  ${isValidHttpUrl(item.url) ? `<a class="act-btn" href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">打开站点 ↗</a>` : ""}
+                </div>
+              </div>`
+            : "";
+          body.innerHTML = `${hintBar}
+            <div class="field"><label for="fName">站点名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：我的备用中转站" /></div>
             <div class="row-3">
-              <div class="field"><label>GPT (¥/$1)</label><input id="fGpt" type="number" step="0.01" min="0" value="0.50" /></div>
-              <div class="field"><label>Claude (¥/$1)</label><input id="fCla" type="number" step="0.01" min="0" value="0.80" /></div>
-              <div class="field"><label>Gemini (¥/$1)</label><input id="fGem" type="number" step="0.01" min="0" value="0.60" /></div>
+              <div class="field"><label for="fGpt">GPT (¥/$1)</label><input id="fGpt" type="number" step="0.01" min="0" value="${item.gpt ?? ""}" /></div>
+              <div class="field"><label for="fCla">Claude (¥/$1)</label><input id="fCla" type="number" step="0.01" min="0" value="${item.claude ?? ""}" /></div>
+              <div class="field"><label for="fGem">Gemini (¥/$1)</label><input id="fGem" type="number" step="0.01" min="0" value="${item.gemini ?? ""}" /></div>
             </div>
             <div class="row-2">
-              <div class="field"><label>可用率</label><input id="fUp" value="99.0%" /></div>
-              <div class="field"><label>上游披露 / 备注</label><input id="fNote" placeholder="例如：自测稳定" /></div>
-            </div>`;
+              <div class="field"><label for="fUp">可用率</label><input id="fUp" value="${esc(item.uptime || "")}" /></div>
+              <div class="field"><label for="fNote">上游披露 / 备注</label><input id="fNote" value="${esc(item.note || "")}" /></div>
+            </div>
+            <div class="field"><label for="fUrl">站点链接（选填，https://...）</label><input id="fUrl" value="${esc(item.url || "")}" placeholder="填入后表格出现「前往 ↗」按钮" /></div>`;
+          const mcr = document.getElementById("modalCalcRelayBtn");
+          if (mcr) mcr.addEventListener("click", () => {
+            const vals = [existing.gpt, existing.claude, existing.gemini].filter(v => typeof v === "number" && v > 0);
+            closeItemModal();
+            applyModelToCalculator(null, existing.name, vals.length ? Math.min(...vals) : 0.5);
+          });
         }
         document.getElementById("itemModal").classList.add("open");
       }
 
-      const BADGE_MAP = { openai: "O", claude: "C", gemini: "G", grok: "X", deepseek: "D", qwen: "Q", kimi: "K", glm: "Z" };
-
       document.getElementById("btnSaveItem").addEventListener("click", () => {
-        const id = "u-" + Date.now();
+        const id = editingId || ("u-" + Date.now());
+        let record = null;
         if (modalMode === "channels") {
           const vendor = document.getElementById("fVendor").value;
           const name = document.getElementById("fName").value.trim();
           if (!name) return toast("请填写商品名称");
-          state.channels.unshift({
+          record = {
             id, vendor, badge: BADGE_MAP[vendor] || "A",
             category: document.getElementById("fCat").value,
             name,
@@ -1906,55 +2192,68 @@
             price: Number(document.getElementById("fPrice").value) || 0,
             warranty: document.getElementById("fWarranty").value.trim() || "未填写",
             risk: document.getElementById("fRisk").value,
-            note: document.getElementById("fNote").value.trim() || "手动添加"
-          });
+            url: cleanUrlInput(document.getElementById("fUrl").value),
+            note: document.getElementById("fNote").value.trim() || "手动录入"
+          };
         } else if (modalMode === "subscriptions") {
           const vendor = document.getElementById("fVendor").value;
           const name = document.getElementById("fName").value.trim();
           if (!name) return toast("请填写档位名称");
+          const prev = editingId ? state.subscriptions.find(x => x.id === editingId) : null;
           const low = document.getElementById("fLow").value;
           const custom = document.getElementById("fCustom").value;
-          state.subscriptions.push({
+          record = {
             id, vendor, badge: BADGE_MAP[vendor] || "A", name,
             billing: document.getElementById("fBilling").value.trim() || "月付",
             usdMonth: Number(document.getElementById("fUsd").value) || 0,
             lowRegionCny: low !== "" ? Number(low) : null,
-            lowRegionNote: low !== "" ? "手动录入" : "待自录",
+            lowRegionNote: document.getElementById("fLowNote").value.trim() || (low !== "" ? "手动录入" : "待自录"),
             customCny: custom !== "" ? Number(custom) : null,
-            customNote: custom !== "" ? "手动录入" : "待自录",
-            url: document.getElementById("fUrl").value.trim(),
-            sourceLabel: "官方页面"
-          });
+            customNote: document.getElementById("fCustomNote").value.trim() || (custom !== "" ? "手动录入" : "点击填写"),
+            url: cleanUrlInput(document.getElementById("fUrl").value),
+            sourceLabel: (prev && prev.sourceLabel) || "官方页面"
+          };
         } else if (modalMode === "officialApis") {
           const vendor = document.getElementById("fVendor").value;
           const model = document.getElementById("fModel").value.trim();
           if (!model) return toast("请填写模型名");
-          state.officialApis.push({
+          const cacheVal = document.getElementById("fCache").value;
+          record = {
             id, vendor, badge: BADGE_MAP[vendor] || "A", model,
             inputUsd: Number(document.getElementById("fIn").value) || 0,
             outputUsd: Number(document.getElementById("fOut").value) || 0,
-            cacheUsd: null,
+            cacheUsd: cacheVal !== "" ? Number(cacheVal) : null,
             context: document.getElementById("fCtx").value.trim() || "—",
             note: document.getElementById("fNote").value.trim() || "手动添加",
-            url: document.getElementById("fUrl").value.trim()
-          });
+            url: cleanUrlInput(document.getElementById("fUrl").value)
+          };
         } else if (modalMode === "relays") {
           const name = document.getElementById("fName").value.trim();
           if (!name) return toast("请填写站点名称");
           const n = v => v === "" ? null : Number(v);
-          state.relays.push({
+          record = {
             id, name,
             gpt: n(document.getElementById("fGpt").value),
             claude: n(document.getElementById("fCla").value),
             gemini: n(document.getElementById("fGem").value),
             uptime: document.getElementById("fUp").value.trim() || "—",
+            url: cleanUrlInput(document.getElementById("fUrl").value),
             note: document.getElementById("fNote").value.trim() || "手动添加"
-          });
+          };
+        }
+        if (!record) return;
+        if (editingId) {
+          const idx = state[modalMode].findIndex(x => x.id === editingId);
+          if (idx !== -1) state[modalMode][idx] = record;
+        } else if (modalMode === "channels") {
+          state[modalMode].unshift(record);
+        } else {
+          state[modalMode].push(record);
         }
         saveState();
         renderAll();
-        document.getElementById("itemModal").classList.remove("open");
-        toast("已保存到本地浏览器");
+        closeItemModal();
+        toast(editingId ? "修改已保存到本地浏览器" : "已添加到本地浏览器");
       });
 
       function exportJson() {
@@ -1976,27 +2275,74 @@
         const btn = e.target.closest(".nav-btn");
         if (btn) switchView(btn.dataset.view);
       });
+
       document.addEventListener("click", e => {
+        // Explicit stop-link (<a> inside clickable rows)
+        if (e.target.closest("[data-stop]")) return;
+
         const g = e.target.closest("[data-goto]");
         if (g) { switchView(g.dataset.goto); return; }
+
+        const gg = e.target.closest("[data-goto-guide]");
+        if (gg) {
+          switchView("guides", { scroll: false });
+          const targetCard = document.getElementById(gg.dataset.gotoGuide);
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetCard.classList.remove("guide-highlight");
+            void targetCard.offsetWidth;
+            targetCard.classList.add("guide-highlight");
+          }
+          return;
+        }
+
         const mc = e.target.closest("[data-goto-cat]");
-        if (mc) { chCategory = mc.dataset.gotoCat; switchView("channels"); renderChannels(); return; }
+        if (mc) {
+          chCategory = mc.dataset.gotoCat;
+          document.getElementById("chSearch").value = "";
+          renderChannels();
+          switchView("channels");
+          return;
+        }
+
+        const hr = e.target.closest("[data-home-relay]");
+        if (hr) {
+          const r = state.relays.find(x => x.id === hr.dataset.homeRelay);
+          const vals = r ? [r.gpt, r.claude, r.gemini].filter(v => typeof v === "number" && v > 0) : [];
+          applyModelToCalculator(null, r ? r.name : "", vals.length ? Math.min(...vals) : 0.5);
+          return;
+        }
+
         const cf = e.target.closest("[data-ch-cat]");
         if (cf) { chCategory = cf.dataset.chCat; renderChannels(); return; }
         const sv = e.target.closest("[data-sub-vendor]");
         if (sv) { subVendor = sv.dataset.subVendor; renderSubscriptions(); return; }
         const av = e.target.closest("[data-api-vendor]");
         if (av) { apiVendor = av.dataset.apiVendor; renderOfficialApis(); return; }
-        const db = e.target.closest("[data-del-type]");
-        if (db) {
-          const t = db.dataset.delType, id = db.dataset.delId;
-          state[t] = state[t].filter(x => x.id !== id);
-          saveState(); renderAll(); toast("已删除记录");
+
+        const ca = e.target.closest("[data-calc-api]");
+        if (ca) { applyModelToCalculator(ca.dataset.calcApi); return; }
+        const cr = e.target.closest("[data-calc-relay]");
+        if (cr) {
+          const r = state.relays.find(x => x.id === cr.dataset.calcRelay);
+          const vals = r ? [r.gpt, r.claude, r.gemini].filter(v => typeof v === "number" && v > 0) : [];
+          applyModelToCalculator(null, r ? r.name : "", vals.length ? Math.min(...vals) : 0.5);
           return;
         }
+
+        const eb = e.target.closest("[data-edit-type]");
+        if (eb) { openItemModal(eb.dataset.editType, eb.dataset.editId); return; }
+
+        const db = e.target.closest("[data-del-type]");
+        if (db) { deleteRow(db.dataset.delType, db.dataset.delId); return; }
+
+        const row = e.target.closest("tr[data-row-type]");
+        if (row) { openItemModal(row.dataset.rowType, row.dataset.rowId); return; }
+
         const thSort = e.target.closest("th.sortable");
         if (thSort) {
           if (thSort.dataset.sort === "price") { chSortDir = chSortDir === "asc" ? "desc" : "asc"; renderChannels(); }
+          else if (thSort.dataset.sort === "usdMonth") { subSortDir = subSortDir === "asc" ? "desc" : "asc"; renderSubscriptions(); }
           else {
             const key = thSort.dataset.sort;
             if (apiSortKey === key) apiSortDir = apiSortDir === "asc" ? "desc" : "asc";
@@ -2005,6 +2351,12 @@
           }
         }
       });
+
+      // Modal backdrop click & Esc key
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllModals(); });
 
       document.getElementById("closeNotice").addEventListener("click", () => document.getElementById("noticeBar").classList.add("hidden"));
       document.getElementById("themeToggle").addEventListener("click", () => {
@@ -2016,10 +2368,10 @@
         if (v >= 1 && v <= 20) { state.fxRate = v; saveState(); renderAll(); }
       });
 
-      ["chSearch"].forEach(id => document.getElementById(id).addEventListener("input", renderChannels));
-      ["subSearch"].forEach(id => document.getElementById(id).addEventListener("input", renderSubscriptions));
-      ["apiSearch"].forEach(id => document.getElementById(id).addEventListener("input", renderOfficialApis));
-      ["relaySearch"].forEach(id => document.getElementById(id).addEventListener("input", renderRelays));
+      document.getElementById("chSearch").addEventListener("input", renderChannels);
+      document.getElementById("subSearch").addEventListener("input", renderSubscriptions);
+      document.getElementById("apiSearch").addEventListener("input", renderOfficialApis);
+      document.getElementById("relaySearch").addEventListener("input", renderRelays);
       ["calcModel","calcInputM","calcOutputM","calcCache","calcRecharge","calcMult","calcOfficialHit"].forEach(id =>
         document.getElementById(id).addEventListener("input", updateCalculator)
       );
@@ -2028,7 +2380,7 @@
         document.getElementById(id).addEventListener("click", openDataModal)
       );
       ["closeDataModal","btnCancelData"].forEach(id => document.getElementById(id).addEventListener("click", closeDataModal));
-      ["closeItemModal","btnCancelItem"].forEach(id => document.getElementById(id).addEventListener("click", () => document.getElementById("itemModal").classList.remove("open")));
+      ["closeItemModal","btnCancelItem"].forEach(id => document.getElementById(id).addEventListener("click", closeItemModal));
       ["openAppsScriptGuide","openAppsScriptFooter"].forEach(id => document.getElementById(id).addEventListener("click", () => document.getElementById("deployModal").classList.add("open")));
       ["closeDeployModal","btnCloseDeploy"].forEach(id => document.getElementById(id).addEventListener("click", () => document.getElementById("deployModal").classList.remove("open")));
 
@@ -2072,11 +2424,20 @@
         toast("已恢复默认数据");
       });
 
-      // Init theme & render
+      // Hash routing support
+      window.addEventListener("hashchange", () => {
+        const h = (window.location.hash || "").replace(/^#/, "");
+        if (VALID_VIEWS.includes(h)) switchView(h, { updateHash: false });
+        else if (!h) switchView("home", { updateHash: false });
+      });
+
+      // Init theme, render, & initial hash route
       let savedTheme = "light";
       try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
       applyTheme(savedTheme);
       renderAll();
+      const initialHash = (window.location.hash || "").replace(/^#/, "");
+      if (VALID_VIEWS.includes(initialHash)) switchView(initialHash, { updateHash: false });
     })();
   </script>
 </body>
