@@ -832,6 +832,37 @@
     .calc-note-bar { padding: 8px 22px; border-top: 1px solid var(--border); background: var(--surface-hover); font-size: 12px; color: var(--text-secondary); display: none; }
     .calc-note-bar.show { display: block; }
 
+
+    .access-tabs {
+      display: inline-flex; align-items: center; gap: 3px; padding: 4px;
+      border-radius: var(--radius-pill); background: var(--surface-subtle);
+      border: 1px solid var(--border); flex-wrap: wrap;
+    }
+    .access-tab {
+      border: none; background: transparent; color: var(--text-secondary);
+      padding: 6px 14px; border-radius: var(--radius-pill); font-size: 12.5px;
+      font-weight: 600; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .access-tab:hover { color: var(--text); }
+    .access-tab.active { background: var(--nav-active-bg); color: var(--nav-active-text); }
+    .access-tab.active[data-access="独享"] { background: var(--accent); color: #ffffff; }
+    html[data-theme="dark"] .access-tab.active[data-access="独享"] { background: #10b981; color: #052e16; }
+    .access-tab.active[data-access="共享"] { background: var(--danger); color: #ffffff; }
+    html[data-theme="dark"] .access-tab.active[data-access="共享"] { background: #ef4444; color: #ffffff; }
+    .access-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .access-summary { font-size: 12px; color: var(--text-muted); }
+    .tag.exclusive { background: var(--accent-soft); color: var(--accent-text); border-color: var(--banner-border); }
+    .tag.shared { background: var(--danger-soft); color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, transparent); }
+    .group-row td {
+      background: var(--surface-subtle); padding: 8px 16px; font-size: 12px;
+      font-weight: 700; color: var(--text-secondary); border-bottom: 1px solid var(--border);
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .split-main { grid-template-columns: 1fr; }
@@ -862,7 +893,7 @@
   <div class="notice-bar" id="noticeBar">
     <span class="notice-pill">说明</span>
     <span class="notice-text">
-      已接入 21 家 16688.com.cn 直购店铺/单品 + 6 家独立自助充值站 + 官方低价区 + 3 大卡网比价目录（全站零 AFF、零推广参数）
+      已将「独享 / 原号直充」与「共享 / 拼车」彻底分开展示与比价 · 全部 39 个直购入口零 AFF、零推广参数
       <button class="notice-link" id="openDataFromBanner" type="button">导入 / 编辑我的数据 →</button>
     </span>
     <button class="notice-close" id="closeNotice" type="button" aria-label="关闭通知">×</button>
@@ -999,13 +1030,13 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">常见低价品类清单（可自录对比）</h2>
-            <p class="card-desc">精选 16688.com.cn 直购商家（点进去直接下单，无推广参数）。完整 38 个入口（含自助充值、合租、低价区与全网目录）请点下方查看。</p>
+            <p class="card-desc">精选 16688.com.cn 直购商家（点进去直接下单，无推广参数）。完整 39 个入口（已将独享直充与共享拼车彻底分开）请点下方查看。</p>
           </div>
           <button class="card-arrow" data-goto="channels" type="button" aria-label="进入第三方报价">›</button>
         </div>
         <div class="grid-3x2" id="homeMiniGrid"></div>
         <div class="card-footer">
-          <button class="text-link-btn" data-goto="channels" type="button">浏览全部 38 个直购商家与目录（含 21 家 16688）</button>
+          <button class="text-link-btn" data-goto="channels" type="button">浏览全部直购商家（已按独享 / 共享分开）</button>
           <a class="text-link-btn" href="https://opentherank.com/ai-pricing/" target="_blank" rel="noopener noreferrer">查看全球低价区总表 ↗</a>
         </div>
       </section>
@@ -1082,11 +1113,20 @@
       <div class="view-header">
         <div>
           <h2>第三方报价记录表</h2>
-          <p>共收录 38 个实测 HTTP 200 的直购入口（含 21 家 16688.com.cn 裸链店铺/单品、6 家支付宝/微信自助充值站、合租站、官方低价区与 9AIB/Find-AI/Aibijia 全网目录）。第三方卡网存在封号/掉订阅风险，请务必先小额测试、核查平台保证金与售后群！</p>
+          <p>已按「独享 / 共享 / 工具目录」彻底分开分组与计价（并将商家2222的菲区独享 Plus 与 Team 5 席位共享拆成两条）。第三方卡网存在封号/掉订阅风险，请先小额测试、核查平台保证金与售后群！</p>
         </div>
         <button class="pill-btn primary" id="addChannelBtn" type="button">+ 新增报价</button>
       </div>
       <div class="card">
+        <div class="access-bar">
+          <div class="access-tabs" id="chAccessTabs" role="tablist" aria-label="共享与独享切换">
+            <button class="access-tab active" data-access="全部" type="button">全部</button>
+            <button class="access-tab" data-access="独享" type="button">独享 / 原号直充</button>
+            <button class="access-tab" data-access="共享" type="button">共享 / 拼车</button>
+            <button class="access-tab" data-access="工具/目录" type="button">接码 / 邮箱 / 目录</button>
+          </div>
+          <span class="access-summary" id="chAccessSummary">独享与共享已分开标注与分组</span>
+        </div>
         <div class="toolbar">
           <input class="search-input" id="chSearch" type="search" placeholder="搜索品类、标题或备注..." />
           <div id="chCatFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
@@ -1097,6 +1137,7 @@
             <thead>
               <tr>
                 <th>品类 / 名称</th>
+                <th>归属</th>
                 <th>交付方式</th>
                 <th class="right sortable active-sort" data-sort="price">报价 (¥)<span class="sort-ind" id="sortChPrice">↑</span></th>
                 <th>质保说明</th>
@@ -1387,7 +1428,7 @@
     (function () {
       "use strict";
 
-      const STORAGE_KEY = "ai_costboard_state_v4";
+      const STORAGE_KEY = "ai_costboard_state_v5";
       const THEME_KEY = "ai_costboard_theme";
       const VALID_VIEWS = ["home", "channels", "official-sub", "official-api", "relay-api", "guides"];
       const BADGE_MAP = { openai: "O", claude: "C", gemini: "G", grok: "X", deepseek: "D", qwen: "Q", kimi: "K", glm: "Z" };
@@ -1406,7 +1447,7 @@
         fxRate: 6.71,
         updatedAt: "2026-12-21",
         subscriptions: [
-          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionUsd: 15.56, lowRegionCny: null, lowRegionNote: "菲律宾 App Store", customCny: 29, customNote: "银河录像局共享参考", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", regionUrl: "https://apps.apple.com/ph/app/chatgpt/id6448311069", sourceLabel: "OpenAI 官方" },
+          { id: "gpt-plus", vendor: "openai", badge: "O", name: "ChatGPT Plus", billing: "$20 / 月", usdMonth: 20, lowRegionUsd: 15.56, lowRegionCny: null, lowRegionNote: "菲律宾 App Store", customCny: 88, customNote: "独享参考（共享约 ¥29）", url: "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus", regionUrl: "https://apps.apple.com/ph/app/chatgpt/id6448311069", sourceLabel: "OpenAI 官方" },
           { id: "gpt-pro-100", vendor: "openai", badge: "O", name: "ChatGPT Pro 100", billing: "$100 / 月", usdMonth: 100, lowRegionUsd: null, lowRegionCny: null, lowRegionNote: "官网月付参考", customCny: null, customNote: "点击填写", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", regionUrl: "https://opentherank.com/ai-pricing/chatgpt/", sourceLabel: "OpenAI 官方" },
           { id: "gpt-pro-200", vendor: "openai", badge: "O", name: "ChatGPT Pro 200", billing: "$200 / 月", usdMonth: 200, lowRegionUsd: null, lowRegionCny: null, lowRegionNote: "官网月付参考", customCny: 988.88, customNote: "公开代充参考", url: "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers", regionUrl: "https://opentherank.com/ai-pricing/chatgpt/", sourceLabel: "OpenAI 官方" },
           { id: "claude-pro", vendor: "claude", badge: "C", name: "Claude Pro", billing: "$20 / 月（年付 $17）", usdMonth: 20, lowRegionUsd: 17.71, lowRegionCny: null, lowRegionNote: "巴基斯坦 App Store", customCny: null, customNote: "点击填写", url: "https://claude.com/pricing", regionUrl: "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684", sourceLabel: "Anthropic 官网" },
@@ -1417,44 +1458,45 @@
           { id: "grok-premium", vendor: "grok", badge: "X", name: "Grok Premium", billing: "$30 / 月（年付 $300）", usdMonth: 30, lowRegionUsd: 29.11, lowRegionCny: null, lowRegionNote: "加拿大地区参考", customCny: null, customNote: "点击填写", url: "https://docs.grok.com/x-subscription/pricing", regionUrl: "https://opentherank.com/ai-pricing/grok/", sourceLabel: "xAI / Grok 文档" }
         ],
         channels: [
-          { id: "c16-s747438", vendor: "openai", badge: "O", category: "16688直购", name: "AI源头小铺 · iOS美区GPT Plus直充", delivery: "24H自动发货 / 可开票", price: null, warranty: "质保30天 / 官方账单", risk: "中", url: "https://www.16688.com.cn/shop/S747438", note: "16688 店铺 · 搜索快照显示已售 41000+，直充自己号，进店看实时价" },
-          { id: "c16-s418523", vendor: "openai", badge: "O", category: "16688直购", name: "AI源头分销 · Plus菲区独享/直充", delivery: "独享成品 / 直充", price: null, warranty: "质保30天 / 售后群", risk: "中", url: "https://www.16688.com.cn/shop/S418523", note: "16688 店铺 · 搜索快照显示已售 25000+，可开票，进店看实时价" },
-          { id: "c16-s692880", vendor: "openai", badge: "O", category: "16688直购", name: "商家2222 · Plus菲区半价/官充/Team", delivery: "卡充 / Team 席位", price: 88, warranty: "标注质保30天", risk: "中", url: "https://www.16688.com.cn/shop/S692880", note: "16688 店铺 · 搜索快照：菲区半价 ¥88 / 官充 ¥125.4 / Team5 ¥99" },
-          { id: "c16-y77777", vendor: "openai", badge: "O", category: "16688直购", name: "逐梦AI · GPT/Claude/Gemini直营", delivery: "一号一卡密", price: null, warranty: "已缴平台保证金", risk: "中", url: "https://www.16688.com.cn/shop/Y77777", note: "16688 店铺 · 搜索快照：累计 6000+ 客户，进店核验实时价" },
-          { id: "c16-s561770", vendor: "openai", badge: "O", category: "16688直购", name: "AI会员订阅 · Plus/Codex Pro 100/200", delivery: "24H自助卡密", price: null, warranty: "两万保证金 / 30天", risk: "中", url: "https://www.16688.com.cn/shop/S561770", note: "16688 店铺 · GPT Plus 正价代充与 Pro 100/200 档位" },
-          { id: "c16-chatgpt", vendor: "openai", badge: "O", category: "16688直购", name: "一苇的ai小铺 · 美区iOS Pro 5X/Plus", delivery: "iOS 官充秒到", price: 671, warranty: "质保30天 / 可提供账单", risk: "中", url: "https://www.16688.com.cn/shop/CHATGPT", note: "16688 店铺 · 搜索快照 Pro 5X ¥671，支持企业采购，进店核验 Plus 价" },
-          { id: "c16-s741986", vendor: "openai", badge: "O", category: "16688直购", name: "SIMON的AI小铺 · 全系会员批发站", delivery: "24H自助下单", price: null, warranty: "按商品页标注", risk: "中", url: "https://www.16688.com.cn/shop/S741986", note: "16688 店铺 · GPT Plus/Pro、Claude、Gemini 长期供货" },
-          { id: "c16-s231625", vendor: "grok", badge: "X", category: "16688直购", name: "皮特小铺 · Grok Plus/GPT年卡", delivery: "官充月卡/年卡", price: 65, warranty: "质保订阅30天", risk: "中", url: "https://www.16688.com.cn/shop/S231625", note: "16688 店铺 · 搜索快照 Grok Plus 月卡 ¥65，另有 GPT Plus 年卡" },
-          { id: "c16-s631090", vendor: "openai", badge: "O", category: "16688直购", name: "值得你信赖 · Plus/Pro 500 智利区", delivery: "24H自助充值", price: null, warranty: "质保订阅 / 账单", risk: "中", url: "https://www.16688.com.cn/shop/S631090", note: "16688 店铺 · 新手带教程，含 Pro 500 (50x) 一卡一充" },
-          { id: "c16-g63386233", vendor: "openai", badge: "O", category: "16688直购", name: "Plus 稳定正规渠道直充1（单品页）", delivery: "卡密自助直充", price: null, warranty: "保订阅 / 不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G63386233", note: "16688 单品直购 · 不支持提前续费，需到期后再充" },
-          { id: "c16-g99673817", vendor: "claude", badge: "C", category: "16688直购", name: "Claude Pro 1个月苹果通道凭证（单品）", delivery: "官方通道充值", price: null, warranty: "掉订阅按天退/不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G99673817", note: "16688 单品直购 · 下单前仔细阅读不保封号条款" },
-          { id: "c16-g83130172", vendor: "claude", badge: "C", category: "16688直购", name: "Claude Pro 卡充 CDK（免密码单品）", delivery: "卡密兑换", price: null, warranty: "保订阅 / 不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G83130172", note: "16688 单品直购 · 无需提供账号密码，注意 KYC 风险" },
-          { id: "c16-s442331", vendor: "claude", badge: "C", category: "16688直购", name: "Claude Ultra/Max 独享席位（云Mac）", delivery: "美国家宽独享环境", price: null, warranty: "进店看售后条款", risk: "中", url: "https://www.16688.com.cn/shop/S442331", note: "16688 店铺 · 主打美国云 Mac mini 方案降低 Claude 风控" },
-          { id: "c16-s496805", vendor: "claude", badge: "C", category: "16688直购", name: "克劳德专业户 · Pro/Max成品+环境", delivery: "成品号+环境方案", price: null, warranty: "进店看售后条款", risk: "高", url: "https://www.16688.com.cn/shop/S496805", note: "16688 店铺 · Claude 成品号专营，务必留意风控与换绑" },
-          { id: "c16-aixiaopu", vendor: "gemini", badge: "G", category: "16688直购", name: "Ai小铺 · Gemini Pro成品号直供", delivery: "7×24H 自动发卡", price: null, warranty: "进店看售后条款", risk: "高", url: "https://www.16688.com.cn/shop/AIXIAOPU666", note: "16688 店铺 · 注明支持反重力 Antigravity，下单前核验质保" },
-          { id: "c16-g30202716", vendor: "gemini", badge: "G", category: "16688直购", name: "Gemini AI Plus 6个月直领（免绑卡）", delivery: "兑换链接直领", price: null, warranty: "按商品页标注", risk: "中", url: "https://www.16688.com.cn/goods/G30202716", note: "16688 单品直购 · 无需密码与海外卡，领到个人谷歌号" },
-          { id: "c16-g11290048", vendor: "gemini", badge: "G", category: "16688直购", name: "Gemini AI Ultra 200刀月卡代充", delivery: "自动发货", price: 1210, warranty: "质保到账", risk: "中", url: "https://www.16688.com.cn/goods/G11290048", note: "16688 单品直购 · 搜索快照参考 ¥1210，库存较少请实查" },
-          { id: "c16-g65044850", vendor: "gemini", badge: "G", category: "16688直购", name: "Gemini 学生权益极速卡密（不过包退）", delivery: "自动发卡", price: 65, warranty: "不过包退", risk: "高", url: "https://www.16688.com.cn/goods/G65044850", note: "16688 单品直购 · 搜索快照 ¥65，留意学生资格复核风险" },
-          { id: "c16-g83736946", vendor: "openai", badge: "O", category: "16688直购", name: "土豆AI小铺 · +1长效接码 Codex", delivery: "30-60天接码", price: null, warranty: "质保不来码", risk: "中", url: "https://www.16688.com.cn/goods/G83736946", note: "16688 单品直购 · 激活后先查有效期，低于30天可换号" },
-          { id: "c16-s676849", vendor: "openai", badge: "O", category: "16688直购", name: "Plus直充｜全系AI成品（含Codex/Gmail）", delivery: "成品号 / 接码邮箱", price: null, warranty: "短保1小时/首登", risk: "高", url: "https://www.16688.com.cn/shop/S676849", note: "16688 店铺 · 搜索快照 Codex 成品 ¥12.81，适合短期测试" },
-          { id: "c16-g56900266", vendor: "gemini", badge: "G", category: "16688直购", name: "特价全新随机地区 Gmail（辅助邮接码）", delivery: "自动发号", price: null, warranty: "仅保谷歌登录", risk: "高", url: "https://www.16688.com.cn/goods/G56900266", note: "16688 单品直购 · 不包 Codex/Gemini/Claude 用途，仅保谷歌首登" },
-          { id: "ss-payforgpt", vendor: "openai", badge: "O", category: "自助充值", name: "PayForGPT · Plus/Pro原号免密开通", delivery: "原号直充 / 可开票", price: null, warranty: "数电普票 / 自助", risk: "中", url: "https://payforgpt.com/", note: "独立站直购 · 无需密码与验证码，含 Codex 额度" },
-          { id: "ss-payai", vendor: "openai", badge: "O", category: "自助充值", name: "PayAI.Plus · GPT/Claude自助卡密", delivery: "支付宝 / 微信直付", price: null, warranty: "可开企业发票", risk: "中", url: "https://payai.plus/", note: "独立站直购 · 支持 ChatGPT Plus/Pro 与 Claude Pro" },
-          { id: "ss-czgpt", vendor: "openai", badge: "O", category: "自助充值", name: "CZGPT · 全系会员2分钟自助开通", delivery: "支付宝 / 微信", price: null, warranty: "标注质保30天", risk: "中", url: "https://www.czgptai.com/", note: "独立站直购 · ChatGPT/Codex/Claude/Grok/Gemini，可提供票据" },
-          { id: "ss-upclaude", vendor: "claude", badge: "C", category: "自助充值", name: "UpClaude · Claude Pro 中文代充", delivery: "支付宝 / 微信", price: null, warranty: "按官网条款", risk: "中", url: "https://upclaude.com/", note: "独立站直购 · 专营 Claude Pro 月卡代充与普通号" },
-          { id: "ss-ai66", vendor: "openai", badge: "O", category: "自助充值", name: "Ai66.org · 全系会员20秒自助充值", delivery: "卡密自助充值", price: 178, warranty: "按官网条款", risk: "中", url: "https://ai66.org/", note: "独立站直购 · 搜索快照 Plus ¥178 起，涵盖 Codex/Claude/Gemini/Grok" },
-          { id: "ss-gpt666", vendor: "openai", badge: "O", category: "自助充值", name: "AI666Pro · 自助卡密+订单查询", delivery: "卡密自助充值", price: null, warranty: "按官网条款", risk: "中", url: "https://gpt666.org/", note: "独立站直购 · 支持 GPT Plus/Pro、Gemini、Claude、Grok" },
-          { id: "ch-nf-gpt", vendor: "openai", badge: "O", category: "合租", name: "银河录像局 · ChatGPT Plus 共享", delivery: "共享账号", price: 29, warranty: "按平台售后条款", risk: "高", url: "https://nf.video/", note: "老牌合租站 · 2026-12 公开价参考，无推广码直链" },
-          { id: "ch-goingbus", vendor: "openai", badge: "O", category: "合租", name: "GoingBus · ChatGPT Plus 拼车", delivery: "6 人共享席位", price: 45, warranty: "官网标注售后", risk: "高", url: "https://goingbus.com/", note: "公开价约 $6.67/月，多人共享有隐私与掉单风险" },
-          { id: "ch-nf-gemini", vendor: "gemini", badge: "G", category: "合租", name: "银河录像局 · Gemini Pro 代充", delivery: "代充 / 账号", price: 49, warranty: "按平台售后条款", risk: "中", url: "https://nf.video/", note: "2026-12 官网展示参考价，下单前核对套餐说明" },
-          { id: "ch-ub-gpt", vendor: "openai", badge: "O", category: "合租", name: "环球巴士 · ChatGPT Plus 拼车", delivery: "多人拼车合租", price: 69.88, warranty: "按平台售后条款", risk: "高", url: "https://universalbus.cn/", note: "2026-12 公开价参考（原奈飞站），无推广码直链" },
-          { id: "ch-ihezu", vendor: "openai", badge: "O", category: "合租", name: "奈飞小铺 (iHezu) · 合租入口", delivery: "流媒体 / AI 拼车", price: null, warranty: "按平台售后条款", risk: "高", url: "https://www.ihezu.cn/", note: "老牌合租站，实时 AI 档位进站核验" },
-          { id: "ch-app-ph", vendor: "openai", badge: "O", category: "低价区", name: "Apple App Store · ChatGPT 菲律宾区", delivery: "官方内购直订", price: 104, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/ph/app/chatgpt/id6448311069", note: "OpenTheRank 统计约 $15.56/月，需对应区 Apple ID 与礼品卡" },
-          { id: "ch-app-pk", vendor: "claude", badge: "C", category: "低价区", name: "Apple App Store · Claude 巴基斯坦区", delivery: "官方内购直订", price: 119, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684", note: "OpenTheRank 统计约 $17.71/月，官方内购风险最低" },
-          { id: "dir-9aib", vendor: "openai", badge: "O", category: "比价目录", name: "9AIB · 链动+16688 卡网比价目录", delivery: "282链动+159家16688", price: null, warranty: "非售卖平台", risk: "中", url: "https://9aib.com/channels", note: "聚合数百家 16688 / 链动小铺实时商品，可直接跳原店购买" },
-          { id: "dir-findai", vendor: "openai", badge: "O", category: "比价目录", name: "Find-AI · AI 商品与 16688 商家聚合", delivery: "聚合目录", price: null, warranty: "非售卖平台", risk: "中", url: "https://findai8.com/", note: "覆盖 Plus 成品 / Codex 接码等 16688 与链动货源" },
-          { id: "dir-aibijia", vendor: "openai", badge: "O", category: "比价目录", name: "Aibijia · 16688/链动/Token 比价", delivery: "聚合目录", price: null, warranty: "非售卖平台", risk: "中", url: "https://aibijia.org/", note: "独立多渠道比价入口，辅助交叉核验价格" },
-          { id: "dir-otr", vendor: "openai", badge: "O", category: "比价目录", name: "OpenTheRank · 全球官方低价区追踪", delivery: "公开数据追踪", price: null, warranty: "官方价格基准", risk: "低", url: "https://opentherank.com/ai-pricing/", note: "横向对比 ChatGPT/Claude/Gemini/Grok 各国官方 App Store 价格" }
+          { id: "c16-s747438", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "AI源头小铺 · iOS美区GPT Plus直充", delivery: "24H自动发货 / 可开票", price: null, warranty: "质保30天 / 官方账单", risk: "中", url: "https://www.16688.com.cn/shop/S747438", note: "16688 店铺 · 搜索快照显示已售 41000+，直充自己号，进店看实时价" },
+          { id: "c16-s418523", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "AI源头分销 · Plus菲区独享/直充", delivery: "独享成品 / 直充", price: null, warranty: "质保30天 / 售后群", risk: "中", url: "https://www.16688.com.cn/shop/S418523", note: "16688 店铺 · 搜索快照显示已售 25000+，可开票，进店看实时价" },
+          { id: "c16-s692880-plus", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "商家2222 · Plus菲区半价/官充", delivery: "菲区卡充直充", price: 88, warranty: "标注质保30天", risk: "中", url: "https://www.16688.com.cn/shop/S692880", note: "16688 店铺 · 搜索快照：菲区半价 ¥88 / 菲区官充月卡 ¥125.4" },
+          { id: "c16-s692880-team", vendor: "openai", badge: "O", accessType: "共享", category: "16688直购", name: "商家2222 · ChatGPT Team 5席位", delivery: "Team 多人席位", price: 99, warranty: "进店核验质保", risk: "中", url: "https://www.16688.com.cn/shop/S692880", note: "16688 店铺 · 搜索快照：Team 5 席位 ¥99，属共享工作空间" },
+          { id: "c16-y77777", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "逐梦AI · GPT/Claude/Gemini直营", delivery: "一号一卡密", price: null, warranty: "已缴平台保证金", risk: "中", url: "https://www.16688.com.cn/shop/Y77777", note: "16688 店铺 · 搜索快照：累计 6000+ 客户，进店核验实时价" },
+          { id: "c16-s561770", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "AI会员订阅 · Plus/Codex Pro 100/200", delivery: "24H自助卡密", price: null, warranty: "两万保证金 / 30天", risk: "中", url: "https://www.16688.com.cn/shop/S561770", note: "16688 店铺 · GPT Plus 正价代充与 Pro 100/200 档位" },
+          { id: "c16-chatgpt", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "一苇的ai小铺 · 美区iOS Pro 5X/Plus", delivery: "iOS 官充秒到", price: 671, warranty: "质保30天 / 可提供账单", risk: "中", url: "https://www.16688.com.cn/shop/CHATGPT", note: "16688 店铺 · 搜索快照 Pro 5X ¥671，支持企业采购，进店核验 Plus 价" },
+          { id: "c16-s741986", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "SIMON的AI小铺 · 全系会员批发站", delivery: "一单一交付", price: null, warranty: "按商品页标注", risk: "中", url: "https://www.16688.com.cn/shop/S741986", note: "16688 店铺 · GPT Plus/Pro、Claude、Gemini 长期供货" },
+          { id: "c16-s231625", vendor: "grok", badge: "X", accessType: "独享", category: "16688直购", name: "皮特小铺 · Grok Plus/GPT年卡", delivery: "官充月卡/年卡", price: 65, warranty: "质保订阅30天", risk: "中", url: "https://www.16688.com.cn/shop/S231625", note: "16688 店铺 · 搜索快照 Grok Plus 月卡 ¥65，另有 GPT Plus 年卡" },
+          { id: "c16-s631090", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "值得你信赖 · Plus/Pro 500 智利区", delivery: "一卡一充", price: null, warranty: "质保订阅 / 账单", risk: "中", url: "https://www.16688.com.cn/shop/S631090", note: "16688 店铺 · 新手带教程，含 Pro 500 (50x) 一卡一充" },
+          { id: "c16-g63386233", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "Plus 稳定正规渠道直充1（单品页）", delivery: "卡密自助直充", price: null, warranty: "保订阅 / 不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G63386233", note: "16688 单品直购 · 不支持提前续费，需到期后再充" },
+          { id: "c16-g99673817", vendor: "claude", badge: "C", accessType: "独享", category: "16688直购", name: "Claude Pro 1个月苹果通道凭证（单品）", delivery: "官方通道充值", price: null, warranty: "掉订阅按天退/不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G99673817", note: "16688 单品直购 · 下单前仔细阅读不保封号条款" },
+          { id: "c16-g83130172", vendor: "claude", badge: "C", accessType: "独享", category: "16688直购", name: "Claude Pro 卡充 CDK（免密码单品）", delivery: "卡密兑换", price: null, warranty: "保订阅 / 不保封号", risk: "中", url: "https://www.16688.com.cn/goods/G83130172", note: "16688 单品直购 · 无需提供账号密码，注意 KYC 风险" },
+          { id: "c16-s442331", vendor: "claude", badge: "C", accessType: "独享", category: "16688直购", name: "Claude Ultra/Max 独享席位（云Mac）", delivery: "美国家宽独享环境", price: null, warranty: "进店看售后条款", risk: "中", url: "https://www.16688.com.cn/shop/S442331", note: "16688 店铺 · 主打美国云 Mac mini 方案降低 Claude 风控" },
+          { id: "c16-s496805", vendor: "claude", badge: "C", accessType: "独享", category: "16688直购", name: "克劳德专业户 · Pro/Max成品+环境", delivery: "独享成品号+环境", price: null, warranty: "进店看售后条款", risk: "高", url: "https://www.16688.com.cn/shop/S496805", note: "16688 店铺 · Claude 成品号专营，务必留意风控与换绑" },
+          { id: "c16-aixiaopu", vendor: "gemini", badge: "G", accessType: "独享", category: "16688直购", name: "Ai小铺 · Gemini Pro成品号直供", delivery: "7×24H 自动发卡", price: null, warranty: "进店看售后条款", risk: "高", url: "https://www.16688.com.cn/shop/AIXIAOPU666", note: "16688 店铺 · 注明支持反重力 Antigravity，下单前核验质保" },
+          { id: "c16-g30202716", vendor: "gemini", badge: "G", accessType: "独享", category: "16688直购", name: "Gemini AI Plus 6个月直领（免绑卡）", delivery: "个人号兑换链接", price: null, warranty: "按商品页标注", risk: "中", url: "https://www.16688.com.cn/goods/G30202716", note: "16688 单品直购 · 无需密码与海外卡，领到个人谷歌号" },
+          { id: "c16-g11290048", vendor: "gemini", badge: "G", accessType: "独享", category: "16688直购", name: "Gemini AI Ultra 200刀月卡代充", delivery: "自动发货直充", price: 1210, warranty: "质保到账", risk: "中", url: "https://www.16688.com.cn/goods/G11290048", note: "16688 单品直购 · 搜索快照参考 ¥1210，库存较少请实查" },
+          { id: "c16-g65044850", vendor: "gemini", badge: "G", accessType: "独享", category: "16688直购", name: "Gemini 学生权益极速卡密（不过包退）", delivery: "自动发卡", price: 65, warranty: "不过包退", risk: "高", url: "https://www.16688.com.cn/goods/G65044850", note: "16688 单品直购 · 搜索快照 ¥65，留意学生资格复核风险" },
+          { id: "c16-s676849", vendor: "openai", badge: "O", accessType: "独享", category: "16688直购", name: "Plus直充｜全系AI成品（含Codex）", delivery: "独享成品 / 接码", price: null, warranty: "短保1小时/首登", risk: "高", url: "https://www.16688.com.cn/shop/S676849", note: "16688 店铺 · 搜索快照 Codex 成品 ¥12.81，适合短期测试" },
+          { id: "c16-g83736946", vendor: "openai", badge: "O", accessType: "工具/目录", category: "16688直购", name: "土豆AI小铺 · +1长效接码 Codex", delivery: "30-60天接码", price: null, warranty: "质保不来码", risk: "中", url: "https://www.16688.com.cn/goods/G83736946", note: "16688 单品直购 · 激活后先查有效期，低于30天可换号" },
+          { id: "c16-g56900266", vendor: "gemini", badge: "G", accessType: "工具/目录", category: "16688直购", name: "特价全新随机地区 Gmail（辅助邮接码）", delivery: "自动发号", price: null, warranty: "仅保谷歌登录", risk: "高", url: "https://www.16688.com.cn/goods/G56900266", note: "16688 单品直购 · 不包 Codex/Gemini/Claude 用途，仅保谷歌首登" },
+          { id: "ss-payforgpt", vendor: "openai", badge: "O", accessType: "独享", category: "自助充值", name: "PayForGPT · Plus/Pro原号免密开通", delivery: "原号直充 / 可开票", price: null, warranty: "数电普票 / 自助", risk: "中", url: "https://payforgpt.com/", note: "独立站直购 · 无需密码与验证码，含 Codex 额度" },
+          { id: "ss-payai", vendor: "openai", badge: "O", accessType: "独享", category: "自助充值", name: "PayAI.Plus · GPT/Claude自助卡密", delivery: "支付宝 / 微信直付", price: null, warranty: "可开企业发票", risk: "中", url: "https://payai.plus/", note: "独立站直购 · 支持 ChatGPT Plus/Pro 与 Claude Pro" },
+          { id: "ss-czgpt", vendor: "openai", badge: "O", accessType: "独享", category: "自助充值", name: "CZGPT · 全系会员2分钟自助开通", delivery: "支付宝 / 微信", price: null, warranty: "标注质保30天", risk: "中", url: "https://www.czgptai.com/", note: "独立站直购 · ChatGPT/Codex/Claude/Grok/Gemini，可提供票据" },
+          { id: "ss-upclaude", vendor: "claude", badge: "C", accessType: "独享", category: "自助充值", name: "UpClaude · Claude Pro 中文代充", delivery: "支付宝 / 微信", price: null, warranty: "按官网条款", risk: "中", url: "https://upclaude.com/", note: "独立站直购 · 专营 Claude Pro 月卡代充与普通号" },
+          { id: "ss-ai66", vendor: "openai", badge: "O", accessType: "独享", category: "自助充值", name: "Ai66.org · 全系会员20秒自助充值", delivery: "卡密自助充值", price: 178, warranty: "按官网条款", risk: "中", url: "https://ai66.org/", note: "独立站直购 · 搜索快照 Plus ¥178 起，涵盖 Codex/Claude/Gemini/Grok" },
+          { id: "ss-gpt666", vendor: "openai", badge: "O", accessType: "独享", category: "自助充值", name: "AI666Pro · 自助卡密+订单查询", delivery: "卡密自助充值", price: null, warranty: "按官网条款", risk: "中", url: "https://gpt666.org/", note: "独立站直购 · 支持 GPT Plus/Pro、Gemini、Claude、Grok" },
+          { id: "ch-nf-gemini", vendor: "gemini", badge: "G", accessType: "独享", category: "自助充值", name: "银河录像局 · Gemini Pro 代充", delivery: "个人代充 / 账号", price: 49, warranty: "按平台售后条款", risk: "中", url: "https://nf.video/", note: "2026-12 官网展示参考价，下单前核对套餐是否为独享代充" },
+          { id: "ch-nf-gpt", vendor: "openai", badge: "O", accessType: "共享", category: "合租", name: "银河录像局 · ChatGPT Plus 共享", delivery: "多人共享账号", price: 29, warranty: "按平台售后条款", risk: "高", url: "https://nf.video/", note: "老牌合租站 · 2026-12 公开价参考，注意聊天记录隔离" },
+          { id: "ch-goingbus", vendor: "openai", badge: "O", accessType: "共享", category: "合租", name: "GoingBus · ChatGPT Plus 拼车", delivery: "6 人共享席位", price: 45, warranty: "官网标注售后", risk: "高", url: "https://goingbus.com/", note: "公开价约 $6.67/月，多人共享有隐私与掉单风险" },
+          { id: "ch-ub-gpt", vendor: "openai", badge: "O", accessType: "共享", category: "合租", name: "环球巴士 · ChatGPT Plus 拼车", delivery: "多人拼车合租", price: 69.88, warranty: "按平台售后条款", risk: "高", url: "https://universalbus.cn/", note: "2026-12 公开价参考（原奈飞站），无推广码直链" },
+          { id: "ch-ihezu", vendor: "openai", badge: "O", accessType: "共享", category: "合租", name: "奈飞小铺 (iHezu) · 合租入口", delivery: "流媒体 / AI 拼车", price: null, warranty: "按平台售后条款", risk: "高", url: "https://www.ihezu.cn/", note: "老牌合租站，实时 AI 档位进站核验" },
+          { id: "ch-app-ph", vendor: "openai", badge: "O", accessType: "独享", category: "低价区", name: "Apple App Store · ChatGPT 菲律宾区", delivery: "官方内购直订", price: 104, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/ph/app/chatgpt/id6448311069", note: "OpenTheRank 统计约 $15.56/月，本人账户风险最低" },
+          { id: "ch-app-pk", vendor: "claude", badge: "C", accessType: "独享", category: "低价区", name: "Apple App Store · Claude 巴基斯坦区", delivery: "官方内购直订", price: 119, warranty: "Apple 官方计费", risk: "低", url: "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684", note: "OpenTheRank 统计约 $17.71/月，本人账户风险最低" },
+          { id: "dir-9aib", vendor: "openai", badge: "O", accessType: "工具/目录", category: "比价目录", name: "9AIB · 链动+16688 卡网比价目录", delivery: "282链动+159家16688", price: null, warranty: "非售卖平台", risk: "中", url: "https://9aib.com/channels", note: "聚合数百家 16688 / 链动小铺实时商品，可自行区分独享/共享" },
+          { id: "dir-findai", vendor: "openai", badge: "O", accessType: "工具/目录", category: "比价目录", name: "Find-AI · AI 商品与 16688 商家聚合", delivery: "聚合目录", price: null, warranty: "非售卖平台", risk: "中", url: "https://findai8.com/", note: "覆盖 Plus 成品 / Codex 接码等 16688 与链动货源" },
+          { id: "dir-aibijia", vendor: "openai", badge: "O", accessType: "工具/目录", category: "比价目录", name: "Aibijia · 16688/链动/Token 比价", delivery: "聚合目录", price: null, warranty: "非售卖平台", risk: "中", url: "https://aibijia.org/", note: "独立多渠道比价入口，辅助交叉核验价格" },
+          { id: "dir-otr", vendor: "openai", badge: "O", accessType: "工具/目录", category: "比价目录", name: "OpenTheRank · 全球官方低价区追踪", delivery: "公开数据追踪", price: null, warranty: "官方价格基准", risk: "低", url: "https://opentherank.com/ai-pricing/", note: "横向对比 ChatGPT/Claude/Gemini/Grok 各国官方 App Store 价格" }
         ],
         officialApis: [
           { id: "api-claude-sonnet", vendor: "claude", badge: "C", model: "Claude Sonnet 5.5", inputUsd: 2.0, outputUsd: 10.0, cacheUsd: 0.10, context: "1M", note: "高性价比主力编码模型", url: "https://platform.claude.com/docs/en/about-claude/pricing" },
@@ -1557,6 +1599,7 @@
       ];
 
       let state = loadState();
+      let chAccess = "全部";
       let chCategory = "全部";
       let chSortDir = "asc";
       let subVendor = "全部";
@@ -1754,11 +1797,12 @@
         document.getElementById("homeUpdatedMeta").textContent = `汇率 USD/CNY = ${fx.toFixed(2)} · 官方公开页核验 2026-12`;
 
         // Hero KPIs
-        const c16Count = state.channels.filter(c => c.category === "16688直购").length;
-        const pricedCh = state.channels.filter(c => typeof c.price === "number" && !Number.isNaN(c.price) && c.price > 0);
-        const minCh = pricedCh.reduce((a, b) => (a && a.price <= b.price ? a : b), null);
-        document.getElementById("heroChLabel").textContent = c16Count ? `含 ${c16Count} 家 16688 直购店铺` : `共 ${state.channels.length} 个直连入口`;
-        document.getElementById("heroChPrice").textContent = minCh ? `${fmtCny(minCh.price, 0)} 起` : "直达原站 ↗";
+        const exclPrices = state.channels.filter(c => (c.accessType || "独享") === "独享" && typeof c.price === "number" && c.price > 0).map(c => c.price);
+        const sharPrices = state.channels.filter(c => c.accessType === "共享" && typeof c.price === "number" && c.price > 0).map(c => c.price);
+        const minExcl = exclPrices.length ? Math.min(...exclPrices) : null;
+        const minShar = sharPrices.length ? Math.min(...sharPrices) : null;
+        document.getElementById("heroChLabel").textContent = minShar != null ? `共享 ¥${Math.round(minShar)} 起 · 已与独享分开` : `已分离独享与共享筛选`;
+        document.getElementById("heroChPrice").textContent = minExcl != null ? `独享 ¥${Math.round(minExcl)} 起` : "直达原站 ↗";
 
         const plusSub = state.subscriptions.find(s => s.id === "gpt-plus") || state.subscriptions[0];
         if (plusSub) {
@@ -1837,7 +1881,7 @@
             </div>
             <div class="mini-right">
               <div class="mini-price">${c.price != null && c.price > 0 ? fmtCny(c.price, 0) + " 起" : "进店看价 ↗"}</div>
-              <div class="cell-sub">${esc(c.category)} · 风险${esc(c.risk)}</div>
+              <div class="cell-sub">${esc(c.accessType || "独享")} · 风险${esc(c.risk)}</div>
             </div>
           </div>`
         ).join("");
@@ -1894,28 +1938,59 @@
       }
 
       function renderChannels() {
-        const cats = ["全部", ...Array.from(new Set(state.channels.map(c => c.category)))];
+        const accessOf = c => c.accessType || (c.category === "合租" ? "共享" : c.category === "比价目录" ? "工具/目录" : "独享");
+        const countAll = state.channels.length;
+        const countExcl = state.channels.filter(c => accessOf(c) === "独享").length;
+        const countShar = state.channels.filter(c => accessOf(c) === "共享").length;
+        const countTool = state.channels.filter(c => accessOf(c) === "工具/目录").length;
+
+        const tabLabels = {
+          "全部": `全部 (${countAll})`,
+          "独享": `独享 / 原号直充 (${countExcl})`,
+          "共享": `共享 / 拼车 (${countShar})`,
+          "工具/目录": `接码 / 邮箱 / 目录 (${countTool})`
+        };
+        document.querySelectorAll("#chAccessTabs .access-tab").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.access === chAccess);
+          btn.textContent = tabLabels[btn.dataset.access] || btn.dataset.access;
+        });
+
+        const summaryEl = document.getElementById("chAccessSummary");
+        if (summaryEl) {
+          summaryEl.textContent = chAccess === "共享"
+            ? "共享 / 拼车账号存在聊天隐私与掉单风险，请勿存放重要资料"
+            : chAccess === "独享"
+              ? "独享含原号直充、个人兑换、官方低价区与独立成品号（风险低于共享）"
+              : "独享与共享已分组显示，点上方标签可单独查看";
+        }
+
+        const baseByAccess = state.channels.filter(c => chAccess === "全部" || accessOf(c) === chAccess);
+        const cats = ["全部", ...Array.from(new Set(baseByAccess.map(c => c.category)))];
         if (!cats.includes(chCategory)) chCategory = "全部";
         document.getElementById("chCatFilters").innerHTML = cats.map(cat =>
           `<button class="filter-pill ${chCategory === cat ? "active" : ""}" data-ch-cat="${esc(cat)}" type="button">${esc(cat)}</button>`
         ).join("");
+
         const q = (document.getElementById("chSearch").value || "").trim().toLowerCase();
-        const rows = state.channels.filter(c => {
-          if (chCategory !== "全部" && c.category !== chCategory) return false;
-          if (!q) return true;
-          return (c.name + c.category + c.delivery + c.note + c.warranty).toLowerCase().includes(q);
-        }).sort((a, b) => {
+        const sortByPrice = (a, b) => {
           const ap = typeof a.price === "number" && a.price > 0 ? a.price : null;
           const bp = typeof b.price === "number" && b.price > 0 ? b.price : null;
           if (ap === null && bp === null) return 0;
           if (ap === null) return 1;
           if (bp === null) return -1;
           return chSortDir === "asc" ? ap - bp : bp - ap;
+        };
+
+        const filtered = baseByAccess.filter(c => {
+          if (chCategory !== "全部" && c.category !== chCategory) return false;
+          if (!q) return true;
+          return (c.name + c.category + accessOf(c) + c.delivery + c.note + c.warranty).toLowerCase().includes(q);
         });
 
-        document.querySelector("#chFullTable tbody").innerHTML = rows.length ? rows.map(c => {
+        const renderRow = c => {
+          const acc = accessOf(c);
+          const accCls = acc === "独享" ? "exclusive" : acc === "共享" ? "shared" : "";
           const riskCls = c.risk === "高" ? "danger" : c.risk === "中" ? "amber" : "ok";
-          const isPriceAi = isValidHttpUrl(c.url) && c.url.includes("priceai.cc");
           const linkBtn = isValidHttpUrl(c.url)
             ? `<a class="act-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1" title="直接打开目标站点（无推广码）">${c.category === "比价目录" ? "逛目录 ↗" : "直购 ↗"}</a>`
             : "";
@@ -1926,6 +2001,7 @@
                 <div><div class="cell-main">${esc(c.name)}</div><div class="cell-sub">${esc(c.note)}</div></div>
               </div>
             </td>
+            <td><span class="tag ${accCls}">${esc(acc)}</span></td>
             <td><span class="tag">${esc(c.delivery)}</span></td>
             <td class="right num">${c.price != null && c.price > 0 ? `<strong>${fmtCny(c.price)}</strong>` : `<span class="cell-sub">进店看实时</span>`}</td>
             <td class="cell-sub">${esc(c.warranty)}</td>
@@ -1938,8 +2014,28 @@
               </div>
             </td>
           </tr>`;
-        }).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的报价记录。</td></tr>`;
-        document.getElementById("chCountMeta").textContent = `当前显示 ${rows.length} / 共 ${state.channels.length} 条记录`;
+        };
+
+        let bodyHtml = "";
+        if (!filtered.length) {
+          bodyHtml = `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:26px;">没有匹配的报价记录。</td></tr>`;
+        } else if (chAccess === "全部") {
+          const groups = [
+            { key: "独享", title: "独享 / 原号直充 / 个人账号（稳定优先）" },
+            { key: "共享", title: "共享 / 拼车 / 多人席位（低价但注意隐私与掉单风险）" },
+            { key: "工具/目录", title: "接码 / 邮箱 / 全网比价目录" }
+          ];
+          bodyHtml = groups.map(g => {
+            const list = filtered.filter(c => accessOf(c) === g.key).sort(sortByPrice);
+            if (!list.length) return "";
+            return `<tr class="group-row"><td colspan="7">${esc(g.title)} · ${list.length} 条</td></tr>` + list.map(renderRow).join("");
+          }).join("");
+        } else {
+          bodyHtml = filtered.slice().sort(sortByPrice).map(renderRow).join("");
+        }
+
+        document.querySelector("#chFullTable tbody").innerHTML = bodyHtml;
+        document.getElementById("chCountMeta").textContent = `当前显示 ${filtered.length} / 共 ${state.channels.length} 条记录（独享 ${countExcl} · 共享 ${countShar} · 工具/目录 ${countTool}）`;
         updateSortIndicators();
       }
 
@@ -2118,7 +2214,7 @@
         document.getElementById("btnSaveItem").textContent = existing ? "保存修改" : "添加到表格";
 
         if (type === "channels") {
-          const item = existing || { vendor: "openai", category: "代充", name: "", price: 100, delivery: "登录代充", risk: "中", warranty: "", note: "", url: "" };
+          const item = existing || { vendor: "openai", accessType: "独享", category: "16688直购", name: "", price: 100, delivery: "原号直充", risk: "中", warranty: "", note: "", url: "" };
           title.textContent = existing ? "详情与编辑 · 第三方报价" : "新增第三方报价记录";
           const fallbackOfficial = VENDOR_OFFICIAL_URL[item.vendor] || "https://openai.com";
           const hintBar = existing
@@ -2128,8 +2224,9 @@
               </div>`
             : "";
           body.innerHTML = `${hintBar}
-            <div class="row-2">
+            <div class="row-3">
               <div class="field"><label for="fVendor">品牌</label><select id="fVendor"><option value="openai">OpenAI / ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini / Google</option><option value="grok">Grok</option></select></div>
+              <div class="field"><label for="fAccess">归属（独享/共享）</label><select id="fAccess"><option value="独享">独享</option><option value="共享">共享</option><option value="工具/目录">工具/目录</option></select></div>
               <div class="field"><label for="fCat">分类</label><select id="fCat"><option value="16688直购">16688直购</option><option value="自助充值">自助充值</option><option value="合租">合租</option><option value="低价区">低价区</option><option value="比价目录">比价目录</option><option value="代充">代充</option><option value="成品号">成品号</option><option value="团队">团队</option><option value="试用">试用</option><option value="邮箱">邮箱</option><option value="辅助">辅助</option></select></div>
             </div>
             <div class="field"><label for="fName">商品名称</label><input id="fName" value="${esc(item.name)}" placeholder="例如：ChatGPT Plus 正价代充" /></div>
@@ -2142,6 +2239,7 @@
             <div class="field"><label for="fUrl">购买 / 来源链接（选填，https://...）</label><input id="fUrl" value="${esc(item.url || "")}" placeholder="填入真实店铺链接后，表格中可一键跳转" /></div>
             <div class="field"><label for="fNote">备注</label><input id="fNote" value="${esc(item.note)}" placeholder="例如：2026-12-21 手动核验" /></div>`;
           document.getElementById("fVendor").value = item.vendor;
+          document.getElementById("fAccess").value = item.accessType || "独享";
           document.getElementById("fCat").value = item.category;
           document.getElementById("fRisk").value = item.risk;
         } else if (type === "subscriptions") {
@@ -2242,6 +2340,7 @@
           if (!name) return toast("请填写商品名称");
           record = {
             id, vendor, badge: BADGE_MAP[vendor] || "A",
+            accessType: document.getElementById("fAccess").value,
             category: document.getElementById("fCat").value,
             name,
             delivery: document.getElementById("fDelivery").value.trim() || "—",
@@ -2356,6 +2455,7 @@
 
         const mc = e.target.closest("[data-goto-cat]");
         if (mc) {
+          chAccess = "全部";
           chCategory = mc.dataset.gotoCat;
           document.getElementById("chSearch").value = "";
           renderChannels();
@@ -2371,6 +2471,8 @@
           return;
         }
 
+        const at = e.target.closest("[data-access]");
+        if (at) { chAccess = at.dataset.access; chCategory = "全部"; renderChannels(); return; }
         const cf = e.target.closest("[data-ch-cat]");
         if (cf) { chCategory = cf.dataset.chCat; renderChannels(); return; }
         const sv = e.target.closest("[data-sub-vendor]");
