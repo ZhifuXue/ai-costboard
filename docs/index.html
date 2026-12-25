@@ -546,23 +546,179 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
     .toast-undo { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: inherit; border-radius: 999px; padding: 2px 8px; font-size: 11px; cursor: pointer; }
 
+    .m-only { display: none; }
+    .sub-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .own-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; }
+
     @media (max-width: 960px) {
       .brand-grid { grid-template-columns: 1fr; }
       .adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
     @media (max-width: 720px) {
-      .header-inner { height: auto; flex-wrap: wrap; padding: 8px 14px 0; gap: 8px; }
-      .main-nav { order: 3; width: 100%; height: 36px; border-top: 1px solid var(--border); margin: 2px -14px 0; padding: 0 10px; }
-      .header-actions { margin-left: auto; }
-      .guides-grid, .calc-res, .row-3 { grid-template-columns: 1fr; }
-      .adv-toggle-wrap { margin-left: 0; }
-    }
-    @media (max-width: 520px) {
+      .m-only { display: inline; }
+      .d-only { display: none !important; }
+
+      /* Fix mobile header overlap: force nav onto its own full-width 2nd row */
+      .header-inner {
+        height: auto; flex-wrap: wrap; justify-content: space-between;
+        padding: 8px 12px 0; gap: 6px;
+      }
+      .brand-name { font-size: 14.5px; }
+      .header-actions { margin-left: auto; gap: 6px; }
+      .header-actions .btn { padding: 5px 10px; font-size: 12px; }
+      .main-nav {
+        order: 3; flex: 0 0 100%; width: calc(100% + 24px);
+        height: 40px; border-top: 1px solid var(--border);
+        margin: 4px -12px 0; padding: 0 4px;
+        justify-content: space-between; gap: 0;
+      }
+      .nav-btn { padding: 0 8px; font-size: 13px; flex-shrink: 0; }
+      .nav-btn.active::after { left: 6px; right: 6px; }
+
       .container { padding: 14px 12px 48px; }
-      .adv-grid, .row-2, .calc-grid { grid-template-columns: 1fr; }
-      .search-box { width: 100%; }
+
+      /* Homepage mobile polish */
+      .home-top { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
+      .home-title-block h1 { font-size: 18px; }
+      .home-stat { font-size: 11.5px; }
+      .home-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .search-box { grid-column: 1 / -1; width: 100%; }
+      .search-box input { height: 38px; font-size: 15px; }
+      .home-controls .btn { width: 100%; height: 36px; font-size: 13px; }
+      .brand-grid { gap: 12px; }
+      .brand-card-head { padding: 11px 12px; }
+      .brand-table th { padding: 7px 10px; font-size: 11px; }
+      .brand-table td { padding: 9px 10px; font-size: 12.5px; }
+      .brand-table th.col-us, .brand-table td.col-us { display: none; }
+      .brand-table .t-sub { max-width: 118px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .brand-card-foot { padding: 9px 12px; justify-content: flex-end; }
+      .brand-card-foot > span { display: none; }
+
+      /* View header compact */
+      .view-head { margin-bottom: 10px; gap: 8px; }
+      .view-head h2 { font-size: 18px; }
+      .view-head .btn { padding: 5px 10px; font-size: 12px; }
+
+      /* Compact 3-row mobile filter bar */
+      .filter-top { padding: 10px 12px; gap: 9px; }
+      .ai-tabs {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; gap: 6px; margin: 0 -12px; padding: 0 12px;
+      }
+      .ai-tabs::-webkit-scrollbar { display: none; }
+      .ai-tab { padding: 5px 10px; font-size: 12.5px; gap: 5px; border-radius: 8px; flex-shrink: 0; }
+      .ai-tab .cnt { font-size: 11px; }
+
+      .core-row { gap: 8px 6px; justify-content: space-between; }
+      .seg-group { order: 1; padding: 2px; }
+      .seg-btn { padding: 5px 10px; font-size: 12.5px; }
+      .adv-toggle-wrap { order: 2; margin-left: auto; }
+      .adv-btn { padding: 5px 10px; font-size: 12px; }
+      .risk-group { order: 3; flex: 0 0 100%; gap: 5px; }
+      .risk-pill { padding: 4px 10px; font-size: 12px; }
+
+      .adv-drawer { padding: 12px; }
+      .adv-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .adv-field:first-child { grid-column: 1 / -1; }
+      .adv-field input, .adv-field select { height: 34px; font-size: 14px; }
+
+      /* Native Mobile Cards for ALL Data Tables (ZERO horizontal scroll!) */
+      .table-wrap { overflow-x: visible; }
+      table.data-table { min-width: 0; display: block; width: 100%; }
+      table.data-table thead { display: none; }
+      table.data-table tbody { display: block; width: 100%; }
+      table.data-table tbody tr.group-row { display: block; border-bottom: 1px solid var(--border); }
+      table.data-table tbody tr.group-row td { display: block; padding: 7px 12px; font-size: 12px; }
+      table.data-table tbody tr.empty-row { display: block; }
+      table.data-table tbody tr.empty-row td { display: block; }
+
+      /* #chTable native deal card */
+      #chTable tbody tr.clickable {
+        display: grid;
+        grid-template-columns: auto auto 1fr auto;
+        grid-template-areas:
+          "main main main price"
+          "own  risk .    act";
+        gap: 8px 7px;
+        padding: 12px 12px;
+        align-items: center;
+      }
+      #chTable tbody tr.clickable td { display: block; padding: 0; border: none; text-align: left; }
+      #chTable tbody tr.clickable td.col-main { grid-area: main; min-width: 0; }
+      #chTable tbody tr.clickable td.col-main .entity { min-width: 0; align-items: flex-start; gap: 8px; }
+      #chTable tbody tr.clickable td.col-main .badge-ico { margin-top: 1px; width: 24px; height: 24px; font-size: 11px; }
+      #chTable tbody tr.clickable td.col-main .t-main { font-size: 13.5px; line-height: 1.35; }
+      #chTable tbody tr.clickable td.col-main .t-sub { font-size: 11.5px; margin-top: 3px; }
+      #chTable tbody tr.clickable td.col-price { grid-area: price; text-align: right; align-self: start; white-space: nowrap; }
+      #chTable tbody tr.clickable td.col-price strong { font-size: 15.5px; color: var(--text); }
+      #chTable tbody tr.clickable td.col-own { grid-area: own; display: inline-flex; align-items: center; gap: 5px; }
+      #chTable tbody tr.clickable td.col-own .own-sub { margin-top: 0; font-size: 11px; }
+      #chTable tbody tr.clickable td.col-risk { grid-area: risk; }
+      #chTable tbody tr.clickable td.col-act { grid-area: act; text-align: right; }
+      #chTable tbody tr.clickable td.col-act .go-btn { padding: 5px 11px; font-size: 12px; }
+
+      /* #subTable mobile cards */
+      #subTable tbody tr.clickable {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "main cny" "low act";
+        gap: 6px 10px; padding: 11px 12px; align-items: center;
+      }
+      #subTable tbody tr.clickable td { display: block; padding: 0; border: none; }
+      #subTable tbody tr.clickable td.s-main { grid-area: main; min-width: 0; }
+      #subTable tbody tr.clickable td.s-main .entity { min-width: 0; }
+      #subTable tbody tr.clickable td.s-usd { display: none; }
+      #subTable tbody tr.clickable td.s-cny { grid-area: cny; text-align: right; align-self: start; }
+      #subTable tbody tr.clickable td.s-cny strong { font-size: 15px; }
+      #subTable tbody tr.clickable td.s-low { grid-area: low; text-align: left; font-size: 12px; color: var(--text-secondary); }
+      #subTable tbody tr.clickable td.s-low::before { content: "低价区："; color: var(--text-muted); font-size: 11.5px; }
+      #subTable tbody tr.clickable td.s-low .t-sub { display: inline; margin-left: 4px; }
+      #subTable tbody tr.clickable td.s-act { grid-area: act; text-align: right; }
+
+      /* #apiTable mobile cards */
+      #apiTable tbody tr.clickable {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        grid-template-areas: "main main main" "in out act";
+        gap: 8px 8px; padding: 11px 12px; align-items: center;
+      }
+      #apiTable tbody tr.clickable td { display: block; padding: 0; border: none; text-align: left; }
+      #apiTable tbody tr.clickable td.a-main { grid-area: main; min-width: 0; }
+      #apiTable tbody tr.clickable td.a-main .entity { min-width: 0; }
+      #apiTable tbody tr.clickable td.a-in { grid-area: in; }
+      #apiTable tbody tr.clickable td.a-in::before { content: "输入/1M "; display: block; font-size: 10.5px; color: var(--text-muted); }
+      #apiTable tbody tr.clickable td.a-out { grid-area: out; }
+      #apiTable tbody tr.clickable td.a-out::before { content: "输出/1M "; display: block; font-size: 10.5px; color: var(--text-muted); }
+      #apiTable tbody tr.clickable td.a-cache, #apiTable tbody tr.clickable td.a-ctx { display: none; }
+      #apiTable tbody tr.clickable td.a-act { grid-area: act; text-align: right; }
+
+      /* #relayTable mobile cards */
+      #relayTable tbody tr.clickable {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "main up" "rates act";
+        gap: 7px 10px; padding: 11px 12px; align-items: center;
+      }
+      #relayTable tbody tr.clickable td { display: block; padding: 0; border: none; text-align: left; }
+      #relayTable tbody tr.clickable td.r-main { grid-area: main; min-width: 0; }
+      #relayTable tbody tr.clickable td.r-up { grid-area: up; align-self: start; text-align: right; }
+      #relayTable tbody tr.clickable td.r-gpt { grid-area: rates; font-size: 12px; }
+      #relayTable tbody tr.clickable td.r-gpt::before { content: "参考费率："; color: var(--text-muted); font-size: 11.5px; }
+      #relayTable tbody tr.clickable td.r-cla, #relayTable tbody tr.clickable td.r-gem { display: none; }
+      #relayTable tbody tr.clickable td.r-act { grid-area: act; text-align: right; }
+
+      .util-bar { padding: 10px 12px; gap: 7px; }
+      .input-sm { width: 100%; min-width: 0; font-size: 14px; }
       .fx-inline { margin-left: 0; }
+      .guides-grid, .calc-res, .row-3 { grid-template-columns: 1fr; }
+      .card-foot { padding: 10px 12px; font-size: 11.5px; }
+      .site-footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .adv-grid, .row-2, .calc-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -8334,10 +8490,10 @@
             } else if (readyBest) {
               altHtml = `<a class="price-ready" href="${safeUrl(readyBest.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${fmtCny(realPrice(readyBest))} ↗</a><div class="t-sub">成品 · ${esc(readyBest.site)}</div>`;
             }
-            const shortName = s.name.replace(/^ChatGPTs+|^Google AIs+|^Claudes+|^Groks+/, "");
+            const shortName = s.name.replace(/^ChatGPT\s+|^Google AI\s+|^Claude\s+|^Grok\s+/, "");
             return `<tr data-jump-brand="${esc(b.key)}" data-jump-tier="${esc(tierName)}">
-              <td><div class="t-main">${esc(shortName)}</div><div class="t-sub">${fmtUsd(s.usdMonth)}/月</div></td>
-              <td class="right num t-sub">${fmtCny(usCny)}</td>
+              <td><div class="t-main">${esc(shortName)}</div><div class="t-sub">${fmtUsd(s.usdMonth)}/月<span class="m-only"> · 官${fmtCny(usCny)}</span></div></td>
+              <td class="right num t-sub col-us">${fmtCny(usCny)}</td>
               <td class="right">${exclHtml}</td>
               <td class="right">${altHtml}</td>
             </tr>`;
@@ -8359,8 +8515,8 @@
               <thead>
                 <tr>
                   <th>档位</th>
-                  <th class="right">美区官价</th>
-                  <th class="right">独享直充最低</th>
+                  <th class="right col-us">美区官价</th>
+                  <th class="right">独享直充</th>
                   <th class="right">${bHasShared ? "共享 / 成品" : "独享成品"}</th>
                 </tr>
               </thead>
@@ -8468,30 +8624,30 @@
             : '<span class="t-sub">看原站</span>';
           const btnLabel = c.sourcePlatform === "比价目录" ? "逛目录 ↗" : (c.inStock === false ? "看缺货" : "直购 ↗");
           return `<tr class="clickable${c.inStock === false ? " is-oos" : ""}" data-row-type="channels" data-row-id="${esc(c.id)}">
-            <td>
+            <td class="col-main">
               <div class="entity">
                 <span class="badge-ico ${esc(c.vendor)}">${esc(c.badge)}</span>
-                <div>
+                <div style="min-width:0;">
                   <div class="t-main">${esc(c.name)}${isBest ? '<span class="best-tag">最低</span>' : ""}${flags}</div>
-                  <div class="t-sub">${esc(subLine)}${c.note ? " · " + esc(c.note) : ""}</div>
+                  <div class="t-sub sub-clamp">${esc(subLine)}${c.note ? " · " + esc(c.note) : ""}</div>
                 </div>
               </div>
             </td>
-            <td>
+            <td class="col-own">
               <span class="own-pill ${ownCls}">${esc(c.ownership)}</span>
-              <div class="t-sub">${esc(c.subType)}</div>
+              <div class="own-sub">${esc(c.subType)}</div>
             </td>
-            <td>
+            <td class="col-risk">
               <span class="risk-badge ${riskCls}" title="${esc(c.riskNote || "")}"><span class="dot ${riskCls}"></span>${esc(c.risk)}</span>
             </td>
-            <td class="right num">${priceHtml}</td>
-            <td class="right"><a class="go-btn${c.inStock === false ? " muted" : ""}" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${btnLabel}</a></td>
+            <td class="col-price right num">${priceHtml}</td>
+            <td class="col-act right"><a class="go-btn${c.inStock === false ? " muted" : ""}" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">${btnLabel}</a></td>
           </tr>`;
         };
 
         let html = "";
         if (!filtered.length) {
-          html = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px;">当前条件下暂无报价，可切换「风险」或点「更多筛选」调整。</td></tr>';
+          html = '<tr class="empty-row"><td colspan="5" style="text-align:center;color:var(--text-muted);padding:32px;">当前条件下暂无报价，可切换「风险」或点「更多筛选」调整。</td></tr>';
         } else if (chSort === "tier") {
           const present = TIER_ORDER.filter(t => filtered.some(c => c.tier === t));
           html = present.map(t => {
@@ -8536,11 +8692,11 @@
           const usCny = s.usdMonth * fx;
           const low = s.lowRegionCny != null ? s.lowRegionCny : (s.lowRegionUsd != null ? s.lowRegionUsd * fx : null);
           return `<tr class="clickable" data-row-type="subscriptions" data-row-id="${esc(s.id)}">
-            <td><div class="entity"><span class="badge-ico ${esc(s.vendor)}">${esc(s.badge)}</span><div><div class="t-main">${esc(s.name)}</div><div class="t-sub">${esc(s.billing)}</div></div></div></td>
-            <td class="right num">${fmtUsd(s.usdMonth)}</td>
-            <td class="right num"><strong>${fmtCny(usCny)}</strong></td>
-            <td class="right num">${low != null ? fmtCny(low) + `<div class="t-sub">${esc(s.lowRegionNote)}</div>` : `<span class="t-sub">${esc(s.lowRegionNote || "—")}</span>`}</td>
-            <td class="right"><a class="go-btn" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">官网 ↗</a></td>
+            <td class="s-main"><div class="entity"><span class="badge-ico ${esc(s.vendor)}">${esc(s.badge)}</span><div style="min-width:0;"><div class="t-main">${esc(s.name)}</div><div class="t-sub">${esc(s.billing)}</div></div></div></td>
+            <td class="s-usd right num">${fmtUsd(s.usdMonth)}</td>
+            <td class="s-cny right num"><strong>${fmtCny(usCny)}</strong></td>
+            <td class="s-low right num">${low != null ? fmtCny(low) + `<div class="t-sub">${esc(s.lowRegionNote)}</div>` : `<span class="t-sub">${esc(s.lowRegionNote || "—")}</span>`}</td>
+            <td class="s-act right"><a class="go-btn" href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">官网 ↗</a></td>
           </tr>`;
         }).join("");
       }
@@ -8558,12 +8714,12 @@
         document.getElementById("sortApiOut").textContent = apiSortKey === "outputUsd" ? (apiSortDir === "asc" ? "↑" : "↓") : "↕";
         document.querySelector("#apiTable tbody").innerHTML = rows.map(a =>
           `<tr class="clickable" data-row-type="officialApis" data-row-id="${esc(a.id)}">
-            <td><div class="entity"><span class="badge-ico ${esc(a.vendor)}">${esc(a.badge)}</span><div><div class="t-main">${esc(a.model)}</div><div class="t-sub">${esc(a.note)}</div></div></div></td>
-            <td class="right num"><strong>${fmtUsd(a.inputUsd)}</strong><div class="t-sub">${fmtCny(a.inputUsd * fx)}</div></td>
-            <td class="right num"><strong>${fmtUsd(a.outputUsd)}</strong><div class="t-sub">${fmtCny(a.outputUsd * fx)}</div></td>
-            <td class="right num t-sub">${a.cacheUsd != null ? fmtUsd(a.cacheUsd) : "—"}</td>
-            <td class="right t-sub">${esc(a.context)}</td>
-            <td class="right"><div style="display:inline-flex;gap:5px;"><button class="go-btn" data-calc-api="${esc(a.id)}" data-stop="1" type="button">试算</button><a class="go-btn" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">文档 ↗</a></div></td>
+            <td class="a-main"><div class="entity"><span class="badge-ico ${esc(a.vendor)}">${esc(a.badge)}</span><div style="min-width:0;"><div class="t-main">${esc(a.model)}</div><div class="t-sub">${esc(a.note)}</div></div></div></td>
+            <td class="a-in right num"><strong>${fmtUsd(a.inputUsd)}</strong><div class="t-sub">${fmtCny(a.inputUsd * fx)}</div></td>
+            <td class="a-out right num"><strong>${fmtUsd(a.outputUsd)}</strong><div class="t-sub">${fmtCny(a.outputUsd * fx)}</div></td>
+            <td class="a-cache right num t-sub">${a.cacheUsd != null ? fmtUsd(a.cacheUsd) : "—"}</td>
+            <td class="a-ctx right t-sub">${esc(a.context)}</td>
+            <td class="a-act right"><div style="display:inline-flex;gap:5px;"><button class="go-btn" data-calc-api="${esc(a.id)}" data-stop="1" type="button">试算</button><a class="go-btn" href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">文档 ↗</a></div></td>
           </tr>`
         ).join("");
       }
@@ -8573,12 +8729,12 @@
         const rows = state.relays.filter(r => !q || (r.name + r.note).toLowerCase().includes(q));
         document.querySelector("#relayTable tbody").innerHTML = rows.map(r =>
           `<tr class="clickable" data-row-type="relays" data-row-id="${esc(r.id)}">
-            <td><div class="t-main">${esc(r.name)}</div><div class="t-sub">${esc(r.note)}</div></td>
-            <td class="right num">${r.gpt != null ? fmtCny(r.gpt) : '<span class="t-sub">按量</span>'}</td>
-            <td class="right num">${r.claude != null ? fmtCny(r.claude) : '<span class="t-sub">按量</span>'}</td>
-            <td class="right num">${r.gemini != null ? fmtCny(r.gemini) : '<span class="t-sub">按量</span>'}</td>
-            <td class="right"><span class="own-pill ${String(r.uptime).includes("99") ? "excl" : "tool"}">${esc(r.uptime)}</span></td>
-            <td class="right"><a class="go-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">官网 ↗</a></td>
+            <td class="r-main"><div class="t-main">${esc(r.name)}</div><div class="t-sub">${esc(r.note)}</div></td>
+            <td class="r-gpt right num">${r.gpt != null ? fmtCny(r.gpt) : '<span class="t-sub">按量</span>'}</td>
+            <td class="r-cla right num">${r.claude != null ? fmtCny(r.claude) : '<span class="t-sub">按量</span>'}</td>
+            <td class="r-gem right num">${r.gemini != null ? fmtCny(r.gemini) : '<span class="t-sub">按量</span>'}</td>
+            <td class="r-up right"><span class="own-pill ${String(r.uptime).includes("99") ? "excl" : "tool"}">${esc(r.uptime)}</span></td>
+            <td class="r-act right"><a class="go-btn" href="${safeUrl(r.url)}" target="_blank" rel="noopener noreferrer" data-stop="1">官网 ↗</a></td>
           </tr>`
         ).join("");
       }
