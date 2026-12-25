@@ -8288,6 +8288,7 @@
         document.getElementById("advDrawer").classList.toggle("open", advOpen);
         document.getElementById("advToggleBtn").setAttribute("aria-expanded", String(advOpen));
         document.getElementById("advArrow").textContent = advOpen ? "▴" : "▾";
+        renderChannels();
       }
 
       function getBestByTier() {
@@ -8495,8 +8496,12 @@
           const present = TIER_ORDER.filter(t => filtered.some(c => c.tier === t));
           html = present.map(t => {
             const list = filtered.filter(c => c.tier === t).sort(cmpPrice);
-            const priced = list.filter(c => c.price != null && c.price > 0);
-            const minTxt = priced.length ? ` · ${fmtCny(realPrice(priced[0]))} 起` : "";
+            const exclP = list.filter(c => c.ownership === "独享" && isCleanMonthly(c)).sort((a,b) => realPrice(a) - realPrice(b))[0];
+            const sharP = list.filter(c => c.ownership === "共享" && c.price != null && c.price > 0).sort((a,b) => realPrice(a) - realPrice(b))[0];
+            const summaryParts = [];
+            if (exclP) summaryParts.push(`独享 ${fmtCny(realPrice(exclP))} 起`);
+            if (sharP) summaryParts.push(`共享 ${fmtCny(realPrice(sharP))} 起`);
+            const minTxt = summaryParts.length ? ` · ${summaryParts.join(" · ")}` : "";
             return `<tr class="group-row"><td colspan="5">${esc(t)} · ${list.length} 条${minTxt}</td></tr>` + list.map(renderRow).join("");
           }).join("");
         } else if (chSort === "platform") {
