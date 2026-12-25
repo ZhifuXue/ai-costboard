@@ -278,7 +278,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20go2",
       "note": "现货 1879（埃1270/菲609）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-plus-half",
@@ -298,10 +302,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "高",
       "url": "https://jzai1688.com/products/ChatGPT%20plus%20php0.5",
       "note": "现货 299 · 仅限账号本身有半价优惠资格",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "dj-jz-plus",
@@ -324,7 +332,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20plus%20php1",
       "note": "现货 1200+ · 20+批发¥106",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-plus-ios",
@@ -344,10 +356,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/chatgpt-plus%20iOS",
       "note": "现货 61",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-plus-yr",
@@ -367,10 +383,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "1年质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/ChatGPT%20plus%2012",
       "note": "现货 7",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-pro100",
@@ -393,7 +413,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20PRO%205X%20php",
       "note": "现货（瑞/智/菲/埃/美）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-pro100-ios",
@@ -413,10 +437,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/ChatGPT%20PRO%205x%20ios",
       "note": "现货 39",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-pro200",
@@ -439,7 +467,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20PRO%2020X",
       "note": "现货（菲/埃/智/美/瑞）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-pro500",
@@ -462,7 +494,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20Pro%2025x",
       "note": "现货 149",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-team",
@@ -485,7 +521,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/ChatGPT%20Team",
       "note": "2席共 ¥298（约 ¥149/席）· 剩2份",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "团队/家庭席",
+      "tier": "ChatGPT Team",
+      "riskNote": "官方团队席位·多席起购"
     },
     {
       "id": "dj-jz-gem-plus",
@@ -508,7 +548,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/Gemini",
       "note": "现货 4 · 同页含 Pro/Ultra 需选规格",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-gem-pro",
@@ -528,10 +572,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/gemini%20PRO",
       "note": "现货 18",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-gem-u5",
@@ -554,7 +602,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/Gemini",
       "note": "现货 30 · 需页内选 Ultra 5x",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-jz-gem-u20",
@@ -574,10 +626,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/gemini%20PRO",
       "note": "现货 3 · 需页内选 20X",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-grok-plus",
@@ -597,10 +653,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/Gork%20Plus",
       "note": "现货 101",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-grok-prem",
@@ -620,10 +680,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "高",
       "url": "https://jzai1688.com/products/Gork%20Plus",
       "note": "现货 98（同页有半价资格版¥115）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "dj-jz-grok-sup",
@@ -643,10 +707,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/Gork%20Plus",
       "note": "现货 20",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Super",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-grok-ult",
@@ -666,10 +734,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://jzai1688.com/products/Gork%20Plus",
       "note": "现货 8",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-jz-sms",
@@ -692,7 +764,11 @@
       "risk": "中",
       "url": "https://jzai1688.com/products/codex",
       "note": "现货 85",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "dj-wh-go",
@@ -715,7 +791,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/chatgpt-go",
       "note": "现货 594",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-plus-half",
@@ -735,10 +815,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "高",
       "url": "https://whhaimall.com/products/chatgpt-5c-plus",
       "note": "现货 448 · 须自有半价优惠资格",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "dj-wh-plus",
@@ -761,7 +845,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/plus",
       "note": "现货 1955（菲/埃/日/美）· 20+批发¥106",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-pro100",
@@ -784,7 +872,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/chatgpt-5x",
       "note": "现货 1500+（多区可选）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-pro200",
@@ -807,7 +899,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/chatgpt-20x",
       "note": "现货 355",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-pro500",
@@ -830,7 +926,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/gpt-25x",
       "note": "现货 69",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-gem-pro",
@@ -850,10 +950,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://whhaimall.com/products/gemini-ios",
       "note": "现货 14",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-wh-gem-u20",
@@ -876,7 +980,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/gemini",
       "note": "现货 11 · 需页内选 20x",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-grok-prem",
@@ -899,7 +1007,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/grok",
       "note": "现货 99 · 同页含 Plus¥55/Super¥660/Ultra¥1270",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-wh-sms",
@@ -922,7 +1034,11 @@
       "risk": "中",
       "url": "https://whhaimall.com/products/codex-sms",
       "note": "现货 47",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "dj-xj-go",
@@ -945,7 +1061,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/go",
       "note": "已售 7683 · 主站 USDT（子店微信/支付宝）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-plus",
@@ -968,7 +1088,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gpt%20plus",
       "note": "现货 1144 · 已售 50612（高销量标杆）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-pro100",
@@ -991,7 +1115,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gpt",
       "note": "已售 1391 · 另有菲区 ¥650",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-pro200",
@@ -1014,7 +1142,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/Gpt%20pro10x",
       "note": "已售 946",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-pro500",
@@ -1037,7 +1169,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/pro%20max",
       "note": "已售 43",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-team",
@@ -1060,7 +1196,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gpt%20team",
       "note": "双席共 ¥315（约 ¥157.5/席）· 管理员独享工作区",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "团队/家庭席",
+      "tier": "ChatGPT Team",
+      "riskNote": "官方团队席位·多席起购"
     },
     {
       "id": "dj-xj-cla-pro",
@@ -1083,7 +1223,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/claude%20pro",
       "note": "现货 629 · 已售 771",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "dj-xj-cla-m5",
@@ -1106,7 +1250,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/claude%20max5x",
       "note": "现货 309 · 已售 367",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "dj-xj-cla-m20",
@@ -1129,7 +1277,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/claude%20max20x",
       "note": "已售 41",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 20x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "dj-xj-gem-pro",
@@ -1152,7 +1304,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gemini-pro-5tb",
       "note": "已售 37",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-gem-u5",
@@ -1175,7 +1331,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gemini-ultra-5x",
       "note": "已售 18",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-gem-u20n",
@@ -1198,7 +1358,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gemini-ultra-20x",
       "note": "已售 31 · 全老号可充版见 ¥1360",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-gem-u20a",
@@ -1221,7 +1385,11 @@
       "risk": "中",
       "url": "https://98-xj.com/products/gemini-ultra-20x-all",
       "note": "已售 13",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-xj-grok-p",
@@ -1241,10 +1409,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://98-xj.com/products/grok2",
       "note": "已售 1808 · 另有年卡 ¥555",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-xj-grok-pr",
@@ -1264,10 +1436,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://98-xj.com/products/grok1",
       "note": "已售 661",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-xj-grok-s",
@@ -1287,10 +1463,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://98-xj.com/products/grok3",
       "note": "已售 62",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Super",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-xj-grok-u",
@@ -1310,10 +1490,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://98-xj.com/products/grok4",
       "note": "已售 74",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-plus-h",
@@ -1333,10 +1517,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gpt-duo.com/products/chatgpt-plus-half-price-account-monthly",
       "note": "独立账号",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "dj-duo-plus",
@@ -1359,7 +1547,11 @@
       "risk": "中",
       "url": "https://www.gpt-duo.com/products/chatgpt-plus-philippines-monthly",
       "note": "24h 自动发卡",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-duo-plus-ios",
@@ -1379,10 +1571,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/chatgpt-plus-ios-monthly",
       "note": "支持续费",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-plus-acc",
@@ -1402,10 +1598,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gpt-duo.com/products/chatgpt-plus-account-monthly",
       "note": "非半价正规成品",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "dj-duo-plus-yr",
@@ -1428,7 +1628,11 @@
       "risk": "中",
       "url": "https://www.gpt-duo.com/products/chatgpt-plus-yearly",
       "note": "约 ¥133/月",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-duo-pro100",
@@ -1448,10 +1652,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/chatgpt-pro-5x-philippines-monthly",
       "note": "iOS 档 ¥740",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-pro200",
@@ -1471,10 +1679,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/chatgpt-pro-10x-philippines-monthly",
       "note": "iOS 档 ¥1500",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-pro500",
@@ -1497,7 +1709,11 @@
       "risk": "中",
       "url": "https://www.gpt-duo.com/products/chatgpt-pro-25x-philippines-monthly",
       "note": "自动发卡",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-duo-cla-pro",
@@ -1520,7 +1736,11 @@
       "risk": "中",
       "url": "https://www.gpt-duo.com/products/claude-pro-ios",
       "note": "限 2026-09-15 前注册老号",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "dj-duo-cla-pacc",
@@ -1540,10 +1760,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gpt-duo.com/products/claude-pro-no-kyc-exclusive-account-monthly",
       "note": "免实名开箱即用",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "dj-duo-cla-m5acc",
@@ -1563,10 +1787,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gpt-duo.com/products/claude-max-5x-no-kyc-exclusive-account-monthly",
       "note": "独立成品",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "dj-duo-cla-m20acc",
@@ -1586,10 +1814,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gpt-duo.com/products/claude-max-20x-no-kyc-exclusive-account-monthly",
       "note": "独立成品",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Max 20x",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "dj-duo-gem-plus",
@@ -1609,10 +1841,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/google-ai-plus-ios-monthly",
       "note": "官充通道",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-gem-pron",
@@ -1635,7 +1871,11 @@
       "risk": "中",
       "url": "https://www.gpt-duo.com/products/google-ai-pro-new-account-monthly",
       "note": "自动交付",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-duo-gem-pro",
@@ -1655,10 +1895,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/google-ai-pro-ios-monthly",
       "note": "老号适用",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-gem-u5",
@@ -1678,10 +1922,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/google-ai-ultra-5x-ios-monthly",
       "note": "独立单品页",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-gem-u20",
@@ -1701,10 +1949,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/google-ai-ultra-20x-ios-monthly",
       "note": "独立单品页",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-grok-p",
@@ -1724,10 +1976,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/grok-plus-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-grok-pr",
@@ -1747,10 +2003,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/grok-premium-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-grok-s",
@@ -1770,10 +2030,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/grok-super-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Super",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-duo-grok-u",
@@ -1793,10 +2057,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gpt-duo.com/products/grok-ultra-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "dj-mt-gem-fam",
@@ -1819,7 +2087,11 @@
       "risk": "高",
       "url": "https://www.mingtiankeji.top/products/Gemini%20Pro%20%E5%AE%B6%E5%BA%AD%E7%BB%84%E5%B8%AD%E4%BD%8D",
       "note": "现货 96 · Gemini 独享 / Antigravity 共享",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "团队/家庭席",
+      "tier": "Gemini Pro",
+      "riskNote": "家庭组拼车·易风控"
     },
     {
       "id": "dj-mt-plus",
@@ -1842,7 +2114,11 @@
       "risk": "中",
       "url": "https://www.mingtiankeji.top/products/upstream-1-49-1786083851847",
       "note": "现货 683",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-mt-grok-u",
@@ -1865,7 +2141,11 @@
       "risk": "中",
       "url": "https://www.mingtiankeji.top/products/upstream-1-83-1792603424879",
       "note": "现货 23",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-mt-cla-old",
@@ -1888,7 +2168,11 @@
       "risk": "中",
       "url": "https://www.mingtiankeji.top/products/Claude%20chenp",
       "note": "现货 9 · 不含订阅",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方验证/白号服务"
     },
     {
       "id": "dj-cp-go",
@@ -1911,7 +2195,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/Codex-ChatGPT-GO",
       "note": "现货 10 · 需登录会员购买",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-cp-plus",
@@ -1934,7 +2222,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/Codex-ChatGPT",
       "note": "免登录可购 · 同页含 Pro 100 ¥700 / 200 ¥1400 / 500 ¥3500",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-cp-cla-pro",
@@ -1957,7 +2249,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/claude-pro-d-c",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "dj-cp-gem-pro",
@@ -1980,7 +2276,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/Gemini-Pro",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "dj-cp-kyc",
@@ -2003,7 +2303,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/kyc-claude",
       "note": "门户认证 ¥90",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方验证/白号服务"
     },
     {
       "id": "dj-cp-sms",
@@ -2026,7 +2330,11 @@
       "risk": "中",
       "url": "https://store.chongplus.plus/products/codex-code-verification",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "ss-ji8-go",
@@ -2049,7 +2357,11 @@
       "risk": "中",
       "url": "https://ji8.ai/products/ChatGPT-Go",
       "note": "现货 · 自动发货链接",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ji8-plus",
@@ -2069,10 +2381,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "质保30天",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ji8.ai/products/ChatGPT-Plus-Direct",
       "note": "现货 · 同页美区 ¥145",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ji8-pro100",
@@ -2095,7 +2411,11 @@
       "risk": "中",
       "url": "https://ji8.ai/products/ChatGPT-Pro100-Chile-Direct",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ji8-pro200",
@@ -2118,7 +2438,11 @@
       "risk": "中",
       "url": "https://ji8.ai/products/ChatGPT-Pro200-Direct",
       "note": "现货",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ji8-pro500",
@@ -2141,7 +2465,11 @@
       "risk": "中",
       "url": "https://ji8.ai/products/ChatGPT-Pro500-Direct",
       "note": "另有埃及 ¥3040",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ji8-kyc",
@@ -2164,7 +2492,11 @@
       "risk": "中",
       "url": "https://ji8.ai/products/claude-kyc-persona-kr",
       "note": "不含 Claude 订阅",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "工具/认证",
+      "tier": "工具/接码/KYC",
+      "riskNote": "第三方验证/白号服务"
     },
     {
       "id": "ss-gg-go",
@@ -2187,7 +2519,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/chatgpt-go?sku=9",
       "note": "精确 ?sku=9 直链",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-plus-ph",
@@ -2210,7 +2546,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/chatgpt-plus?sku=4",
       "note": "精确 ?sku=4 直链",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-plus-ios",
@@ -2230,10 +2570,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gptgemini.com/products/chatgpt-plus?sku=5",
       "note": "年卡 ?sku=7 ¥1438",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-gg-plus-acc",
@@ -2256,7 +2600,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/chatgpt-plus?sku=44",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "ss-gg-pro100",
@@ -2276,10 +2624,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gptgemini.com/products/chatgpt-pro-100?sku=10",
       "note": "iOS ?sku=11 ¥702",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-gg-pro200",
@@ -2299,10 +2651,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.gptgemini.com/products/chatgpt-pro-200?sku=12",
       "note": "iOS ?sku=13 ¥1447",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-gg-pro500",
@@ -2325,7 +2681,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/chatgpt-pro-500?sku=14",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-cla-pro",
@@ -2348,7 +2708,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/claude-pro-ios-monthly?sku=16",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gg-cla-pacc",
@@ -2368,10 +2732,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保订阅",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.gptgemini.com/products/claude-pro-ios-monthly?sku=17",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-gg-cla-m5",
@@ -2394,7 +2762,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/claude-max-5x-monthly?sku=19",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gg-cla-m20",
@@ -2417,7 +2789,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/claude-max-20x-monthly?sku=39",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 20x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gg-gem-pron",
@@ -2440,7 +2816,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/gemini-pro?sku=23",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-gem-pro",
@@ -2463,7 +2843,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/gemini-pro?sku=24",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-gem-u5n",
@@ -2486,7 +2870,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/gemini-ultra-5x?sku=26",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-gem-u5",
@@ -2509,7 +2897,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/gemini-ultra-5x?sku=27",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-gem-u20",
@@ -2532,7 +2924,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/gemini-ultra-20x?sku=28",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-grok-p",
@@ -2555,7 +2951,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/grok-plus?sku=34",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-grok-pr",
@@ -2578,7 +2978,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/grok-premium?sku=35",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-grok-s",
@@ -2601,7 +3005,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/grok-super?sku=32",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Super",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gg-grok-u",
@@ -2624,7 +3032,11 @@
       "risk": "中",
       "url": "https://www.gptgemini.com/products/grok-ultra?sku=38",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-plus",
@@ -2647,7 +3059,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/chatgpt-plus-two",
       "note": "库存充足",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-plus-ios",
@@ -2667,10 +3083,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ai-airdrop.com/products/4",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ad-plus-acc",
@@ -2693,7 +3113,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/chatgpt-plus-30d",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "ss-ad-pro100",
@@ -2713,10 +3137,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ai-airdrop.com/products/prod-5085e954",
       "note": "iOS 档 ¥730",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ad-pro200",
@@ -2736,10 +3164,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ai-airdrop.com/products/chatgptpro-10x",
       "note": "美区 iOS ¥1500",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ad-pro500",
@@ -2762,7 +3194,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/Pro25x",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-cla-pacc",
@@ -2782,10 +3218,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "以商品说明为准",
-      "risk": "中",
+      "risk": "高",
       "url": "https://ai-airdrop.com/products/claude-pro-account-manual",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-ad-cla-m5acc",
@@ -2805,10 +3245,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "以商品说明为准",
-      "risk": "中",
+      "risk": "高",
       "url": "https://ai-airdrop.com/products/claude-max-5x-account-manual",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-ad-cla-m20acc",
@@ -2828,10 +3272,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "以商品说明为准",
-      "risk": "中",
+      "risk": "高",
       "url": "https://ai-airdrop.com/products/claude-max-20x-account-manual",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Max 20x",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-ad-gem-u5",
@@ -2854,7 +3302,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/gemini-pro-yearly",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-gem-u20",
@@ -2877,7 +3329,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/prod-1625cf9b",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-grok-p",
@@ -2900,7 +3356,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/grok",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-grok-pr",
@@ -2923,7 +3383,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/grok-premium-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ad-grok-u",
@@ -2946,7 +3410,11 @@
       "risk": "中",
       "url": "https://ai-airdrop.com/products/prod-df211767",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-v3-go",
@@ -2969,7 +3437,11 @@
       "risk": "中",
       "url": "https://shop.gpt.ge/buy/21",
       "note": "库存充足",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-v3-plus",
@@ -2992,7 +3464,11 @@
       "risk": "中",
       "url": "https://shop.gpt.ge/buy/18",
       "note": "库存非常多",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-v3-plus-ios",
@@ -3012,10 +3488,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅按天退补",
-      "risk": "中",
+      "risk": "低",
       "url": "https://shop.gpt.ge/buy/22",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-v3-pro100",
@@ -3038,7 +3518,11 @@
       "risk": "中",
       "url": "https://shop.gpt.ge/buy/16",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-v3-pro200",
@@ -3058,10 +3542,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "掉订阅质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://shop.gpt.ge/buy/24",
       "note": "即将售罄",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-v3-gem-pro",
@@ -3081,10 +3569,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "掉订阅质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://shop.gpt.ge/buy/7",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-v3-cla-pro",
@@ -3107,7 +3599,11 @@
       "risk": "中",
       "url": "https://shop.gpt.ge/buy/19",
       "note": "当前缺货",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-ez-go",
@@ -3130,7 +3626,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/333",
       "note": "库存 7",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ez-plus-acc",
@@ -3153,7 +3653,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/77",
       "note": "剩 3 个",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "ss-ez-plus",
@@ -3176,7 +3680,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/260",
       "note": "库存 102（U付专享 ¥138）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ez-pro100",
@@ -3199,7 +3707,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/281",
       "note": "剩 1 · 备选 /item/212 ¥730",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ez-pro200",
@@ -3222,7 +3734,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/266",
       "note": "库存 4",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ez-cla-pacc",
@@ -3242,10 +3758,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "仅质保首登",
-      "risk": "中",
+      "risk": "高",
       "url": "https://ai.ezsubnow.com/item/351",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-ez-gem-pro",
@@ -3265,10 +3785,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ai.ezsubnow.com/item/352",
       "note": "库存 6",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ez-gem-u5",
@@ -3288,10 +3812,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "质保订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://ai.ezsubnow.com/item/344",
       "note": "库存 2",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ez-grok-pr",
@@ -3314,7 +3842,11 @@
       "risk": "中",
       "url": "https://ai.ezsubnow.com/item/302",
       "note": "库存 5",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ca-grok-p",
@@ -3337,7 +3869,11 @@
       "risk": "中",
       "url": "https://chongai.pro/x-subscription",
       "note": "需页内选 Plus",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ca-grok-pr",
@@ -3360,7 +3896,11 @@
       "risk": "中",
       "url": "https://chongai.pro/x-subscription",
       "note": "外站购卡回站兑换 · 价格核验自页面",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ca-grok-s",
@@ -3383,7 +3923,11 @@
       "risk": "中",
       "url": "https://chongai.pro/x-subscription",
       "note": "外站购卡回站兑换",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Super",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ca-grok-u",
@@ -3406,7 +3950,11 @@
       "risk": "中",
       "url": "https://chongai.pro/x-subscription",
       "note": "外站购卡回站兑换",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Ultra",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ls-plus",
@@ -3429,7 +3977,11 @@
       "risk": "中",
       "url": "https://laoshirenvip.com/products/2a794b89-3bb9-49d4-8691-0d13a1606869",
       "note": "支付宝略高 · 同页含 Go¥38/Pro100¥640/Pro200¥1030",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ls-pro100",
@@ -3449,10 +4001,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://laoshirenvip.com/products/2a794b89-3bb9-49d4-8691-0d13a1606869",
       "note": "支付宝略高",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ls-pro200",
@@ -3475,7 +4031,11 @@
       "risk": "中",
       "url": "https://laoshirenvip.com/products/2a794b89-3bb9-49d4-8691-0d13a1606869",
       "note": "支付宝略高",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ls-gem-pro",
@@ -3495,10 +4055,14 @@
       "minQty": 1,
       "multiSkuPage": true,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://laoshirenvip.com/products/7324ce5d-6744-4a3c-938c-444fc8d722a0",
       "note": "美区 ¥150",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-ls-gem-u5",
@@ -3521,7 +4085,11 @@
       "risk": "中",
       "url": "https://laoshirenvip.com/products/7324ce5d-6744-4a3c-938c-444fc8d722a0",
       "note": "20x 土区纯新 ¥1300",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ls-grok-p",
@@ -3544,7 +4112,11 @@
       "risk": "中",
       "url": "https://laoshirenvip.com/products/3e60e88d-a0bd-4723-bc9e-ff45f6dafa16",
       "note": "Premium ¥215 / Super ¥700 / Ultra ¥1360",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-bg-go",
@@ -3564,10 +4136,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅·失败全退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/chatgptgo",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-plus",
@@ -3587,10 +4163,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅·失败全退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/chatgptplus2",
       "note": "3张包 ¥459（¥153/张）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-pro100",
@@ -3610,10 +4190,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/chatgptpro10x1",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-pro200",
@@ -3633,10 +4217,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/chatgptpro20x1",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-gem-pro",
@@ -3656,10 +4244,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/geminipro",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-gem-u5",
@@ -3679,10 +4271,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/geminiultra",
       "note": "Visa 代充 ¥899",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-gem-u20",
@@ -3702,10 +4298,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订阅",
-      "risk": "中",
+      "risk": "低",
       "url": "https://buygpt.pro/products/geminiultra20x",
       "note": "Visa 代充 ¥1599",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-bg-cla-pacc",
@@ -3725,10 +4325,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "仅保首登",
-      "risk": "中",
+      "risk": "高",
       "url": "https://buygpt.pro/products/claudeproaccount",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-bg-cla-m5acc",
@@ -3748,10 +4352,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "仅保首登",
-      "risk": "中",
+      "risk": "高",
       "url": "https://buygpt.pro/products/claudemaxaccount",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-gp-plus",
@@ -3771,10 +4379,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://getgptplus.ai/checkout?sku=chatgpt-plus-1m",
       "note": "3个月 ¥410 / 年卡 ¥1550",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-gp-plus-acc",
@@ -3797,7 +4409,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=chatgpt-plus-new-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "ss-gp-pro100",
@@ -3817,10 +4433,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://getgptplus.ai/checkout?sku=chatgpt-pro-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-gp-cla-pro",
@@ -3843,7 +4463,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=claude-pro-1m",
       "note": "限 2026-09-15 前注册",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gp-cla-pacc",
@@ -3863,10 +4487,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "掉订阅可退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://getgptplus.ai/checkout?sku=claude-pro-new-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-gp-cla-m5",
@@ -3889,7 +4517,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=claude-max-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gp-cla-u",
@@ -3912,7 +4544,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=claude-ultra-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 20x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-gp-gem-pro",
@@ -3935,7 +4571,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=gemini-pro-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gp-gem-u5",
@@ -3958,7 +4598,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=gemini-ultra-5x-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gp-grok-p",
@@ -3981,7 +4625,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=grok-plus-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-gp-grok-pr",
@@ -4004,7 +4652,11 @@
       "risk": "中",
       "url": "https://getgptplus.ai/checkout?sku=grok-premium-1m",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Premium",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pd-plus",
@@ -4027,7 +4679,11 @@
       "risk": "中",
       "url": "https://pandai.shop/products/chatgpt-plus-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pd-gem-pro",
@@ -4047,10 +4703,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://pandai.shop/products/gemini-pro-ios",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pd-gem-u5",
@@ -4070,10 +4730,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://pandai.shop/products/gemini-ultra-5x-ios",
       "note": "少量库存",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pfg-go",
@@ -4093,10 +4757,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退·30天掉订补开",
-      "risk": "中",
+      "risk": "低",
       "url": "https://payforgpt.com/product/chatgpt-go",
       "note": "在线支付加 4% 手续费",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pfg-plus",
@@ -4116,10 +4784,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退·30天掉订补开",
-      "risk": "中",
+      "risk": "低",
       "url": "https://payforgpt.com/product/chatgpt-plus",
       "note": "可开票 · 在线付 +4%",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pfg-p100",
@@ -4139,10 +4811,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退·30天掉订补开",
-      "risk": "中",
+      "risk": "低",
       "url": "https://payforgpt.com/product/chatgpt-pro-100-monthly",
       "note": "可开票 · 在线付 +4%",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pfg-p200",
@@ -4162,10 +4838,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订补开",
-      "risk": "中",
+      "risk": "低",
       "url": "https://payforgpt.com/product/chatgpt-pro-200-monthly",
       "note": "可开票",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "ss-pfg-gem",
@@ -4188,7 +4868,11 @@
       "risk": "中",
       "url": "https://payforgpt.com/product/gemini-pro-monthly",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pfg-cla",
@@ -4208,10 +4892,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订补开",
-      "risk": "中",
+      "risk": "高",
       "url": "https://payforgpt.com/product/claude-pro-account",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-pai-plus",
@@ -4234,7 +4922,11 @@
       "risk": "中",
       "url": "https://payai.plus/chatgpt?product=chatgpt-plus",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pai-p100",
@@ -4257,7 +4949,11 @@
       "risk": "中",
       "url": "https://payai.plus/chatgpt?product=chatgpt-pro-5x",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pai-p200",
@@ -4280,7 +4976,11 @@
       "risk": "中",
       "url": "https://payai.plus/chatgpt?product=chatgpt-pro",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pai-claude",
@@ -4303,7 +5003,11 @@
       "risk": "中",
       "url": "https://payai.plus/claude",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-pai-gem-pro",
@@ -4326,7 +5030,11 @@
       "risk": "中",
       "url": "https://payai.plus/gemini?product=gemini-pro",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pai-gem-u20",
@@ -4349,7 +5057,11 @@
       "risk": "中",
       "url": "https://payai.plus/gemini?product=gemini-ultra-20x",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-pai-gem-u5",
@@ -4372,7 +5084,11 @@
       "risk": "中",
       "url": "https://payai.plus/gemini?product=gemini-ultra-5x",
       "note": "2026-12-25 暂时缺货",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-xhw-go",
@@ -4395,7 +5111,11 @@
       "risk": "中",
       "url": "https://upgrade.xiaoheiwan.com/product/681d0a48-8938-4c2f-8686-97b7a340fef6",
       "note": "库存 10",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Go",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-xhw-plus",
@@ -4418,7 +5138,11 @@
       "risk": "中",
       "url": "https://upgrade.xiaoheiwan.com/product/b5fdffb6-00b4-4612-88a9-03abe382da03",
       "note": "库存 3",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-xhw-cla",
@@ -4441,7 +5165,11 @@
       "risk": "中",
       "url": "https://upgrade.xiaoheiwan.com/claude-recharge",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-xhw-gem",
@@ -4464,7 +5192,11 @@
       "risk": "中",
       "url": "https://upgrade.xiaoheiwan.com/gemini-recharge",
       "note": "同页含 Ultra 5x ¥890 / 20x ¥1680",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-prm-plus",
@@ -4487,7 +5219,11 @@
       "risk": "中",
       "url": "https://www.payprm.com/shop/chatgpt-plus",
       "note": "成品号选项 ¥160",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-prm-gem",
@@ -4510,7 +5246,11 @@
       "risk": "中",
       "url": "https://www.payprm.com/shop/gemini-plus",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ai66-plus",
@@ -4533,7 +5273,11 @@
       "risk": "中",
       "url": "https://qfcc99.com/item/luc8oa",
       "note": "直连 qfcc99 单品下单页",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-ai66-cla",
@@ -4553,10 +5297,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "保首登+掉订按天退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://ai66.org/claude",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "ss-upclaude",
@@ -4579,7 +5327,11 @@
       "risk": "高",
       "url": "https://upclaude.com/purchase",
       "note": "需自行提供 Org ID",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "无售后或低价活动号"
     },
     {
       "id": "ss-cz-cla",
@@ -4602,7 +5354,11 @@
       "risk": "中",
       "url": "https://www.czgptai.com/claude-checkout-selection",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "ss-wq-plus",
@@ -4625,7 +5381,11 @@
       "risk": "中",
       "url": "https://waiquid.com/products/chatgpt-plus-ios-month",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ss-mjj-gem",
@@ -4648,7 +5408,11 @@
       "risk": "高",
       "url": "https://mjj.728.hk/buy/35",
       "note": "库存 6 · 低价教育/活动号注意风险",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Gemini Pro",
+      "riskNote": "无售后或低价活动号"
     },
     {
       "id": "ym-plus",
@@ -4671,7 +5435,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/dfei8t",
       "note": "库存少量",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-plus-yr",
@@ -4694,7 +5462,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/f3oq1c",
       "note": "库存少量",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-pro100",
@@ -4717,7 +5489,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/5hgsa5",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-pro200",
@@ -4740,7 +5516,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/prfkiz",
       "note": "库存少量",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-pro500",
@@ -4763,7 +5543,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/52w75g",
       "note": "库存少量",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-cla-pro",
@@ -4786,7 +5570,11 @@
       "risk": "高",
       "url": "https://catfk.com/item/v9lvkk",
       "note": "标题写 Claude Pro 但详情写 ChatGPT Plus，拍前务必确认",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "标题与详情不一致"
     },
     {
       "id": "ym-gem-pro",
@@ -4809,7 +5597,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/545ifr",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "ym-gem-u5",
@@ -4832,7 +5624,11 @@
       "risk": "中",
       "url": "https://catfk.com/item/qecm8q",
       "note": "",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 5x",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-91335322",
@@ -4855,7 +5651,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G91335322",
       "note": "库存一般 · 197人付款 · 支付宝手续费¥3.19",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-92072214",
@@ -4878,7 +5678,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G92072214",
       "note": "库存很多 · 手续费¥3.21",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-63386233",
@@ -4898,10 +5702,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "掉订按天退差",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.16688.com.cn/goods/G63386233",
       "note": "库存很多 · 带账单 · 手续费¥3.26",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "g-34418534",
@@ -4924,7 +5732,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G34418534",
       "note": "库存很多 · 手续费¥3.28",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-76280335",
@@ -4947,7 +5759,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G76280335",
       "note": "库存很多 · 页面未另计手续费",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-29098769",
@@ -4970,7 +5786,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G29098769",
       "note": "库存很多 · 手续费¥3.30",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-65274646",
@@ -4993,7 +5813,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G65274646",
       "note": "2026-12-25 缺货",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-98837570",
@@ -5016,7 +5840,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G98837570",
       "note": "2026-12-25 缺货（原¥58.75已涨至¥92）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "g-55228433",
@@ -5039,7 +5867,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G55228433",
       "note": "2026-12-25 缺货",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 100",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-40473855",
@@ -5059,10 +5891,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天掉订按天退",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.16688.com.cn/goods/G40473855",
       "note": "库存很多 · 手续费¥27.38 · 可开票+5%",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "g-15743939",
@@ -5085,7 +5921,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G15743939",
       "note": "库存很少(疑仅剩1件) · 手续费¥29.36",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 200",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-47902135",
@@ -5108,7 +5948,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G47902135",
       "note": "手续费¥87.92",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Pro 500",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-83130172",
@@ -5131,7 +5975,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G83130172",
       "note": "库存很多 · 1059人付款 · 手续费¥3.98",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "g-46183089",
@@ -5154,7 +6002,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G46183089",
       "note": "库存很多 · 46人付款 · 未另计手续费",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Pro",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "g-94798510",
@@ -5174,10 +6026,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "保封号需另购方案",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.16688.com.cn/goods/G94798510",
       "note": "146人付款 · 手续费¥6.94",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "g-27389933",
@@ -5197,10 +6053,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "保72h封号补/退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.16688.com.cn/goods/G27389933",
       "note": "需另购专属IP",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "g-33352582",
@@ -5220,10 +6080,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "保168h封号补/退",
-      "risk": "中",
+      "risk": "高",
       "url": "https://www.16688.com.cn/goods/G33352582",
       "note": "需另购专属IP",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "g-81882768",
@@ -5246,7 +6110,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G81882768",
       "note": "库存一般 · 未另计手续费",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Claude Max 5x",
+      "riskNote": "Claude风控较严·仅保掉订阅"
     },
     {
       "id": "g-26033993",
@@ -5266,10 +6134,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天订阅质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.16688.com.cn/goods/G26033993",
       "note": "库存很多 · 手续费¥2.66 · 降价!",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "g-25935422",
@@ -5289,10 +6161,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天订阅质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.16688.com.cn/goods/G25935422",
       "note": "库存很多 · 手续费¥3.02",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "g-57001074",
@@ -5312,10 +6188,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "30天订阅质保",
-      "risk": "中",
+      "risk": "低",
       "url": "https://www.16688.com.cn/goods/G57001074",
       "note": "手续费¥39.42 · 降价!",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "g-90344933",
@@ -5338,7 +6218,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G90344933",
       "note": "库存一般 · 150人付款",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Grok Plus",
+      "riskNote": "低价区卡密直充·不保封号"
     },
     {
       "id": "g-63091793",
@@ -5361,7 +6245,11 @@
       "risk": "中",
       "url": "https://www.16688.com.cn/goods/G63091793",
       "note": "2席起总¥353.6（含费¥363.5）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "团队/家庭席",
+      "tier": "ChatGPT Team",
+      "riskNote": "官方团队席位·多席起购"
     },
     {
       "id": "hz-nf-gpt-s",
@@ -5384,7 +6272,11 @@
       "risk": "高",
       "url": "https://nf.video/product/gpt-plus",
       "note": "已售 41万+（公开详情页需登录）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "共享拼车",
+      "tier": "ChatGPT Plus",
+      "riskNote": "多人共享·注意隐私与掉单"
     },
     {
       "id": "hz-nf-gpt-d",
@@ -5404,10 +6296,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "售后保障",
-      "risk": "中",
+      "risk": "高",
       "url": "https://nf.video/product/plus-topup",
       "note": "首页标 ¥88/月 · 详情需登录核对是否为半价/限时资格",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "限半价资格号·易拍错"
     },
     {
       "id": "hz-nf-gem",
@@ -5427,10 +6323,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "售后保障",
-      "risk": "中",
+      "risk": "高",
       "url": "https://nf.video/product/gemini-pro",
       "note": "首页标 ¥49/月 · 详情需登录确认是否家庭组",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "Gemini Pro",
+      "riskNote": "家庭组拼车·易风控"
     },
     {
       "id": "hz-fp-gpt4",
@@ -5453,7 +6353,11 @@
       "risk": "高",
       "url": "https://familypro.io/cn/products/gpt",
       "note": "$7.99/月（2人车 $13.99）· 共享不含 Codex",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "共享拼车",
+      "tier": "ChatGPT Plus",
+      "riskNote": "多人共享·注意隐私与掉单"
     },
     {
       "id": "hz-fp-gptd",
@@ -5476,7 +6380,11 @@
       "risk": "中",
       "url": "https://familypro.io/cn/products/gpt",
       "note": "$24.99/月 · 同页选独享",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Plus",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "hz-fp-gpt-top",
@@ -5496,10 +6404,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "失败全退·降级补开",
-      "risk": "中",
+      "risk": "低",
       "url": "https://familypro.io/cn/products/gpt-top-up",
       "note": "$23.19/月 · 已售 2万+",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "原号直充",
+      "tier": "ChatGPT Plus",
+      "riskNote": "正规原号直充·售后条款明确"
     },
     {
       "id": "hz-fp-go",
@@ -5522,7 +6434,11 @@
       "risk": "中",
       "url": "https://familypro.io/cn/products/gpt-go",
       "note": "$6.99/月",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "ChatGPT Go",
+      "riskNote": "独享成品号·非本人原号"
     },
     {
       "id": "hz-fp-grok4",
@@ -5545,7 +6461,11 @@
       "risk": "高",
       "url": "https://familypro.io/cn/products/grok",
       "note": "$8.99/月（独享 $29）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "共享拼车",
+      "tier": "Grok Premium",
+      "riskNote": "多人共享·注意隐私与掉单"
     },
     {
       "id": "hz-fp-cla",
@@ -5565,10 +6485,14 @@
       "minQty": 1,
       "multiSkuPage": false,
       "warranty": "掉会员售后(不保封号)",
-      "risk": "中",
+      "risk": "高",
       "url": "https://familypro.io/cn/products/claude",
       "note": "$44.99/月",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "独享成品",
+      "tier": "Claude Pro",
+      "riskNote": "Claude成品号易触发二次KYC/封号"
     },
     {
       "id": "hz-ub-mir",
@@ -5591,7 +6515,11 @@
       "risk": "高",
       "url": "https://cn.goingbus.com/buy",
       "note": "免翻墙镜像 · 需登录查看单品",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "共享拼车",
+      "tier": "ChatGPT Plus",
+      "riskNote": "多人共享·注意隐私与掉单"
     },
     {
       "id": "hz-ub-plus",
@@ -5614,7 +6542,11 @@
       "risk": "高",
       "url": "https://cn.goingbus.com/buy",
       "note": "另原号充值 ¥218.88 · 需登录",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "共享",
+      "subType": "共享拼车",
+      "tier": "ChatGPT Plus",
+      "riskNote": "多人共享·注意隐私与掉单"
     },
     {
       "id": "lr-gpt-ph",
@@ -5637,7 +6569,11 @@
       "risk": "低",
       "url": "https://apps.apple.com/ph/app/chatgpt/id6448311069",
       "note": "需对应区 Apple ID 与礼品卡（OpenTheRank）",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "官方低价区",
+      "tier": "ChatGPT Plus",
+      "riskNote": "官方渠道订阅"
     },
     {
       "id": "lr-cla-pk",
@@ -5660,7 +6596,11 @@
       "risk": "低",
       "url": "https://apps.apple.com/pk/app/claude-by-anthropic/id6473753684",
       "note": "官方低价区参考",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "官方低价区",
+      "tier": "Claude Pro",
+      "riskNote": "官方渠道订阅"
     },
     {
       "id": "lr-gem-tr",
@@ -5683,7 +6623,65 @@
       "risk": "低",
       "url": "https://opentherank.com/ai-pricing/gemini/",
       "note": "OpenTheRank 全球官方低价追踪",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "官方低价区",
+      "tier": "Gemini Ultra 20x",
+      "riskNote": "官方渠道订阅"
+    },
+    {
+      "id": "lr-gem-br",
+      "vendor": "gemini",
+      "badge": "G",
+      "accessType": "原号直充",
+      "productCat": "Gemini Plus/Pro",
+      "sourcePlatform": "官方低价区",
+      "site": "Google·巴西区",
+      "name": "Gemini Pro 巴西区官方参考",
+      "skuSpec": "1个月·官区",
+      "delivery": "官方订阅",
+      "price": 114.33,
+      "feePrice": null,
+      "origUsd": 17.09,
+      "inStock": true,
+      "minQty": 1,
+      "multiSkuPage": false,
+      "warranty": "Google 官方售后",
+      "risk": "低",
+      "url": "https://opentherank.com/ai-pricing/gemini/",
+      "note": "OpenTheRank 全球官方低价追踪",
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "官方低价区",
+      "tier": "Gemini Pro",
+      "riskNote": "官方渠道订阅"
+    },
+    {
+      "id": "lr-grok-ca",
+      "vendor": "grok",
+      "badge": "X",
+      "accessType": "原号直充",
+      "productCat": "Grok",
+      "sourcePlatform": "官方低价区",
+      "site": "xAI·加拿大区",
+      "name": "Grok Premium 加拿大区官方参考",
+      "skuSpec": "1个月·官区",
+      "delivery": "官方订阅",
+      "price": 194.75,
+      "feePrice": null,
+      "origUsd": 29.11,
+      "inStock": true,
+      "minQty": 1,
+      "multiSkuPage": false,
+      "warranty": "官方售后",
+      "risk": "低",
+      "url": "https://opentherank.com/ai-pricing/grok/",
+      "note": "OpenTheRank 全球官方低价追踪",
+      "checkedAt": "2026-12-25",
+      "ownership": "独享",
+      "subType": "官方低价区",
+      "tier": "Grok Premium",
+      "riskNote": "官方渠道订阅"
     },
     {
       "id": "dir-9aib",
@@ -5706,7 +6704,11 @@
       "risk": "中",
       "url": "https://9aib.com/channels",
       "note": "链动 / 16688 商家索引",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "比价目录",
+      "tier": "比价目录",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "dir-findai",
@@ -5729,7 +6731,11 @@
       "risk": "中",
       "url": "https://findai8.com/",
       "note": "多渠道聚合",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "比价目录",
+      "tier": "比价目录",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "dir-aibijia",
@@ -5752,7 +6758,11 @@
       "risk": "中",
       "url": "https://aibijia.org/",
       "note": "多渠道索引",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "比价目录",
+      "tier": "比价目录",
+      "riskNote": "第三方服务·请先小额测试"
     },
     {
       "id": "dir-otr",
@@ -5775,7 +6785,11 @@
       "risk": "低",
       "url": "https://opentherank.com/ai-pricing/",
       "note": "全球 App Store / Web 定价对比",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "比价目录",
+      "tier": "比价目录",
+      "riskNote": "官方渠道订阅"
     },
     {
       "id": "dir-gca",
@@ -5798,7 +6812,11 @@
       "risk": "中",
       "url": "https://www.getcheapai.com/zh-cn/resellers",
       "note": "2026-12 活跃比价索引",
-      "checkedAt": "2026-12-25"
+      "checkedAt": "2026-12-25",
+      "ownership": "工具",
+      "subType": "比价目录",
+      "tier": "比价目录",
+      "riskNote": "第三方服务·请先小额测试"
     }
   ],
   "officialApis": [
